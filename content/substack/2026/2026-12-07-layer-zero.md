@@ -158,7 +158,7 @@ That is what I call the Systems Lens. Ten is the job done. Eleven is the loop cl
 And none of it works if the data is a mess. You cannot sense a bay you never measured, and you cannot compare against a baseline you never kept. Data ready before AI ready.
 
 <section class="article-takeaways" id="takeaways" aria-labelledby="takeaways-title">
-<h2 id="takeaways-title">Monday morning moves</h2>
+<h2 id="takeaways-title">The next three steps</h2>
 <p class="takeaways-intro">I don't want to tell you what we should do. Everybody does that at conferences. Here is how.</p>
 <ol class="takeaways-list">
 <li><strong>Name the water bodies you draw from and discharge to.</strong> Write them down. The aquifer, the canal, the bay. If you cannot name them, you cannot manage them.</li>
