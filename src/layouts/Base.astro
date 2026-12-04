@@ -1,7 +1,7 @@
 ---
 import '../styles/tokens.css';
 import '../styles/notebook-shell.css';
-import { NAV } from '../lib/content.js';
+import { NAV, DRAFT_PREVIEW } from '../lib/content.js';
 const {
   title = 'Hardeep Anand',
   active = '/',
@@ -53,7 +53,7 @@ const jsonLd = (Array.isArray(structuredData) ? structuredData : [structuredData
     </script>
   </head>
   <body>
-    {!isProd && (
+    {(!isProd || DRAFT_PREVIEW) && (
       <div class="dev-note">
         PREVIEW BUILD · drafts are visible here · only PUBLISHED ships to production
       </div>

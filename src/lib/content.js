@@ -40,9 +40,18 @@ export function normalizeStatus(raw) {
   return STATES.includes(first) ? first : 'DRAFT';
 }
 
+// Draft previews. Cloudflare Pages names the branch it is building in CF_PAGES_BRANCH.
+// A branch called draft/<anything> builds a review copy that shows drafts, each one
+// carrying its status ribbon. The main branch, and every branch not named draft/...,
+// keeps the production gate below: only PUBLISHED ships.
+export function isDraftPreviewBranch(branch) {
+  return /^draft\/[a-z0-9][a-z0-9-]*$/.test(String(branch || ''));
+}
+export const DRAFT_PREVIEW = isDraftPreviewBranch(process.env.CF_PAGES_BRANCH);
+
 // The one gate every collection runs through.
-export function isVisible(status, isProd) {
-  if (isProd) return status === 'PUBLISHED';
+export function isVisible(status, isProd, draftPreview = DRAFT_PREVIEW) {
+  if (isProd && !draftPreview) return status === 'PUBLISHED';
   return status !== 'ARCHIVED';
 }
 
