@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 const ink='var(--text,#092b3e)',blue='var(--figure-accent,#174bc5)',muted='var(--text-dim,#52616a)',rule='var(--line,#d4d9d7)',paper='var(--bg,#f5f3ed)';
-const label=(x,y,s,size=17,color=ink)=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="${size}" fill="${color}" style="font-family:var(--font-display,Georgia,serif)">${s}</text>`;
+const label=(x,y,s,size=17,color=ink,anchor='middle')=>`<text x="${x}" y="${y}" text-anchor="${anchor}" font-size="${size}" fill="${color}" style="font-family:var(--font-display,Georgia,serif)">${s}</text>`;
 const path=(d,color=ink,width=2,extra='')=>`<path d="${d}" fill="none" stroke="${color}" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round" ${extra}/>`;
 const draw=(d,delay=0)=>path(d,rule,2)+path(d,blue,3,`pathLength="1" class="vs-motion sc-draw" style="animation-delay:${delay}s"`);
 const reveal=(s,delay)=>`<g class="vs-motion sc-reveal" style="animation-delay:${delay}s">${s}</g>`;
@@ -14,17 +14,17 @@ const specs=[
 ];
 function compose(kind,m){
  const w=m?380:820;let h=400,b='';
- const text=(x,y,s,size=17,color=ink)=>label(x,y,s,m?Math.max(size,16):size,color);
+ const text=(x,y,s,size=17,color=ink,anchor='middle')=>label(x,y,s,m?Math.max(size,16):size,color,anchor);
  if(kind==='carry-the-map'){
   h=m?470:415;
   const ridge=m?'M12 328 L67 217 L109 259 L200 91 L245 163 L289 126 L369 302':'M20 310 L165 172 L238 223 L429 48 L505 134 L574 93 L800 306';
   b+=path(ridge,rule,2)+path(m?'M175 136 L200 91 L220 122 L231 112':'M387 88 L429 48 L458 79 L479 65',rule);
   const route=m?'M35 363 C118 390 157 339 112 306 S58 284 112 259 S266 277 235 217 S151 215 198 175 S250 140 289 126':'M54 345 C226 389 281 325 196 286 S105 261 238 223 S526 288 504 201 S367 230 421 148 S521 162 574 93';
   b+=draw(route);
-  const dots=m?[[35,363,'Experience'],[112,306,'Judgment'],[235,217,'New skills']]:[[54,345,'Experience'],[196,286,'Judgment'],[504,201,'New skills']];
-  dots.forEach(([x,y,s],i)=>{b+=reveal(circle(x,y,5)+text(x+(m?35:15),y+31,s,m?15:19),i*.65);});
+  const dots=m?[[35,363,'Experience',70,394,'middle'],[112,306,'Judgment',150,318,'start'],[235,217,'New skills',250,268,'start']]:[[54,345,'Experience',69,376,'middle'],[196,286,'Judgment',140,314,'middle'],[504,201,'New skills',524,208,'start']];
+  dots.forEach(([x,y,s,lx,ly,anchor],i)=>{b+=reveal(circle(x,y,5)+text(lx,ly,s,m?15:19,ink,anchor),i*.65);});
   const fx=m?289:574,fy=m?126:93;
-  b+=reveal(path(`M${fx} ${fy} V${fy-47} l30 9 -30 12`,blue)+text(m?273:646,m?60:45,'Still you. Further up.',m?17:21,blue),1.9);
+  b+=reveal(path(`M${fx} ${fy} V${fy-47} l30 9 -30 12`,blue)+text(m?273:616,m?60:64,'Still you. Further up.',m?17:21,blue,m?'middle':'start'),1.9);
   b+=text(w/2,h-10,'The first climb becomes part of the second.',m?17:21,muted);
  }else if(kind==='old-judgment-new-tools'){
   h=m?490:390;
@@ -53,7 +53,7 @@ function compose(kind,m){
   }
  }else if(kind==='leave-the-loop'){
   h=m?490:340;const cx=m?172:205,cy=m?147:157;
-  const d=`M${cx+18} ${cy+7} C${cx+65} ${cy-60} ${cx-94} ${cy-74} ${cx-71} ${cy+19} S${cx+145} ${cy+94} ${cx+119} ${cy-32} S${cx-140} ${cy-114} ${cx-119} ${cy+36} S${cx+170} ${cy+137} ${cx+153} ${cy-13}`;
+  const d=`M${cx+54} ${cy+2} C${cx+66} ${cy-60} ${cx-94} ${cy-74} ${cx-71} ${cy+19} S${cx+145} ${cy+94} ${cx+119} ${cy-32} S${cx-140} ${cy-114} ${cx-119} ${cy+36} S${cx+170} ${cy+137} ${cx+153} ${cy-13}`;
   b+=path(d,rule,2)+path(d,ink,2,'pathLength="1" class="vs-motion sc-draw"');
   b+=text(cx,cy+11,'What if…',22);
   const exit=m?`M${cx+153} ${cy-13} C365 298 60 247 111 368 Q140 401 263 392`:`M${cx+153} ${cy-13} C373 5 438 256 526 178 S662 117 758 152`;

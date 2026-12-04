@@ -31,13 +31,13 @@ const text = (x, y, rows, {
   const [first, ...rest] = list;
   return `<text${cls ? ` class="${cls}"` : ''} x="${x}" y="${y}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}" style="${font(serif)};letter-spacing:0">${esc(first)}${rest.map(row => `<tspan x="${x}" dy="${Math.round(size * gap)}">${esc(row)}</tspan>`).join('')}</text>`;
 };
-const box = (x, y, w, h, { fill = C.paper, stroke = C.line, rx = 14, cls = '' } = {}) =>
-  `<rect${cls ? ` class="${cls}"` : ''} x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${fill}" stroke="${stroke}"/>`;
-const line = (d, { color = C.blue, width = 2.6, arrow = '', delay = 0, soft = false } = {}) =>
+const box = (x, y, w, h, { stroke = C.line, cls = '' } = {}) =>
+  `<rect${cls ? ` class="${cls}"` : ''} x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="${C.bg}" stroke="${stroke}" stroke-width="${stroke === C.blue ? 2 : 1}"/>`;
+const line = (d, { color = C.blue, width = 2, arrow = '', delay = 0, soft = false } = {}) =>
   `<path d="${d}" fill="none" stroke="${color}" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round" pathLength="1" class="vs-motion hc-draw${soft ? ' hc-soft' : ''}" style="animation-delay:${delay}s"${arrow ? ` marker-end="url(#${arrow})"` : ''}/>`;
 const reveal = (body, delay = 0) => `<g class="vs-motion hc-reveal" style="animation-delay:${delay}s">${body}</g>`;
 const pulse = (body, delay = 0) => `<g class="vs-motion hc-pulse" style="animation-delay:${delay}s">${body}</g>`;
-const arrow = id => `<marker id="${id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1 L9 5 L1 9 Z" fill="${C.blue}"/></marker>`;
+const arrow = id => `<marker id="${id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M2 1.5 L8.5 5 L2 8.5" fill="none" stroke="${C.blue}" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></marker>`;
 
 const style = `<style>
 .hc-draw{stroke-dasharray:1;stroke-dashoffset:0;animation:hc-draw 3.4s ease both}
@@ -56,28 +56,28 @@ function svg({ id, width, height, title, desc, body }) {
 
 function cloudsGround(mobile = false) {
   const w = mobile ? 380 : 820;
-  const h = mobile ? 630 : 410;
+  const h = mobile ? 666 : 410;
   const id = `hc-ground-${mobile ? 'm' : 'w'}`;
   let b = '';
   if (mobile) {
-    b += reveal(`<path d="M75 86 C50 56 91 30 126 50 C145 14 205 26 208 67 C250 58 282 96 258 126 H80 C48 126 48 98 75 86 Z" fill="${C.blue}" fill-opacity="0.13" stroke="${C.blue}" stroke-width="2.4"/>${text(168, 82, 'Vision', { size: 32, color: C.blue, serif: true, weight: 500 })}${text(168, 112, 'what the system could become', { size: 13, color: C.muted })}`, 0);
-    b += line('M168 132 V168', { arrow: `${id}-arrow`, delay: .35 });
-    b += reveal(box(50, 172, 280, 134, { stroke: C.blue }) + text(190, 207, ['Ground test', 'evidence · people', 'authority'], { size: 22, serif: true, gap: 1.17 }) + text(190, 291, 'not just a speech', { size: 13, color: C.muted }), .6);
+    b += reveal(`<path d="M55 114 C25 75 75 41 117 67 C141 20 214 36 218 89 C269 77 308 127 279 166 H61 C22 166 22 129 55 114 Z" fill="${C.bg}" stroke="${C.blue}" stroke-width="2"/>${text(165, 128, 'Vision', { size: 30, color: C.blue, serif: true })}${text(165, 150, 'what the system could become', { size: 13, color: C.muted })}`, 0);
+    b += line('M168 172 V203', { arrow: `${id}-arrow`, delay: .35 });
+    b += reveal(box(50, 208, 280, 134, { stroke: C.blue }) + text(190, 243, ['Ground test', 'evidence · people', 'authority'], { size: 22, serif: true, gap: 1.17 }) + text(190, 327, 'not just a speech', { size: 13, color: C.muted }), .6);
     const cards = [['Records', 'what can be traced'], ['People', 'who carries judgment'], ['Decision', 'what someone owns']];
     cards.forEach(([head, sub], i) => {
-      const y = 352 + i * 98;
-      const previousBottom = i === 0 ? 306 : 352 + (i - 1) * 98 + 70;
+      const y = 388 + i * 98;
+      const previousBottom = i === 0 ? 342 : 388 + (i - 1) * 98 + 70;
       b += line(`M190 ${previousBottom + 8} V${y - 10}`, { arrow: `${id}-arrow`, delay: 1 + i * .25 });
-      b += reveal(box(48, y, 284, 70, { fill: 'var(--surface,#f5f3ed)' }) + text(190, y + 30, head, { size: 20, weight: 700 }) + text(190, y + 54, sub, { size: 13, color: C.muted }), 1.25 + i * .25);
+      b += reveal(box(48, y, 284, 70, { fill: 'var(--surface,#f5f3ed)' }) + text(190, y + 30, head, { size: 21, serif: true }) + text(190, y + 54, sub, { size: 13, color: C.muted }), 1.25 + i * .25);
     });
   } else {
-    b += `<path d="M0 330 C112 300 212 340 322 318 C462 292 553 352 690 314 C760 294 790 304 820 292 L820 410 L0 410 Z" fill="${C.blue}" fill-opacity="0.08"/>`;
-    b += reveal(`<path d="M88 110 C52 70 110 35 158 62 C183 12 264 29 266 86 C326 76 365 130 329 168 H92 C50 168 50 124 88 110 Z" fill="${C.blue}" fill-opacity="0.13" stroke="${C.blue}" stroke-width="2.5"/>${text(208, 102, 'Vision', { size: 36, color: C.blue, serif: true, weight: 500 })}${text(208, 136, 'what the system could become', { size: 14, color: C.muted })}`, 0);
+    b += `<path d="M0 376 C112 366 212 384 322 374 C462 362 553 388 690 372 C760 364 790 368 820 362" fill="none" stroke="${C.line}" stroke-width="1.5"/>`;
+    b += reveal(`<path d="M88 110 C52 70 110 35 158 62 C183 12 264 29 266 86 C326 76 365 130 329 168 H92 C50 168 50 124 88 110 Z" fill="${C.bg}" stroke="${C.blue}" stroke-width="2"/>${text(208, 102, 'Vision', { size: 36, color: C.blue, serif: true })}${text(208, 136, 'what the system could become', { size: 14, color: C.muted })}`, 0);
     b += line('M335 136 C390 138 430 130 492 128', { arrow: `${id}-arrow`, delay: .35 });
-    b += reveal(box(480, 64, 262, 160, { fill: C.tint, stroke: C.blue, rx: 18 }) + text(611, 102, ['Ground test', 'evidence', 'people', 'authority'], { size: 26, color: C.ink, serif: true, gap: 1.05 }) + text(611, 204, 'not just a speech', { size: 13, color: C.muted }), .55);
+    b += reveal(box(480, 64, 262, 160, { stroke: C.blue }) + text(611, 102, ['Ground test', 'evidence', 'people', 'authority'], { size: 26, color: C.ink, serif: true, gap: 1.05 }) + text(611, 204, 'not just a speech', { size: 13, color: C.muted }), .55);
     const cards = [[92, 260, 'Records', 'what can be traced'], [306, 260, 'People', 'who carries judgment'], [520, 260, 'Decision', 'what someone owns']];
     cards.forEach(([x, y, head, sub], i) => {
-      b += reveal(box(x, y, 178, 86, { fill: 'var(--surface,#f5f3ed)' }) + text(x + 89, y + 36, head, { size: 21, weight: 700 }) + text(x + 89, y + 64, sub, { size: 13, color: C.muted }), 1.05 + i * .25);
+      b += reveal(box(x, y, 178, 86, { fill: 'var(--surface,#f5f3ed)' }) + text(x + 89, y + 36, head, { size: 22, serif: true }) + text(x + 89, y + 64, sub, { size: 13, color: C.muted }), 1.05 + i * .25);
       if (i > 0) b += line(`M${x - 36} ${y + 43} H${x - 6}`, { arrow: `${id}-arrow`, delay: 1.05 + i * .25 });
     });
     b += line('M611 224 C610 240 623 252 645 260', { arrow: `${id}-arrow`, delay: .9 });
@@ -98,18 +98,18 @@ function proofTest(mobile = false) {
       [46, 434, 288, 128, 'var(--surface,#f5f3ed)', C.blue, ['If it can answer', 'clearer decision · visible risk', 'better human work'], C.ink],
     ];
     stages.forEach(([x, y, bw, bh, fill, stroke, rows, color], i) => {
-      b += reveal(box(x, y, bw, bh, { fill, stroke, rx: 16 }) + text(190, y + 34, rows[0], { size: 21, color, weight: 700 }) + text(190, y + 61, rows.slice(1), { size: 14, color: C.muted }), i * .55);
+      b += reveal(box(x, y, bw, bh, { fill, stroke }) + text(190, y + 34, rows[0], { size: 21, color, serif: true }) + text(190, y + 61, rows.slice(1), { size: 14, color: C.muted }), i * .55);
       if (i < stages.length - 1) b += line(`M190 ${y + bh + 4} V${stages[i + 1][1] - 6}`, { arrow: `${id}-arrow`, delay: .25 + i * .55 });
     });
   } else {
-    b += reveal(box(286, 36, 248, 80, { fill: C.tint, stroke: C.blue, rx: 18 }) + text(410, 69, 'Disruptive move', { size: 22, color: C.ink, weight: 700 }) + text(410, 96, 'pressure enters the room', { size: 14, color: C.muted }), 0);
+    b += reveal(box(286, 36, 248, 80, { stroke: C.blue }) + text(410, 69, 'Disruptive move', { size: 23, color: C.ink, serif: true }) + text(410, 96, 'pressure enters the room', { size: 14, color: C.muted }), 0);
     b += line('M410 118 V158', { arrow: `${id}-arrow`, delay: .35 });
-    b += reveal(box(226, 156, 368, 92, { fill: 'var(--surface,#f5f3ed)', stroke: C.blue, rx: 17 }) + text(410, 194, ['Can it carry', 'a burden of proof?'], { size: 23, weight: 700, gap: 1.08 }), .7);
+    b += reveal(box(226, 156, 368, 92, { stroke: C.blue }) + text(410, 194, ['Can it carry', 'a burden of proof?'], { size: 24, serif: true }), .7);
     b += line('M226 202 H132 V270', { arrow: `${id}-arrow`, delay: 1.05 });
     b += line('M594 202 H688 V270', { arrow: `${id}-arrow`, delay: 1.05 });
-    b += reveal(box(36, 270, 192, 112, { fill: C.paper, stroke: C.line }) + text(132, 312, 'No', { size: 24, weight: 700 }) + text(132, 342, ['heat without', 'a better decision'], { size: 14, color: C.muted }), 1.5);
-    b += reveal(box(592, 270, 192, 112, { fill: 'var(--surface,#f5f3ed)', stroke: C.blue }) + text(688, 312, 'Yes', { size: 24, weight: 700 }) + text(688, 342, ['evidence, ownership', 'and follow-through'], { size: 14, color: C.muted }), 1.7);
-    b += reveal(box(292, 264, 236, 124, { fill: C.paper, stroke: C.line }) + text(410, 298, 'Five checks', { size: 16, color: C.blue, weight: 700 }) + text(410, 324, ['What gets fixed?', 'What evidence improves?', 'Who can act?', 'What risk becomes visible?'], { size: 13, color: C.muted, gap: 1.2 }), 2.05);
+    b += reveal(box(36, 270, 192, 112, { stroke: C.line }) + text(132, 312, 'No', { size: 25, serif: true }) + text(132, 342, ['heat without', 'a better decision'], { size: 14, color: C.muted }), 1.5);
+    b += reveal(box(592, 270, 192, 112, { stroke: C.blue }) + text(688, 312, 'Yes', { size: 25, serif: true }) + text(688, 342, ['evidence, ownership', 'and follow-through'], { size: 14, color: C.muted }), 1.7);
+    b += reveal(box(292, 264, 236, 124, { stroke: C.line }) + text(410, 298, 'Five checks', { size: 17, color: C.blue, serif: true }) + text(410, 324, ['What gets fixed?', 'What evidence improves?', 'Who can act?', 'What risk becomes visible?'], { size: 13, color: C.muted, gap: 1.2 }), 2.05);
   }
   return svg({ id, width: w, height: h, title: 'Burden-of-proof test for useful disruption', desc: 'A conceptual diagram showing how disruption becomes noise when it cannot answer what improves, and useful movement when it creates evidence, ownership, and follow-through.', body: b });
 }
@@ -124,20 +124,20 @@ function utilityPath(mobile = false) {
     steps.forEach(([head, sub], i) => {
       const y = 34 + i * 150;
       const emphasis = i === 3;
-      b += reveal(box(42, y, 296, i === 3 ? 108 : 96, { fill: emphasis || i === 1 ? C.tint : C.paper, stroke: emphasis || i === 1 ? C.blue : C.line, rx: 17 }) + text(190, y + 41, head, { size: 22, color: C.ink, weight: 700 }) + text(190, y + 70, sub, { size: 14, color: C.muted }), i * .55);
+      b += reveal(box(42, y, 296, i === 3 ? 108 : 96, { stroke: emphasis || i === 1 ? C.blue : C.line }) + text(190, y + 41, head, { size: 23, color: C.ink, serif: true }) + text(190, y + 70, sub, { size: 14, color: C.muted }), i * .55);
       if (i < steps.length - 1) b += line(`M190 ${y + (i === 3 ? 108 : 96) + 6} V${y + 144}`, { arrow: `${id}-arrow`, delay: .35 + i * .55 });
     });
   } else {
     const sources = [[36, 48, 'Work orders', 'what was done'], [36, 164, 'Operator notes', 'what was seen'], [36, 280, 'Capital plan', 'what is funded']];
     sources.forEach(([x, y, head, sub], i) => {
-      b += reveal(box(x, y, 178, 82, { fill: C.paper }) + text(x + 89, y + 34, head, { size: 18, weight: 700 }) + text(x + 89, y + 58, sub, { size: 13, color: C.muted }), i * .15);
+      b += reveal(box(x, y, 178, 82, { fill: C.paper }) + text(x + 89, y + 34, head, { size: 19, serif: true }) + text(x + 89, y + 58, sub, { size: 13, color: C.muted }), i * .15);
       b += line(`M214 ${y + 41} C252 ${y + 41} 278 104 318 116`, { arrow: `${id}-arrow`, delay: .55 + i * .15 });
     });
-    b += reveal(box(318, 70, 224, 118, { fill: 'var(--surface,#f5f3ed)', stroke: C.blue, rx: 18 }) + text(430, 112, 'Source packet', { size: 24, weight: 700 }) + text(430, 142, ['missing record', 'owner · risk', 'next action'], { size: 14, color: C.muted, gap: 1.2 }), 1.05);
+    b += reveal(box(318, 70, 224, 118, { stroke: C.blue }) + text(430, 112, 'Source packet', { size: 25, serif: true }) + text(430, 142, ['missing record', 'owner · risk', 'next action'], { size: 14, color: C.muted, gap: 1.2 }), 1.05);
     b += line('M430 190 V254', { arrow: `${id}-arrow`, delay: 1.45 });
-    b += reveal(box(318, 256, 224, 104, { fill: C.paper, stroke: C.line, rx: 18 }) + text(430, 292, 'Authority check', { size: 23, weight: 700 }) + text(430, 322, ['who can act', 'and explain why'], { size: 14, color: C.muted, gap: 1.2 }), 1.85);
+    b += reveal(box(318, 256, 224, 104, { stroke: C.line }) + text(430, 292, 'Authority check', { size: 24, serif: true }) + text(430, 322, ['who can act', 'and explain why'], { size: 14, color: C.muted, gap: 1.2 }), 1.85);
     b += line('M542 308 C600 296 626 252 664 228', { arrow: `${id}-arrow`, delay: 2.25 });
-    b += reveal(box(664, 148, 132, 168, { fill: C.tint, stroke: C.blue, rx: 20 }) + text(730, 204, ['Better', 'decision'], { size: 24, color: C.ink, serif: true, gap: 1.05 }) + text(730, 260, ['clear enough', 'to own'], { size: 13, color: C.muted }), 2.75);
+    b += reveal(box(664, 148, 132, 168, { stroke: C.blue }) + text(730, 204, ['Better', 'decision'], { size: 24, color: C.ink, serif: true, gap: 1.05 }) + text(730, 260, ['clear enough', 'to own'], { size: 13, color: C.muted }), 2.75);
   }
   return svg({ id, width: w, height: h, title: 'Utility source-to-decision path', desc: 'A conceptual utility diagram following scattered records into a source packet, authority check, and owned pump-station decision.', body: b });
 }
@@ -152,14 +152,14 @@ function adaptationLoop(mobile = false) {
     steps.forEach(([head, sub], i) => {
       const y = 30 + i * 124;
       const emphasis = i === 4;
-      b += reveal(box(48, y, 284, 82, { fill: emphasis ? C.tint : C.paper, stroke: emphasis ? C.blue : C.line, rx: 16 }) + text(190, y + 34, head, { size: 21, color: C.ink, weight: 700 }) + text(190, y + 60, sub, { size: 14, color: C.muted }), i * .45);
+      b += reveal(box(48, y, 284, 82, { stroke: emphasis ? C.blue : C.line }) + text(190, y + 34, head, { size: 22, color: C.ink, serif: true }) + text(190, y + 60, sub, { size: 14, color: C.muted }), i * .45);
       if (i < steps.length - 1) b += line(`M190 ${y + 84} V${y + 120}`, { arrow: `${id}-arrow`, delay: .25 + i * .45 });
     });
   } else {
     const steps = [[72, 74, 'Discomfort', 'the old way strains'], [548, 74, 'Check sources', 'no source, no trust'], [548, 276, 'Practice', 'use the tool carefully'], [72, 276, 'Correct', 'change the workflow']];
-    b += pulse(`<circle cx="410" cy="216" r="92" fill="${C.blue}" fill-opacity="0.10" stroke="${C.blue}" stroke-width="2"/>${text(410, 208, 'Adaptation', { size: 25, weight: 700 })}${text(410, 236, 'practice with judgment', { size: 14, color: C.muted })}`, 1.15);
+    b += pulse(`<circle cx="410" cy="216" r="92" fill="${C.bg}" stroke="${C.blue}" stroke-width="2"/>${text(410, 208, 'Adaptation', { size: 26, serif: true })}${text(410, 236, 'practice with judgment', { size: 14, color: C.muted })}`, 1.15);
     steps.forEach(([x, y, head, sub], i) => {
-      b += reveal(box(x, y, 200, 86, { fill: C.paper, stroke: C.line }) + text(x + 100, y + 35, head, { size: 20, weight: 700 }) + text(x + 100, y + 61, sub, { size: 14, color: C.muted }), i * .55);
+      b += reveal(box(x, y, 200, 86, { stroke: C.line }) + text(x + 100, y + 35, head, { size: 21, serif: true }) + text(x + 100, y + 61, sub, { size: 14, color: C.muted }), i * .55);
     });
     b += line('M272 117 C340 84 480 84 548 117', { arrow: `${id}-arrow`, delay: .35 });
     b += line('M648 160 C710 204 710 248 648 276', { arrow: `${id}-arrow`, delay: .9 });

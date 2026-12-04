@@ -45,11 +45,11 @@ function compose(slug,i,m){
   const yy=m?270:186;b+=`<rect x="20" y="${yy}" width="${w-40}" height="88" fill="${paper}" stroke="${blue}" stroke-width="2"/>`+t(c,yy+32,'A shared map of the data',m?23:26)+t(c,yy+61,'Meaning · ownership · freshness · access',16,muted);
   b+=flow(`M${c} ${yy+88} V${yy+130}`,1.4)+reveal(note(c,yy+156,'One traceable decision','Records stay in their source systems.'),1.8);
  }else if(slug==='data-governance'&&i===3){
-  h=m?550:380;const left=m?85:160,right=m?295:650,cy=m?220:180;
+  h=m?528:416;const left=m?85:160,right=m?295:650,cy=m?226:180;
   b+=t(c,25,m?'A CHANGE SHOULD TRAVEL\nTO ITS OWNER':'A CHANGE SHOULD TRAVEL TO ITS OWNER',12,blue);
   b+=flow(`M${left} ${cy} C${left} 55 ${right} 55 ${right} ${cy}`,0)+flow(`M${right} ${cy} C${right} ${cy+155} ${left} ${cy+155} ${left} ${cy}`,1.2);
   b+=ring(left,cy,44)+t(left,cy-3,'Source',17)+t(left,cy+20,'changes',14,muted)+ring(right,cy,44)+t(right,cy-3,'Owner',17)+t(right,cy+20,'reviews',14,muted);
-  b+=reveal(t(c,m?95:64,'Detect + notify',16,blue),.5)+reveal(t(c,cy+132,'Update the shared description',m?13:16,blue),1.6);
+  b+=reveal(t(c,m?80:64,'Detect + notify',16,blue),.5)+reveal(t(c,cy+(m?146:142),'Update the shared description',m?13:16,blue),1.6);
   b+=note(c,h-(m?72:52),'The loop keeps the catalog useful.',m?'A saved spreadsheet cannot\nclose it by itself.':'A saved spreadsheet cannot close it by itself.');
  }else if(slug==='data-governance'&&i===4){
   h=m?520:385;const yy=m?315:210;
@@ -59,32 +59,32 @@ function compose(slug,i,m){
    b+=reveal(record(m?90:x-112,y,m?250:224,s,['Explain a reported result','Reuse data with context','Inspect model inputs'][n]),.6+n*.4);
   });b+=t(c,h-(m?44:24),m?'Shared foundation;\nseparate requirements.':'Shared foundation; separate requirements.',14,muted);
  }else if(slug==='data-governance'&&i===5){
-  h=m?535:365;const labels=['Find one critical dataset','Trace its journey','Keep controls current','Extend into a model'];
+  h=m?535:365;const labels=['Find one critical dataset','Trace its journey','Keep controls current','Extend into a model'];const stacked=['Find one\ncritical dataset','Trace\nits journey','Keep controls\ncurrent','Extend\ninto a model'];
   labels.forEach((s,n)=>{const x=m?25:30+n*195,y=m?25+n*118:230-n*55;
    b+=line(m?`M45 ${y+65} V${y+117}`:`M${x} ${y+42} H${x+178} V${y-13}`,rule,2);
    b+=reveal(ring(x+(m?20:25),y+21,20)+t(x+(m?20:25),y+26,String(n+1),15,blue),n*.45);
    if(m)b+=reveal(t(83,y+19,s,16,ink,'start')+t(83,y+44,['Can a colleague find it?','Can you explain its origin?','Who handles a change?','Are its inputs defensible?'][n],12,muted,'start'),n*.45);
-   else b+=reveal(t(x,y+77,s,13,ink,'start'),n*.45);
+   else b+=reveal(t(x+56,y+13,stacked[n],13,ink,'start'),n*.45);
   });
-  if(!m)b+=flow('M50 285 C230 280 480 230 770 72',.2);b+=t(c,h-10,'Earn the next step with evidence.',16,blue);
+  if(!m)b+=flow('M40 302 C300 298 520 247 790 124',.2);b+=t(c,h-10,'Earn the next step with evidence.',16,blue);
  }else if(slug==='fifty-steps-back'&&i===1){
   h=m?520:390;const cy=m?255:195;
   const nodes=m?[[c,45,'Investment needs'],[90,425,'New obligations'],[290,425,'Knowledge loss']]:[[130,65,'Investment needs'],[690,65,'New obligations'],[c,330,'Knowledge loss']];
   nodes.forEach(([x,y,s],n)=>{b+=flow(`M${x} ${y+(y<cy?20:-20)} L${c} ${cy}`,n*.4)+t(x,y,s,m?14:18);});
-  b+=ring(c,cy,m?75:85)+t(c,cy-16,'The same',19)+t(c,cy+10,'operating team',19)+t(c,cy+39,'Finite time + attention',12,muted);
+  b+=ring(c,cy,m?84:85)+(m?t(c,cy-26,'The same',19)+t(c,cy-1,'operating team',19)+t(c,cy+27,'Finite time\n+ attention',12,muted):t(c,cy-16,'The same',19)+t(c,cy+10,'operating team',19)+t(c,cy+39,'Finite time + attention',12,muted));
   b+=reveal(t(c,m?478:385,m?'Pressures converge. Capacity\ndoes not automatically grow.':'Pressures converge. Capacity does not automatically grow.',m?16:14,blue),1.4);
  }else if(slug==='fifty-steps-back'&&i===2){
-  h=m?560:380;const x=m?c:130,yy=m?65:175;
-  b+=ring(x,yy,43)+t(x,yy-3,'Operator',16)+t(x,yy+18,'experience',14,muted);
+  h=m?580:380;const x=m?c:130,yy=m?70:175;
+  b+=ring(x,yy,52)+t(x,yy-3,'Operator',16)+t(x,yy+18,'experience',14,muted);
   const rx=m?40:305,ry=m?168:50,rw=m?300:270;
-  b+=flow(m?`M${c} 108 V168`:`M173 175 H305`,0);
+  b+=flow(m?`M${c} 122 V168`:`M182 175 H305`,0);
   ['What changed?','Why did we act?','What happened next?'].forEach((s,n)=>b+=reveal(record(rx,ry+n*78,rw,s,['Condition and context','Reasoning behind the response','Outcome and limits'][n]),.4+n*.45));
-  b+=flow(m?`M${c} 390 V450`:`M575 175 H662`,1.7);
-  b+=reveal(ring(m?c:710,m?493:175,43)+t(m?c:710,m?489:171,'Next',16)+t(m?c:710,m?512:194,'operator',14,muted),2);
+  b+=flow(m?`M${c} 390 V452`:`M575 175 H656`,1.7);
+  b+=reveal(ring(m?c:710,m?506:175,52)+t(m?c:710,m?502:171,'Next',16)+t(m?c:710,m?525:194,'operator',14,muted),2);
  }else if(slug==='fifty-steps-back'&&i===3){
-  h=m?570:390;const x=m?c:180,cy=m?135:172,r=m?86:110;
+  h=m?570:390;const x=m?c:180,cy=m?135:172,r=m?104:110;
   b+=flow(`M${x} ${cy-r} A${r} ${r} 0 1 1 ${x-1} ${cy-r}`,0);
-  b+=t(x,cy-10,'Supervised',22)+t(x,cy+18,'pilot',22)+t(x,cy+45,'Learn · test · compare',12,muted);
+  b+=t(x,cy-(m?16:10),'Supervised',22)+t(x,cy+(m?11:18),'pilot',22)+t(x,cy+(m?36:45),'Learn · test · compare',12,muted);
   const gx=m?40:385,gy=m?300:100;
   b+=flow(m?`M${x} ${cy+r} V${gy}`:`M290 ${cy} H385`,1);
   b+=line(`M${gx} ${gy} V${gy+142}`,blue,4)+reveal(t(gx+18,gy+25,'EVIDENCE GATE',12,blue,'start')+t(gx+18,gy+58,'Reliable inputs',16,ink,'start')+t(gx+18,gy+86,'Known operating limits',16,ink,'start')+t(gx+18,gy+114,'Human override',16,ink,'start'),1.4);
@@ -101,8 +101,8 @@ function compose(slug,i,m){
  }else{
   h=m?490:385;const d=m?'M320 65 C150 20 40 125 65 235 S260 420 325 310':'M740 58 C550 10 230 30 115 170 S340 355 520 250 S700 215 775 160';
   b+=flow(d,0);
-  const points=m?[[300,65,'Pause'],[66,235,'Understand'],[240,380,'Test + learn']]:[[715,61,'Pause'],[125,155,'Understand'],[440,294,'Test + learn']];
-  points.forEach(([x,y,s],n)=>{b+=reveal(ring(x,y,8)+t(x,y+(n===1?40:-25),s,18),n*.7);});
+  const points=m?[[295,59,'Pause',295,35,'middle'],[65,235,'Understand',88,241,'start'],[245,363,'Test + learn',245,400,'middle']]:[[680,46,'Pause',680,24,'middle'],[115,170,'Understand',142,178,'start'],[430,287,'Test + learn',416,262,'end']];
+  points.forEach(([x,y,s,lx,ly,anchor],n)=>{b+=reveal(ring(x,y,8)+t(lx,ly,s,18,ink,anchor),n*.7);});
   b+=reveal(t(m?c:620,m?460:335,'Move forward on firmer ground.',m?19:22,blue),2);
  }
  return {w,h,b};
