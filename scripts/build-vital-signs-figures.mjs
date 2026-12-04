@@ -134,7 +134,7 @@ function severed(m) {
     b+=text(565,92,'NO RESPONSE',13,C.gold,'middle');
     b+=box(630,106,166,76,C.paper,C.dead)+text(713,135,'UNCHANGED',17,C.soft,'middle')+text(713,161,'The capital plan',15,C.soft,'middle');
     b+=curve('M711 196 L711 274 L134 274 L134 248',C.dead,1.5,'stroke-dasharray="5 6"');
-    b+=box(270,258,300,32,C.paper,C.paper)+text(420,280,'The result never informs the next decision.',15,C.soft,'middle');
+    b+=box(252,258,336,32,C.paper,C.paper)+text(420,280,'The result never informs the next decision.',15,C.soft,'middle');
   }
   return svg(w,m?510:303,'The severed loop','A worsening trend reaches a report, but a broken connection prevents a response. The capital plan stays unchanged.',b);
 }

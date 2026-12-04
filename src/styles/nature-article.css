@@ -19,3 +19,26 @@
   .nature-article .figure-replay, .nature-article .flow-trace { display: none !important; }
   body.print-takeaways .nature-article .nature-prose { margin: 0; }
 }
+
+/* House line style for the five diagrams (December 2026 figure pass).
+   The approved SVG geometry is untouched; only the paint changes, so the
+   diagrams read as the same family as Vital Signs: paper ground, hairline
+   boxes, one cobalt accent, regular-weight labels. */
+.post.nature-article .figure svg .node { fill: var(--bg); stroke: var(--line); stroke-width: 1; rx: 3px; }
+.post.nature-article .figure svg .node-strong { fill: var(--bg); stroke: var(--figure-accent, var(--accent)); stroke-width: 2; rx: 3px; }
+.post.nature-article .figure svg .node-dark { fill: var(--bg); stroke: var(--text); stroke-width: 2; rx: 3px; }
+.post.nature-article .figure svg .node-warm { fill: var(--bg); stroke: var(--text-dim); stroke-width: 1; stroke-dasharray: 5 4; rx: 3px; }
+.post.nature-article .figure svg .node-risk { fill: var(--bg); stroke: var(--text); stroke-width: 1.25; stroke-dasharray: 5 4; rx: 3px; }
+.post.nature-article .figure svg .label { font: 400 19px var(--font-display); fill: var(--text); }
+.post.nature-article .figure svg .small,
+.post.nature-article .figure svg .tiny { font-weight: 400; paint-order: stroke; stroke: var(--bg); stroke-width: 5px; stroke-linejoin: round; }
+.post.nature-article .figure svg .label.on-dark,
+.post.nature-article .figure svg .small.on-dark,
+.post.nature-article .figure svg .tiny.on-dark,
+.post.nature-article .figure svg .on-dark { fill: var(--text); }
+.post.nature-article .figure svg .small.on-dark,
+.post.nature-article .figure svg .tiny.on-dark { fill: var(--text-dim); }
+.post.nature-article .figure svg .connector { stroke-width: 2; }
+.post.nature-article .figure svg .connector-risk { stroke: var(--text); stroke-width: 1.5; stroke-dasharray: 6 5; }
+.post.nature-article .figure svg marker[id$="risk"] path { fill: var(--text); }
+.post.nature-article .figure svg .water-band { stroke: var(--figure-accent, var(--accent)); stroke-width: 10; opacity: .1; }
