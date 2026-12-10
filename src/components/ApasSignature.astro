@@ -5,11 +5,12 @@ const offers = {
   'climb/adapt-dont-pivot': ['Your experience. Your next chapter.', 'Bring what you know to what you learn next. Tell us where you are starting and what you want to be able to do. Ask about the One Water AI Academy and find a useful next step.'],
   'climb/in-your-head': ['Turn a recurring question into a next step.', 'If your team keeps circling the same decision, a fresh perspective can help clarify the problem, its owner, and a practical way forward. Let’s talk about the question you are carrying.'],
   'writing/fifty-steps-back': ['Make your first step back count.', 'Before the next AI investment, choose one decision your team needs to make better. We can examine the records behind it, expose the gaps, and map a practical route to readiness.'],
+  'writing/ai-is-both-a-shock-and-a-stress': ['Turn AI pressure into learning capability.', 'AI is reaching utilities as a shock and a stress. Bring one decision, one workflow, or one training need, and APAS can help your team connect data readiness, AI governance, and practical learning.'],
   'writing/data-governance': ['Could your team trace one important decision?', 'From the source record to the report or model, find out where ownership, meaning, and evidence are missing—and what it would take to connect them.'],
   'writing/vital-signs': ['Which result should your next investment change?', 'Start with one operational question. We can assess whether your existing records support a credible baseline and identify what needs to improve before you trust the curve.'],
 };
 const governance = path === 'writing/governance-at-operating-speed';
-const academy = ['climb/adapt-dont-pivot','writing/governance-at-operating-speed'].includes(path);
+const academy = ['climb/adapt-dont-pivot','writing/governance-at-operating-speed','writing/ai-is-both-a-shock-and-a-stress'].includes(path);
 const utility = path.startsWith('writing/') && !academy;
 const [heading, intro] = offers[path] || ['Turn perspective into a practical next step.', 'If this way of thinking resonates with a challenge in your organization, let’s discuss where experience, better information, and a clearer decision could help.'];
 const subject = governance ? `APAS governance and implementation inquiry — ${article}` : academy ? `Academy learning inquiry — ${article}` : utility ? 'APAS Data Readiness Diagnostic' : 'APAS advisory conversation';

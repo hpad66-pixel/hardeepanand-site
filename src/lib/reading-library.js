@@ -7,6 +7,7 @@ const editorial = {
  'vital-signs': { topic:'Water & systems', visual:'curve', takeaway:'Follow the operating curve before and after the investment.', summary:'A capital plan tells us what we spent. The operating curve helps us ask what changed for the system.' },
  'data-governance': { topic:'AI & governance', visual:'connections', takeaway:'Give each critical record an identity, an owner, and a traceable history.', summary:'From knowledge held by a few people to evidence the whole utility can find, understand, and use.' },
  'fifty-steps-back': { topic:'AI & governance', visual:'steps', takeaway:'Choose one decision. Understand its data before introducing AI.', summary:'A practical case for understanding the foundations before accelerating—and making every step forward count.' },
+ 'ai-is-both-a-shock-and-a-stress': { topic:'AI & governance', visual:'pulse', takeaway:'Name whether AI is showing up as a shock, a stress, or both.', summary:'A resilience lens for utilities facing AI pressure, data center impacts, data readiness, and workforce learning.' },
  'adapt-dont-pivot': { topic:'Life & learning', visual:'weave', takeaway:'Weave your experience and new tools into one useful workflow.', summary:'Our experience comes with us. Continuous learning helps us put it to work in new ways.' },
  'in-your-head': { topic:'Life & learning', visual:'loop', takeaway:'Name the thought, choose a manageable action, and define what done means.', summary:'A personal reflection on moving from a circling thought to a next step we can take—or ask for help with.' },
 };

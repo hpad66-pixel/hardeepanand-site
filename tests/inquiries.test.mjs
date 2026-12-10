@@ -31,6 +31,14 @@ test('academy inquiries retain learning intent and article context',async()=>{
  assert.equal(payload.metadata.message,data.message);
 });
 
+test('AI shock and stress article inquiries retain academy learning intent',async()=>{
+ const {env}=setup();let payload;
+ const response=await submitInquiry({env,request:req({...data,articlePath:'/writing/ai-is-both-a-shock-and-a-stress/'})},async(url,options)=>{payload=JSON.parse(options.body);return new Response(JSON.stringify({data:{candidateId:'academy-ai-test'}}),{status:202});});
+ assert.equal(response.status,202);
+ assert.equal(payload.metadata.interest,'academy-learning');
+ assert.equal(payload.context.campaign,'/writing/ai-is-both-a-shock-and-a-stress/');
+});
+
 test('governance article inquiries retain the broader implementation interest',async()=>{
  const {env}=setup();let payload;
  const response=await submitInquiry({env,request:req({...data,articlePath:'/writing/governance-at-operating-speed/'})},async(url,options)=>{payload=JSON.parse(options.body);return new Response(JSON.stringify({data:{candidateId:'governance-test'}}),{status:202});});

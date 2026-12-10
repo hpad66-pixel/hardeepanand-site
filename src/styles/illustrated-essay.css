@@ -128,3 +128,61 @@
   .editorial-figure .vs-motion { animation: none !important; }
   .editorial-figure .figure-replay { display: none !important; }
 }
+
+.shockstress-svg { display: block; width: 100%; height: auto; overflow: visible; }
+.shockstress-svg text { font-family: var(--font-body); fill: var(--text); }
+.shockstress-label { font: 650 17px/1 var(--font-body); letter-spacing: -.01em; }
+.shockstress-micro { font: 500 12px/1 var(--font-label); letter-spacing: .08em; text-transform: uppercase; fill: var(--text-dim) !important; }
+.shockstress-caption { font: italic 19px/1.2 var(--font-display) !important; fill: var(--text-dim) !important; }
+.shockstress-caption.small { font-size: 14px !important; font-style: normal !important; font-family: var(--font-body) !important; }
+.ai-core-title { font: 700 44px/1 var(--font-body) !important; letter-spacing: -.05em; fill: #fff !important; }
+.ai-core-subtitle { font: 500 15px/1 var(--font-label) !important; letter-spacing: .12em; text-transform: uppercase; fill: rgba(255,255,255,.88) !important; }
+.shockstress-stage:not(.is-visible) .shock-motion,
+.shockstress-stage:not(.is-visible) .stress-motion { animation-play-state: paused; }
+.shockstress-stage.is-resetting .shock-motion,
+.shockstress-stage.is-resetting .stress-motion { animation: none; }
+.shockstress-stage.is-visible .shock-motion { animation: shockPulse 4.8s cubic-bezier(.2,.8,.2,1) both; transform-box: fill-box; transform-origin: center; }
+.shockstress-stage.is-visible .stress-motion { animation: stressBreathe 4.8s cubic-bezier(.2,.8,.2,1) both; transform-box: fill-box; transform-origin: center; }
+.shockstress-stage.is-visible .stack-flow,
+.shockstress-stage.is-visible .stewardship-river,
+.shockstress-stage.is-visible .stewardship-river-light { stroke-dasharray: 960; stroke-dashoffset: 960; animation: drawShockStress 4.8s cubic-bezier(.2,.8,.2,1) both; }
+.shockstress-stage.is-visible .delay-1 { animation-delay: .45s; }
+.shockstress-stage.is-visible .delay-2 { animation-delay: .9s; }
+.related-essay-card { margin: 46px 0; padding: 26px 30px; border-block: 1px solid var(--line); background: linear-gradient(90deg, rgba(23,75,197,.08), transparent 70%); }
+.related-essay-card span { display: block; color: #174bc5; font: 600 11px/1.5 var(--font-label); letter-spacing: .16em; text-transform: uppercase; }
+.related-essay-card a { display: inline-block; margin-top: 10px; color: var(--text); font: italic 400 31px/1.12 var(--font-display); text-decoration-thickness: 1px; text-underline-offset: 5px; }
+.related-essay-card p { margin: 12px 0 0; color: var(--text-dim); font: 16px/1.65 var(--font-body); }
+[data-theme='obsidian'] .related-essay-card span { color: #91b3ff; }
+
+@keyframes shockPulse {
+  0% { opacity: .55; transform: scale(.97); }
+  22% { opacity: 1; transform: scale(1.025); }
+  52% { transform: scale(1); }
+  100% { opacity: 1; transform: scale(1); }
+}
+@keyframes stressBreathe {
+  0% { opacity: .5; transform: translateY(4px); }
+  38% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+@keyframes drawShockStress {
+  0% { stroke-dashoffset: 960; opacity: .1; }
+  65% { stroke-dashoffset: 0; opacity: .8; }
+  100% { stroke-dashoffset: 0; opacity: .72; }
+}
+
+@media (max-width: 600px) {
+  .shockstress-label { font-size: 15px; }
+  .shockstress-micro { font-size: 10px; }
+  .shockstress-caption { font-size: 16px !important; }
+  .related-essay-card { padding: 24px 0; background: transparent; }
+  .related-essay-card a { font-size: 28px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .editorial-figure .shock-motion,
+  .editorial-figure .stress-motion,
+  .editorial-figure .stack-flow,
+  .editorial-figure .stewardship-river,
+  .editorial-figure .stewardship-river-light { animation: none !important; stroke-dashoffset: 0 !important; }
+}

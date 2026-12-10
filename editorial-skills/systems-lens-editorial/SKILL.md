@@ -17,6 +17,8 @@ Use the Vital Signs pilot as the quality benchmark, not merely a color reference
 
 Review each diagram against its adjacent argument. Arrows must represent an actual dependency, sequence, or feedback path. Avoid duplicating prose with decorative quote images. Prefer diagrams that clarify a relationship readers could not grasp as quickly in text. Verify changing regulatory and numerical claims against primary sources; flag unresolved claims before publication.
 
+Before drafting or revising any diagram, write the figure's one-sentence systems claim in the working notes or implementation comments, then build the SVG around that claim. Reject superficial compliance: matching colors, fonts, SVG format, titles, and motion is not enough. If the figure can be removed without weakening the reader's understanding, it is not ready. Each animation must make a relationship visible, such as pressure arriving, a weak link appearing, evidence moving through lineage, accountability closing a loop, or stewardship replacing passive receipt. Do this check before showing the draft, not after Hardeep catches it.
+
 ## Approved visual language
 
 Ivory background #f5f3ed, ink #092b3e, deep cobalt accent #174bc5. Use the website’s theme variables so diagrams blend seamlessly into the article and work in dark mode. No separate colored canvas or pasted-card appearance. Inherit Newsreader for editorial serif titles and Inter for diagram labels and body text. Center figure titles with generous breathing room, an italic serif treatment, and a small numbered label as a deliberate break from prose.
