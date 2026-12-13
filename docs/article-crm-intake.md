@@ -52,3 +52,9 @@ Live GET readiness returned true for both endpoints. Two clearly synthetic conta
 Credential handling note: Cloudflare's copy buttons copy the header label along with the value; strip `CF-Access-Client-Id:` and `CF-Access-Client-Secret:` before storing. Existing encrypted values must be edited in place, not added under duplicate names. Confirm successful save before redeploying. Never log the values.
 
 Membership limits remain: APAS receives only separately consented website contact opt-ins. Substack subscription confirmation, unsubscribes, and the Substack membership list remain with Substack; automatic list synchronization is not implemented. Direct Substack subscribers do not automatically become CRM contacts. Local Astro preview has no Pages Functions and therefore still offers the direct Substack fallback.
+
+## Website newsletter (December 2026)
+
+This replaces the older homepage follow flow. The home, follow and guide pages use the same consent form. A successful CRM receipt plus explicit systems-lens-v1 consent creates one private IDEAS object under newsletter/v1/ per lowercased email address (SHA-256 key, JSON). The record holds the submitted name, email, source page, consent version, UTC time and receipt correlation ID. Prior website inquiries and Substack readers are excluded. CRM staging status remains requested.
+
+This is a single opt-in list. Mailbox ownership has not been verified. No email campaign or Substack sync runs here. Process unsubscribe emails to hardeep@apas.ai by removing the corresponding subscriber object and recording the opt-out with APAS before sending any edition. Use only the current list for delivery and honor suppressions. Keep exports private. Astro preview alone cannot process forms.

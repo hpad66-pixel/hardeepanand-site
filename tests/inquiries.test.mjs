@@ -80,3 +80,17 @@ test('reader signups do not claim success for CRM redirects or missing credentia
  assert.equal((await submitSubscription({env:{},request:req(reader)})).status,503);
  assert.equal((await submitSubscription({env,request:req(reader)},async()=>new Response(null,{status:302}))).status,502);
 });
+test('newsletter stores explicit consent once per email after CRM acceptance', async()=>{
+ const {env,stored}=setup();
+ const reader={...data,articlePath:'/guides/data/',newsletter:'systems-lens-v1'};
+ const submit=(fields={})=>submitSubscription({env,request:req({...reader,...fields})},async()=>Response.json({data:{candidateId:'test'}},{status:202}));
+ for(const fields of [{consent:false},{website:'spam'},{articlePath:'/admin/'}]) assert.equal((await submit(fields)).status,400);
+ assert.equal(stored.size,0);
+ for(const articlePath of ['/guides/data/','/','/follow/','/guides/','/guides/stool/','/guides/audit/']){
+  assert.equal((await (await submit({articlePath,id:crypto.randomUUID()})).json()).subscribed,true);
+  env.ENGAGE.get=async()=>null;
+ }
+ const records=[...stored].filter(([k])=>k.startsWith('newsletter/'));
+ assert.equal(records.length,1);
+ assert.equal(JSON.parse(records[0][1]).source,'/guides/data/');
+});

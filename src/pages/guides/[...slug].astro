@@ -1,0 +1,51 @@
+---
+import Base from '../../layouts/Base.astro';
+import ReaderSignup from '../../components/ReaderSignup.astro';
+import { guides } from '../../lib/guides.js';
+export function getStaticPaths() {
+  return [undefined, ...guides.map(g => g.slug)].map(slug => ({params:{slug}}));
+}
+const {slug} = Astro.params;
+const selected = guides.find(g => g.slug === slug);
+const items = selected ? [selected] : guides;
+---
+<Base title={selected?.title ?? 'Guides for water utilities'} active="/guides/"
+ description={selected?.intro ?? 'Free checklists and worksheets for water utility teams working on data readiness, AI adoption and resilience.'}>
+ <div class="library">
+   {selected ? <a href="/guides/">← All field guides</a> :
+    <header><span>The Systems Lens · Field guides</span>
+     <h1>For your next utility meeting</h1>
+     <p>Choose a question your team needs to answer. Each three-page guide is free to download and share. No email required.</p>
+    </header>}
+   {items.map(g => (
+    <article>
+      <a class="cover" href={selected ? '/guides/'+g.file : '/guides/'+g.slug+'/'} aria-label={selected ? 'Open PDF' : g.title}><img src={'/guides/'+g.slug+'.png'} alt="" /></a>
+      <div>
+       <span>{g.slug} · {g.detail}</span>
+       {selected ? <h1>{g.title}</h1> : <h2><a href={'/guides/'+g.slug+'/'}>{g.title}</a></h2>}
+       <p>{g.intro}</p>
+       <a class="download" href={'/guides/'+g.file} download>Download PDF ↓</a>
+       <aside>Related essay · <a href={'/writing/'+g.essay+'/'}>{g.reading}</a></aside>
+      </div>
+    </article>
+   ))}
+ </div>
+ <ReaderSignup />
+</Base>
+<style>
+.library{width:min(1040px,90%);margin:clamp(38px,6vw,88px) auto;font:16px/1.6 var(--font-body)}
+header{padding-bottom:30px}
+span{font:700 11px/1.6 var(--font-body);text-transform:uppercase;letter-spacing:.12em;color:var(--publication-gold)}
+h1,h2{font:400 clamp(38px,5.4vw,72px)/1.06 var(--font-display);letter-spacing:-.03em;margin:16px 0;text-wrap:balance}
+h2{font-size:clamp(32px,3.7vw,48px)}
+p{max-width:60ch;color:var(--text-dim);font-size:clamp(16px,1.4vw,19px);margin:18px 0 24px}
+article{display:grid;grid-template-columns:30% 1fr;gap:6%;align-items:center;border-top:1px solid var(--line);padding:44px 0;margin-top:24px}
+.cover{display:grid;place-items:center;background:color-mix(in srgb,var(--publication-gold) 14%,var(--bg));padding:10%}
+img{display:block;width:100%;box-shadow:0 8px 15px #15161724}
+a{color:inherit;text-underline-offset:4px}
+h2 a{text-decoration:none}
+h2 a:hover{text-decoration:underline}
+.download{display:inline-block;padding:13px 21px;background:var(--text);color:var(--bg);font:600 15px/1.5 var(--font-body);text-decoration:none}
+aside{font-size:14px;margin-top:24px}
+@media(max-width:700px){article{display:flex;flex-direction:column-reverse;gap:26px;align-items:start;padding:28px 0}.cover{width:100%;padding:18px;box-sizing:border-box}img{width:154px}header{padding-bottom:0}}
+</style>

@@ -178,8 +178,8 @@ try {
   assert.equal(await page.locator('#newsletter-email').evaluate(el=>el.checkValidity()),false);
   await page.locator('#newsletter-email').fill('reader@example.com');
   assert.equal(await page.locator('#newsletter-email').evaluate(el=>el.checkValidity()),true);
-  assert.match(await page.locator('[data-signup-form]').getAttribute('action'),/^https:\/\//);
-  report.interactions.push({signup:'input typing, validity and external form destination checked; nothing submitted'});
+  assert.equal(await page.locator('[data-signup-form]').getAttribute('action'),'/api/subscriptions');
+  report.interactions.push({signup:'input typing, validity and newsletter form destination checked; nothing submitted'});
   await page.locator('.notebook-work-note summary').click();
   const video=await page.locator('.notebook-work-note video').evaluate(async el=>{
     el.load();
