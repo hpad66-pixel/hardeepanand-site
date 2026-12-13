@@ -1,0 +1,44 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Newsletter preferences">
+  <section>
+    <h1>The Systems Lens</h1>
+    <p id="notice" role="status">Open the link in your email to manage your subscription.</p>
+    <button hidden type="button"></button>
+    <p><a href="/follow/">Newsletter signup</a> · <a href="/guides/">Field guides</a></p>
+    <noscript>Please enable JavaScript or email hardeep@apas.ai for help.</noscript>
+  </section>
+</Base>
+<script>
+ const [action,member,token]=location.hash.slice(1).split('/');
+ const button=document.querySelector<HTMLButtonElement>('main section button')!;
+ const note=document.getElementById('notice')!;
+ if(['confirm','stop'].includes(action)&&member&&token){
+   history.replaceState(null,'',location.pathname);
+   const confirm=action==='confirm';
+   button.textContent=confirm?'Confirm subscription':'Unsubscribe';
+   note.textContent=confirm?'Receive new essays from Hardeep Anand by email?':'Stop receiving The Systems Lens by email?';
+   button.hidden=false;
+   button.onclick=async()=>{
+     button.disabled=true;
+     try{
+       const res=await fetch('/api/subscriptions',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,member,token})});
+       const data=await res.json();
+       if(!res.ok||data.state!==(confirm?'active':'stopped'))throw Error();
+       button.hidden=true;
+       note.textContent=confirm?'You’re subscribed. Welcome to The Systems Lens.':'You’re unsubscribed. You won’t receive any more editions.';
+     }catch{
+       note.textContent='We couldn’t complete this request. Check the link or email hardeep@apas.ai for help.';
+       button.disabled=false;
+     }
+   };
+ }
+</script>
+<style>
+ section{max-width:680px;margin:10vh auto;padding:24px}
+ h1{font:normal clamp(38px,6vw,68px)/1.1 var(--font-display)}
+ p{font:18px/1.6 var(--font-body)}
+ button{background:var(--text);color:var(--bg);border:0;padding:16px 24px;font:600 16px var(--font-body);cursor:pointer}
+ a{color:inherit}
+</style>

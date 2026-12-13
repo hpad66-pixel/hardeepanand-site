@@ -1,3 +1,4 @@
+import {enroll,manage} from './newsletter.js';
 const endpoint = 'https://apascrm.com/api/v1/partner/contact-candidates';
 const json = (status, data) => new Response(JSON.stringify(data), {status, headers:{'Content-Type':'application/json','Cache-Control':'no-store'}});
 export const configured = env => !!(env.IDEAS && env.ENGAGE && env.APAS_CRM_API_KEY && env.APAS_ORGANIZATION_ID && env.APAS_SITE_ID && env.CF_ACCESS_CLIENT_ID && env.CF_ACCESS_CLIENT_SECRET);
@@ -20,6 +21,7 @@ export async function submitInquiry({request,env}, fetcher=fetch, kind='inquiry'
   let size=0,chunks=[];for(;;){const {done,value}=await reader.read();if(done)break;size+=value.length;if(size>16000){await reader.cancel();return json(413,{error:'Please shorten your note.'});}chunks.push(value);}
   let input;try{const bytes=new Uint8Array(size);let offset=0;for(const chunk of chunks){bytes.set(chunk,offset);offset+=chunk.length;}input=JSON.parse(new TextDecoder().decode(bytes));}catch{return json(400,{error:'Invalid submission.'});}
   if(!input || typeof input!=='object' || Array.isArray(input))return json(400,{error:'Invalid submission.'});
+  if(subscription && input.action) return manage(env.IDEAS,input);
   if(input.website)return json(400,{error:'Unable to accept this submission.'});
   const clean=(v,max)=>typeof v==='string'&&v.trim().length<=max?v.trim():null;
   const newsletter = subscription && input.newsletter === 'systems-lens-v1';
@@ -27,7 +29,7 @@ export async function submitInquiry({request,env}, fetcher=fetch, kind='inquiry'
     ? /^\/(?:follow\/|guides\/(?:data\/|audit\/|stool\/)?)?$/.test(input.articlePath)
     : input.articlePath === '/';
   const name=clean(input.name,100),email=clean(input.email,254),company=clean(input.company||'',150),message=newsletter?'Subscribe to The Systems Lens email newsletter.':subscription?'Reader asked to be notified about new Systems Lens essays and related APAS ideas.':clean(input.message,4000),articlePath=clean(input.articlePath,200);
-  if(!name||!email||!/^\S+@\S+\.\S+$/.test(email)||company===null||!message||input.consent!==true||!(subscription ? allowedSource : /^\/(writing|climb)\/[a-z0-9-]+\/$/.test(articlePath||''))||!/^\w{8}-\w{4}-4\w{3}-[89ab]\w{3}-\w{12}$/i.test(input.id||'')) return json(400,{error:'Please provide your name, email, note, and permission to respond.'});
+  if(!name||!email||(newsletter&&!/^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/i.test(email))||!/^\S+@\S+\.\S+$/.test(email)||company===null||!message||input.consent!==true||!(subscription ? allowedSource : /^\/(writing|climb)\/[a-z0-9-]+\/$/.test(articlePath||''))||!/^\w{8}-\w{4}-4\w{3}-[89ab]\w{3}-\w{12}$/i.test(input.id||'')) return json(400,{error:'Please provide your name, email, note, and permission to respond.'});
   const submission={id:input.id,name,email,company,message,articlePath,consent:true,...(newsletter?{newsletter:input.newsletter}:{}),...(subscription?{kind}: {})};
   const key=`website-inquiries/v1/${input.id}.json`;
   const existing=await env.IDEAS.get(key);let record=existing?await existing.json():null;
@@ -39,10 +41,10 @@ export async function submitInquiry({request,env}, fetcher=fetch, kind='inquiry'
     const normalized = email.toLowerCase();
     const digest = await crypto.subtle.digest('SHA-256',new TextEncoder().encode(normalized));
     const keyHash = Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,'0')).join('');
-    await env.IDEAS.put('newsletter/v1/'+keyHash+'.json', JSON.stringify({
+    await enroll(env.IDEAS,'newsletter/v1/'+keyHash+'.json',{
       name, email:normalized, source:articlePath, consentVersion:input.newsletter, createdAt, id:input.id
-    }), {onlyIf:{etagDoesNotMatch:'*'},httpMetadata:{contentType:'application/json'}});
-    return json(202,{accepted:true,subscribed:true});
+    });
+    return json(202,{accepted:true,pending:true});
   }
   if(record?.receipt)return finish(record.createdAt);
   if(!record){

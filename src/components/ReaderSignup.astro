@@ -38,10 +38,10 @@
    try {
      const res = await fetch(form.action, {method:'POST',headers:{'Content-Type':'application/json'},body});
      const data = await res.json();
-     if (!res.ok || !data.subscribed) throw new Error(data.error || 'Please retry.');
+     if (!res.ok || !data.pending) throw new Error(data.error || 'Please retry.');
      form.reset();
-     button.textContent = 'Subscribed';
-     status.textContent = 'Thank you for joining The Systems Lens.';
+     button.textContent = 'Request received';
+     status.textContent = 'If you’re new, look for a confirmation email from hardeep@apas.ai. Open the link and confirm to finish signing up.';
    } catch {
      status.textContent = 'We could not confirm your signup. Please try again or email Hardeep below.';
      button.disabled = false;

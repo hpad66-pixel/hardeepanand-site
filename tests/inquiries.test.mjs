@@ -87,10 +87,35 @@ test('newsletter stores explicit consent once per email after CRM acceptance', a
  for(const fields of [{consent:false},{website:'spam'},{articlePath:'/admin/'}]) assert.equal((await submit(fields)).status,400);
  assert.equal(stored.size,0);
  for(const articlePath of ['/guides/data/','/','/follow/','/guides/','/guides/stool/','/guides/audit/']){
-  assert.equal((await (await submit({articlePath,id:crypto.randomUUID()})).json()).subscribed,true);
+  assert.equal((await (await submit({articlePath,id:crypto.randomUUID()})).json()).pending,true);
   env.ENGAGE.get=async()=>null;
  }
  const records=[...stored].filter(([k])=>k.startsWith('newsletter/'));
  assert.equal(records.length,1);
  assert.equal(JSON.parse(records[0][1]).source,'/guides/data/');
+});
+test('newsletter actions require the right private link and stale requests cannot reopen an opt-out',async()=>{
+ const {env,stored}=setup();
+ const reader={...data,articlePath:'/follow/',newsletter:'systems-lens-v1'};
+ const post=body=>submitSubscription({env,request:req(body)},async()=>Response.json({data:{candidateId:'ok'}},{status:202}));
+ assert.equal((await post(reader)).status,202);
+ const key=[...stored.keys()].find(k=>k.startsWith('newsletter/'));
+ const member=key.split('/')[2].split('.')[0];
+ const entry=JSON.parse(stored.get(key));
+ assert.equal(entry.state,'pending');
+ const allow={member,action:'confirm',token:entry.confirm};
+ const stop={member,action:'stop',token:entry.stop};
+ assert.equal((await post({...allow,token:entry.stop})).status,400);
+ assert.equal((await post({...stop,action:'other'})).status,400);
+ env.IDEAS.put=async(k,v)=>{stored.set(k,v);return {etag:'new'};};
+ assert.equal((await (await post(allow)).json()).state,'active');
+ assert.equal((await post(allow)).status,400);
+ assert.equal((await (await post(stop)).json()).state,'stopped');
+ await post(reader);
+ assert.equal(JSON.parse(stored.get(key)).state,'stopped');
+ assert.equal((await post(allow)).status,400);
+ await new Promise(r=>setTimeout(r,4));
+ await post({...reader,id:crypto.randomUUID()});
+ assert.equal(JSON.parse(stored.get(key)).state,'pending');
+ assert.equal((await post(stop)).status,400);
 });
