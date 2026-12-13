@@ -119,3 +119,12 @@ test('newsletter actions require the right private link and stale requests canno
  assert.equal(JSON.parse(stored.get(key)).state,'pending');
  assert.equal((await post(stop)).status,400);
 });
+test('a delayed CRM cannot prevent double opt-in',async()=>{
+ const {env,stored}=setup();
+ const reader={...data,articlePath:'/follow/',newsletter:'systems-lens-v1'};
+ let background;
+ const res=await submitSubscription({env,request:req(reader),waitUntil:job=>{background=job}},async()=>{throw Error('CRM offline')});
+ assert.equal((await res.json()).pending,true);
+ assert.equal((await background).status,502);
+ assert.equal(JSON.parse([...stored].find(([key])=>key.startsWith('newsletter/'))[1]).state,'pending');
+});

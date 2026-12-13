@@ -12,9 +12,9 @@ const interestForArticle = (articlePath, subscription) => {
   if (articlePath.startsWith('/writing/')) return 'data-readiness';
   return 'advisory';
 };
-export async function submitInquiry({request,env}, fetcher=fetch, kind='inquiry') {
+export async function submitInquiry({request,env,waitUntil}, fetcher=fetch, kind='inquiry') {
   const subscription=kind==='subscription';
-  if(!configured(env)) return json(503,{error:'Online delivery is unavailable. Please use the email link.'});
+  if(!configured(env) && !(subscription && env.IDEAS && env.ENGAGE)) return json(503,{error:'Online delivery is unavailable. Please use the email link.'});
   if(request.headers.get('Origin')!==new URL(request.url).origin) return json(403,{error:'Please submit from this website.'});
   if(!request.headers.get('Content-Type')?.startsWith('application/json')) return json(415,{error:'Invalid submission format.'});
   const reader=request.body?.getReader(); if(!reader)return json(400,{error:'Missing note.'});
@@ -25,6 +25,7 @@ export async function submitInquiry({request,env}, fetcher=fetch, kind='inquiry'
   if(input.website)return json(400,{error:'Unable to accept this submission.'});
   const clean=(v,max)=>typeof v==='string'&&v.trim().length<=max?v.trim():null;
   const newsletter = subscription && input.newsletter === 'systems-lens-v1';
+  if(!newsletter && !configured(env))return json(503,{error:'Delivery unavailable.'});
   const allowedSource = newsletter
     ? /^\/(?:follow\/|guides\/(?:data\/|audit\/|stool\/)?)?$/.test(input.articlePath)
     : input.articlePath === '/';
@@ -57,12 +58,21 @@ export async function submitInquiry({request,env}, fetcher=fetch, kind='inquiry'
     const inserted=await env.IDEAS.put(key,JSON.stringify(record),{onlyIf:{etagDoesNotMatch:'*'},httpMetadata:{contentType:'application/json'}});
     if(!inserted){const winner=await env.IDEAS.get(key);record=winner?await winner.json():null;if(!record)return json(503,{error:'Unable to save the note. Please retry.'});if(JSON.stringify(record.submission)!==JSON.stringify(submission))return json(409,{error:'This submission changed. Please reload before retrying.'});if(record.receipt)return finish(record.createdAt);}
   }
+  // Persist consent first. CRM staging cannot block confirmation or opt-out.
+  if(newsletter){
+    const pending=await finish(record.createdAt);
+    if(waitUntil && configured(env))waitUntil(deliver());
+    return pending;
+  }
+  return deliver();
+  async function deliver(){
   let response;
   try{response=await fetcher(endpoint,{method:'POST',redirect:'manual',signal:AbortSignal.timeout(15000),headers:{'Content-Type':'application/json','Authorization':`Bearer ${env.APAS_CRM_API_KEY}`,'X-APAS-Organization-ID':env.APAS_ORGANIZATION_ID,'CF-Access-Client-Id':env.CF_ACCESS_CLIENT_ID,'CF-Access-Client-Secret':env.CF_ACCESS_CLIENT_SECRET},body:JSON.stringify({externalId:submission.id,source:'website',person:{displayName:name,email,...(company?{companyName:company}:{})},context:{siteId:env.APAS_SITE_ID,...(env.APAS_PROJECT_ID?{projectId:env.APAS_PROJECT_ID}:{}),campaign:articlePath},consent:{recorded:true,reference:(newsletter?'Systems Lens newsletter v1 opt-in to email and APAS storage of name and email: ':subscription?'Website follow request: permission for APAS to store contact details and connect about these ideas; ':'Website inquiry: permission for APAS to store this note and respond; ')+record.createdAt},metadata:{message,...(newsletter?{newsletter:'systems-lens-v1'}:{}),form:subscription?'systems-lens-reader':'systems-lens-article',...(subscription?{followStatus:'requested',followChannel:'apas'}:{}),interest:interestForArticle(articlePath,subscription),articleUrl:`https://hardeepanand.com${articlePath}`}})});}catch{return json(502,{error:'Your note is saved, but delivery is delayed. Please retry or contact us by email.'});}
   const result=await response.json().catch(()=>({}));
   if(response.status!==202||!result.data?.candidateId)return json(502,{error:'Your note is saved, but delivery is not confirmed. Please retry or contact us by email.'});
   await env.IDEAS.put(key,JSON.stringify({...record,status:'accepted',receipt:{candidateId:result.data.candidateId,acceptedAt:new Date().toISOString()}}),{httpMetadata:{contentType:'application/json'}});
-  return finish(record.createdAt);
+  return json(202,{accepted:true});
+  }
 }
 
 export const submitSubscription = (context, fetcher=fetch) => submitInquiry(context,fetcher,'subscription');
