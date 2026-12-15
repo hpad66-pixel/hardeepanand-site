@@ -28,6 +28,11 @@
 .notebook-home.wl-scope .notebook-about h2{font-size:44px}
 .notebook-home.wl-scope .reader-invitation h2{font-size:clamp(46px,5vw,64px)}
 
+/* The newest piece: its opening drawing stands in when it has no picture */
+.latest-visual .latest-drawing{display:block;width:100%;height:auto;padding:26px 22px;box-sizing:border-box;overflow:visible}
+.latest-visual .wl-hand{fill:var(--wl-note)}
+.latest-visual .wl-ink-text{fill:var(--wl-ink)}
+
 /* The stops */
 .water-stop{display:flex;align-items:center;gap:10px;margin:0 0 12px;color:var(--wl-note)}
 .water-stop b{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:50%;border:2px solid var(--wl-ink);background:var(--wl-white);color:var(--wl-ink);font:600 14px/1 var(--font-body);box-shadow:0 3px 0 var(--wl-ink)}

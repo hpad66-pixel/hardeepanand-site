@@ -4,6 +4,7 @@ import '../styles/home-editorial.css';
 import '../styles/waterworks.css';
 import '../styles/home-waterline.css';
 import WaterTap from '../components/WaterTap.astro';
+import { openers } from '../data/article-openers.js';
 import WaterLens from '../components/WaterLens.astro';
 import WaterLine from '../components/WaterLine.astro';
 import ReaderSignup from '../components/ReaderSignup.astro';
@@ -17,6 +18,8 @@ const figures = visualIndex(posts);
 const homepage = selectHomepageStories(posts);
 const lead = homepage.lead;
 const leadVisual = visualForPost(lead, figures);
+// When the newest piece has no picture of its own, show its opening drawing instead of an empty box.
+const leadDrawing = lead && !leadVisual.image ? openers[lead.slug] : null;
 const supportingStories = homepage.supporting.map((post) => ({ post, visual: visualForPost(post, figures) }));
 const evergreenStory = homepage.evergreen ? { post: homepage.evergreen, visual: visualForPost(homepage.evergreen, figures) } : null;
 const structuredData = [
@@ -69,7 +72,7 @@ const structuredData = [
           {leadVisual.image ? <picture>
             {leadVisual.mobileImage && <source media="(max-width: 600px)" srcset={leadVisual.mobileImage} />}
             <img src={leadVisual.image} alt={leadVisual.title} width="900" height="560" loading="lazy" decoding="async" />
-          </picture> : <span>{lead.topic}</span>}
+          </picture> : leadDrawing ? <svg class="latest-drawing" viewBox="0 0 600 300" aria-hidden="true" focusable="false"><g fill="none" stroke-linejoin="round" stroke-linecap="round" set:html={leadDrawing.svg} /></svg> : <span>{lead.topic}</span>}
         </a>
         <div class="latest-copy">
           <p class="notebook-label">NEWEST FEATURE <span>{lead.readMin} MIN READ</span></p>
