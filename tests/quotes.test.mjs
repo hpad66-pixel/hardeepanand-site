@@ -36,5 +36,10 @@ test('the gallery page offers copy, share and save, and is linked from the foote
   const page = fs.readFileSync('src/pages/quotes.astro', 'utf8');
   for (const hook of ['data-quote-action="copy"', 'data-quote-action="share"', 'data-quote-action="card"', 'linkedin.com/sharing/share-offsite', 'download', "'@type': 'Quotation'", 'prefers-reduced-motion']) assert.ok(page.includes(hook), hook);
   assert.match(page, /min-height:44px/);
+  // On phones the card and the wallpaper go to the share sheet, so they can be saved straight to Photos.
+  assert.match(page, /navigator\.share\(\{ files: \[file\] \}\)/);
+  assert.match(page, /navigator\.canShare\(\{ files: \[file\] \}\)/);
+  assert.match(page, /pointer: coarse/);
+  assert.match(page, /event\.preventDefault\(\);\n\s+const address/, 'the default download must be stopped before anything is awaited');
   assert.ok(fs.readFileSync('src/layouts/Base.astro', 'utf8').includes('href="/quotes/"'));
 });
