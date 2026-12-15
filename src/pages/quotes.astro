@@ -15,6 +15,8 @@ const numbered = quotes.map((quote, index) => ({
   number: String(quotes.length - index).padStart(2, '0'),
   card: existsSync(`public/quotes/${quote.id}.png`),
   wallpaper: existsSync(`public/quotes/wallpapers/${quote.id}.png`),
+  // A scan code that opens this line on a phone, for readers who are on a computer.
+  scan: existsSync(`public/quotes/qr/${quote.id}.png`),
 }));
 const topics = [...new Set(numbered.map((quote) => quote.topic).filter(Boolean))];
 const tones = ['deep', 'light', 'tint'];
@@ -54,7 +56,7 @@ const icons = {
 
   <section class="quotes-wall" aria-label="All lines" data-local-preview={String(import.meta.env.DEV)}>
     {numbered.map((quote, index) => (
-      <figure class:list={['quote-tile', index === 0 ? 'quote-lead' : `tone-${tones[index % tones.length]}`, `size-${size(quote.text)}`]} id={quote.id} data-id={quote.id} data-topic={quote.topic} data-quote={copyText(quote)}>
+      <figure class:list={['quote-tile', index === 0 ? 'quote-lead' : `tone-${tones[index % tones.length]}`, `size-${size(quote.text)}`]} id={quote.id} data-id={quote.id} data-topic={quote.topic} data-quote={copyText(quote)} data-scan={quote.scan ? `/quotes/qr/${quote.id}.png` : undefined}>
         <span class="quote-number">No. {quote.number}</span>
         <span class="quote-mark" aria-hidden="true">“</span>
         <blockquote><p>{quote.text}</p></blockquote>
@@ -88,6 +90,28 @@ const icons = {
   </section>
   <div class="quotes-signup"><ReaderSignup /></div>
   <p class="quote-toast" data-quote-toast role="status" aria-live="polite" hidden></p>
+
+  <dialog class="quote-send" data-send aria-labelledby="quote-send-title">
+    <button type="button" class="quote-send-close" data-send-close aria-label="Close">×</button>
+    <div data-send-desk>
+      <span class="kicker">From this screen to your phone</span>
+      <h2 id="quote-send-title">Point your phone's camera here.</h2>
+      <img class="quote-send-code" data-send-code width="232" height="232" alt="A scan code that opens this line on your phone" />
+      <p>Your phone opens this line with a Save button. One tap and it is in your photos.</p>
+      <a class="text-link" data-send-download download>Or download it to this computer</a>
+    </div>
+    <div data-send-phone hidden>
+      <span class="kicker">Save this line</span>
+      <h2 id="quote-send-title-phone">Keep it on your phone.</h2>
+      <img class="quote-send-preview" data-send-preview width="160" height="200" alt="" />
+      <div class="quote-send-ways">
+        <button type="button" class="btn solid" data-send-save="wallpaper">Save the wallpaper</button>
+        <button type="button" class="btn" data-send-save="card">Save the Instagram card</button>
+      </div>
+      <p>Choose Save Image. To use the wallpaper, open it in Photos and choose Use as Wallpaper.</p>
+      <p class="quote-send-note" data-send-note role="status" aria-live="polite"></p>
+    </div>
+  </dialog>
 </Base>
 
 <style>
@@ -153,7 +177,22 @@ const icons = {
   .quotes-foot p{flex-basis:100%}
 }
 @media (prefers-reduced-motion:reduce){.quote-tile{transition:none}.quote-tile:hover{transform:none}.quote-ripple{display:none}.quote-heart.is-pop svg{animation:none}}
-@media print{.quote-actions,.quote-save,.quote-foot,.quotes-filter,.quotes-foot,.quotes-signup,.quote-toast{display:none!important}.quotes-wall{columns:2}}
+.quote-send{position:fixed;inset:0;margin:auto;max-height:calc(100dvh - 32px);overflow:auto;width:min(430px,calc(100vw - 32px));padding:34px 28px 28px;border:1px solid var(--line);border-radius:18px;background:var(--bg);color:var(--text);text-align:center;box-shadow:0 24px 70px rgba(9,43,62,.28)}
+.quote-send::backdrop{background:rgba(6,24,34,.6)}
+.quote-send h2{font:400 28px/1.15 var(--font-display);margin:10px 0 18px}
+.quote-send p{font:15px/1.6 var(--font-body);color:var(--text-dim);margin:16px auto 0;max-width:34ch}
+.quote-send [hidden]{display:none!important}
+.quote-send .quote-send-note{min-height:1.6em;margin-top:8px;color:var(--text);font-weight:600}
+.quote-send .quote-send-note:empty{display:none}
+.quote-send-code{display:block;width:232px;height:232px;margin:0 auto;border-radius:12px;background:#fff}
+.quote-send-preview{display:block;width:160px;height:200px;margin:0 auto;border-radius:10px;object-fit:cover;box-shadow:0 10px 30px rgba(9,43,62,.22)}
+.quote-send-ways{display:grid;gap:10px;margin-top:20px}
+.quote-send-ways .btn{justify-content:center;min-height:48px;width:100%}
+.quote-send .text-link{display:inline-flex;align-items:center;min-height:44px;margin-top:10px}
+.quote-send-close{position:absolute;top:8px;right:8px;width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:var(--text-dim);font:400 26px/1 var(--font-body);cursor:pointer}
+.quote-send-close:hover{color:var(--text)}
+.quote-send-close:focus-visible,.quote-send .btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media print{.quote-actions,.quote-save,.quote-foot,.quotes-filter,.quotes-foot,.quotes-signup,.quote-toast,.quote-send{display:none!important}.quotes-wall{columns:2}}
 </style>
 
 <script>
@@ -199,6 +238,82 @@ const icons = {
       .catch(() => {});
   };
 
+  // Getting a picture into a phone's photos.
+  // On a phone the picture goes to the phone's own share sheet, where Save Image puts it in Photos.
+  // A website cannot set a wallpaper itself, so that last step stays with the reader.
+  // On a computer a scan code opens this page on the reader's phone, on the same line.
+  const onPhone = () => matchMedia('(pointer: coarse)').matches && typeof navigator.canShare === 'function';
+  const picture = (id: string, kind: string) => ({ address: kind === 'wallpaper' ? `/quotes/wallpapers/${id}.png` : `/quotes/${id}.png`, name: `${id}${kind === 'wallpaper' ? '-wallpaper' : ''}.png` });
+  // Pictures are fetched once and kept, so a second tap can hand one over at once.
+  const fetched = new Map<string, Promise<File>>();
+  const fileFor = (address: string, name: string) => {
+    if (!fetched.has(address)) {
+      const loading = fetch(address).then(response => { if (!response.ok) throw new Error('missing'); return response.blob(); }).then(blob => new File([blob], name, { type: 'image/png' }));
+      loading.catch(() => fetched.delete(address));
+      fetched.set(address, loading);
+    }
+    return fetched.get(address)!;
+  };
+  const saveToPhone = async (address: string, name: string): Promise<'shared' | 'cancelled' | 'blocked' | 'unsupported'> => {
+    if (typeof navigator.canShare !== 'function') return 'unsupported';
+    try {
+      const file = await fileFor(address, name);
+      if (!navigator.canShare({ files: [file] })) return 'unsupported';
+      await navigator.share({ files: [file] });
+      return 'shared';
+    } catch (error) {
+      // Closing the share sheet is not an error. A phone that wants a fresh tap says NotAllowedError.
+      const reason = (error as Error).name;
+      return reason === 'AbortError' ? 'cancelled' : reason === 'NotAllowedError' ? 'blocked' : 'unsupported';
+    }
+  };
+
+  const dialog = document.querySelector<HTMLDialogElement>('[data-send]');
+  const canAsk = Boolean(dialog && typeof dialog.showModal === 'function');
+  let sending = '';
+  // A message inside the box. The page's own toast sits behind an open box, so it cannot be used here.
+  const note = (message: string) => { const line = dialog?.querySelector<HTMLElement>('[data-send-note]'); if (line) line.textContent = message; };
+  const openSend = (tile: HTMLElement, mode: 'desk' | 'phone', kind = 'wallpaper') => {
+    if (!dialog || !canAsk) return false;
+    sending = tile.dataset.id!;
+    const desk = dialog.querySelector<HTMLElement>('[data-send-desk]')!;
+    const phone = dialog.querySelector<HTMLElement>('[data-send-phone]')!;
+    desk.hidden = mode !== 'desk'; phone.hidden = mode !== 'phone';
+    // The box is named by whichever heading is showing.
+    dialog.setAttribute('aria-labelledby', mode === 'desk' ? 'quote-send-title' : 'quote-send-title-phone');
+    note('');
+    if (mode === 'desk') {
+      dialog.querySelector<HTMLImageElement>('[data-send-code]')!.src = tile.dataset.scan!;
+      const download = dialog.querySelector<HTMLAnchorElement>('[data-send-download]')!;
+      const { address, name } = picture(sending, kind);
+      download.href = address; download.download = name;
+    } else {
+      dialog.querySelector<HTMLImageElement>('[data-send-preview]')!.src = picture(sending, 'card').address;
+      // Fetch both now, so the tap on Save can hand the picture over without waiting.
+      for (const each of ['wallpaper', 'card']) { const { address, name } = picture(sending, each); fileFor(address, name).catch(() => {}); }
+    }
+    if (!dialog.open) dialog.showModal();
+    return true;
+  };
+  if (dialog) {
+    dialog.querySelector('[data-send-close]')!.addEventListener('click', () => dialog.close());
+    // A click on the dimmed page around the box closes it.
+    dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
+    dialog.querySelectorAll<HTMLButtonElement>('[data-send-save]').forEach(button => button.addEventListener('click', async () => {
+      const kind = button.dataset.sendSave!;
+      const { address, name } = picture(sending, kind);
+      send(sending, kind);
+      const outcome = await saveToPhone(address, name);
+      if (outcome === 'shared') { dialog.close(); if (kind === 'wallpaper') say('Saved? Open it in Photos and choose Use as Wallpaper.'); }
+      else if (outcome === 'blocked') note('Tap once more to save it.');
+      else if (outcome === 'unsupported') {
+        // No share sheet here (a computer, or an older phone): download the picture instead.
+        const link = document.createElement('a'); link.href = address; link.download = name;
+        document.body.append(link); link.click(); link.remove();
+      }
+    }));
+  }
+
   tiles.forEach(tile => {
     const id = tile.dataset.id!;
     paint(tile);
@@ -218,24 +333,29 @@ const icons = {
       }
       paint(tile);
       send(id, action);
-      if ((action === 'card' || action === 'wallpaper') && matchMedia('(pointer: coarse)').matches && typeof navigator.canShare === 'function') {
-        // On a phone, hand the picture to the phone's own share sheet. From there it saves
-        // straight to Photos, or goes to Instagram, without a trip through the Files app.
-        // A website cannot set a wallpaper itself, so the last step stays with the reader.
-        event.preventDefault();
-        const address = (control as HTMLAnchorElement).href;
-        try {
-          const picture = await (await fetch(address)).blob();
-          const file = new File([picture], `${id}${action === 'wallpaper' ? '-wallpaper' : ''}.png`, { type: 'image/png' });
-          if (!navigator.canShare({ files: [file] })) { window.location.href = address; return; }
-          await navigator.share({ files: [file] });
-          if (action === 'wallpaper') say('Saved? Open it in Photos and choose Use as Wallpaper.');
-        } catch (error) {
-          // Closing the share sheet is not an error. Anything else falls back to opening the picture.
-          if ((error as Error).name !== 'AbortError') window.location.href = address;
+      if (action === 'card' || action === 'wallpaper') {
+        const { address, name } = picture(id, action);
+        if (onPhone()) {
+          // The plain download would land in the Files app. Stop it before anything is awaited.
+          event.preventDefault();
+          const outcome = await saveToPhone(address, name);
+          if (outcome === 'shared' && action === 'wallpaper') say('Saved? Open it in Photos and choose Use as Wallpaper.');
+          // The phone wants a fresh tap: show one big Save button. The picture is already loaded.
+          else if (outcome === 'blocked' && !openSend(tile, 'phone')) window.location.href = address;
+          else if (outcome === 'unsupported') window.location.href = address;
+        } else if (tile.dataset.scan && canAsk) {
+          // On a computer the picture is wanted on a phone, so offer the scan code. The download stays one click away.
+          event.preventDefault();
+          openSend(tile, 'desk', action);
         }
       }
     }));
+    // A head start on a phone: begin fetching as the finger lands, so the share sheet opens while the tap still counts.
+    tile.querySelectorAll<HTMLAnchorElement>('[data-quote-action="card"],[data-quote-action="wallpaper"]').forEach(link => link.addEventListener('pointerdown', () => {
+      if (!onPhone()) return;
+      const { address, name } = picture(id, link.dataset.quoteAction!);
+      fileFor(address, name).catch(() => {});
+    }, { passive: true }));
     // A ripple from wherever the tile is tapped, apart from its buttons and links.
     tile.addEventListener('pointerdown', event => {
       if ((event.target as HTMLElement).closest('a,button') || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -255,6 +375,16 @@ const icons = {
       .then(r => (r.ok ? r.json() : null))
       .then(data => { if (data && data.quotes) { Object.assign(totals, data.quotes); tiles.forEach(paint); } })
       .catch(() => {});
+  }
+
+  // Arriving from a scan code: /quotes/?send=<id> opens that line with its Save buttons.
+  const asked = new URLSearchParams(window.location.search).get('send') || '';
+  const wanted = /^[a-z0-9-]{1,120}$/.test(asked) ? tiles.find(tile => tile.dataset.id === asked) : undefined;
+  if (wanted) {
+    // Tidy the address so a reload does not ask again, and so a shared link points at the line itself.
+    window.history.replaceState(null, '', `${window.location.pathname}#${asked}`);
+    wanted.scrollIntoView({ block: 'center' });
+    openSend(wanted, 'phone');
   }
 
   // Theme filters.
