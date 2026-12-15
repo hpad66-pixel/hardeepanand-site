@@ -1,0 +1,12 @@
+---
+// The playful opening drawing at the top of an article. The charts further down stay serious.
+import '../styles/waterworks.css';
+import '../styles/article-opener.css';
+import { openers } from '../data/article-openers.js';
+const { slug } = Astro.props;
+const o = openers[slug];
+---
+{o && <figure class="post-opener wl-scope">
+  <svg viewBox="0 0 600 300" role="img" aria-label={o.label}><g fill="none" stroke-linejoin="round" stroke-linecap="round" set:html={o.svg} /></svg>
+  <figcaption>{o.line}</figcaption>
+</figure>}

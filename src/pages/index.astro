@@ -1,6 +1,11 @@
 ---
 import '../styles/notebook-home.css';
 import '../styles/home-editorial.css';
+import '../styles/waterworks.css';
+import '../styles/home-waterline.css';
+import WaterTap from '../components/WaterTap.astro';
+import WaterLens from '../components/WaterLens.astro';
+import WaterLine from '../components/WaterLine.astro';
 import ReaderSignup from '../components/ReaderSignup.astro';
 import Base from '../layouts/Base.astro';
 import ReadingRoom from '../components/ReadingRoom.astro';
@@ -37,29 +42,27 @@ const structuredData = [
 ];
 ---
 <Base title="The Systems Lens" active="/" description="The Systems Lens by Hardeep Anand. Essays on water, AI, and learning, with useful ideas to put into practice." structuredData={structuredData}>
-  <div class="notebook-home">
+  <div class="notebook-home wl-scope">
     <header class="lens-opening">
       <div class="lens-opening-copy">
         <p class="lens-eyebrow"><span></span> WATER &middot; INTELLIGENCE &middot; HUMAN POSSIBILITY</p>
         <h1>The Systems Lens</h1>
         <p class="lens-thesis">I make invisible<br/>systems <em>legible.</em></p>
         <p class="lens-deck">A river. A utility. A life in motion.<br/>Nothing works in isolation. When we see the connections, we can find a better way forward.</p>
+        <p class="lens-handnote">No engineering degree needed. Follow the water.</p>
         <div class="lens-opening-actions"><a class="lens-primary" href="#essays">Explore the writing <span aria-hidden="true">&#8595;</span></a><a href="/#newsletter">Join the conversation <span aria-hidden="true">&#8599;</span></a></div>
         <a class="lens-meet" href="/about/"><img src="/portrait.jpg" width="64" height="64" alt="Hardeep Anand"/><span><strong>Meet Hardeep</strong><small>Engineer. Operator. Lifelong learner.</small></span><span aria-hidden="true">&#8599;</span></a>
       </div>
-      <figure class="lens-rivers">
-        <img src="/images/estuary.webp" width="1100" height="1375" fetchpriority="high" alt="Illustrative aerial view of branching waterways joining a wider estuary."/>
-        <div class="river-register" aria-hidden="true"><span>FIELD NOTES / 001</span></div>
-        <figcaption><span>Look closer.</span><strong>Everything<br/>is connected.</strong><small>Water makes the invisible visible. Illustrative artwork.</small></figcaption>
-      </figure>
+      <WaterLens />
     </header>
     {lead && <section class="notebook-latest notebook-width" aria-labelledby="latest-title">
       <div class="notebook-latest-head">
         <div>
+          <p class="water-stop" data-water-stop><b>1</b><span>Start with what&rsquo;s new</span></p>
           <p class="notebook-label">LATEST WRITING</p>
-          <h2 id="latest-title">The newest three stay on top.</h2>
+          <h2 id="latest-title">Three new pieces. Pick one.</h2>
         </div>
-        <p>Latest-first by default, with one evergreen slot Hardeep can pin when a cornerstone idea should stay visible.</p>
+        <p>The newest three, plus one older piece I keep coming back to. Every one ends with something you can take with you.</p>
       </div>
       <article class="latest-lead" data-content-path={lead.href}>
         <a class="latest-visual" href={lead.href} aria-label={`Read ${lead.title}`}>
@@ -98,13 +101,15 @@ const structuredData = [
         </article>}
       </div>
     </section>}
+    <div class="notebook-width water-stop-row"><p class="water-stop" data-water-stop><b>2</b><span>Pick a question that&rsquo;s yours</span></p></div>
     <ReadingRoom posts={posts} showFeature={false} />
     <section class="notebook-response notebook-width" aria-labelledby="response-title">
       <div>
-        <p class="notebook-label">THOUGHTFUL RESPONSE LAYER</p>
+        <p class="water-stop" data-water-stop><b>3</b><span>Bring me a question</span></p>
+        <p class="notebook-label">YOUR TURN</p>
         <h2 id="response-title">Not reactions. Better questions.</h2>
       </div>
-      <p>No public thumbs, counters, or open comment noise. Readers can share, subscribe, ask a private question, or request a diagnostic when an essay connects to real work.</p>
+      <p>No like counts and no noisy comment threads here. If a piece touches your own work, follow along, send me a question, or ask for a diagnostic.</p>
       <div class="response-actions">
         <a href="/follow/">Follow updates <span aria-hidden="true">&#8594;</span></a>
         <a href="/work/">Request a diagnostic <span aria-hidden="true">&#8599;</span></a>
@@ -128,6 +133,11 @@ const structuredData = [
         </div>
       </div>
     </section>
+    <div class="notebook-width water-end is-full" data-water-end>
+      <WaterTap id="home" />
+      <p class="water-end-note"><span class="hand">The end of the pipe.</span>Get the next piece by email, fresh from the tap.</p>
+    </div>
     <ReaderSignup />
+    <WaterLine />
   </div>
 </Base>
