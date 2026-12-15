@@ -17,6 +17,7 @@ test('the gallery lists only published lines, each once, newest first, with a so
     assert.ok(quote.text.length > 10);
     assert.match(quote.href, /^\/(writing|climb)\/[a-z0-9-]+\/$/);
     assert.doesNotMatch(quote.text, /<|&amp;/);
+    assert.ok(quote.topic, 'each line carries its essay topic, used as a theme');
   }
   const dates = quotes.map(quote => quote.date);
   assert.deepEqual(dates, [...dates].sort().reverse());
@@ -33,7 +34,7 @@ test('every published quote has an Instagram card on disk, and no stale cards re
 
 test('the gallery page offers copy, share and save, and is linked from the footer', () => {
   const page = fs.readFileSync('src/pages/quotes.astro', 'utf8');
-  for (const hook of ['data-copy-quote', 'linkedin.com/sharing/share-offsite', 'download', "'@type': 'Quotation'", 'prefers-reduced-motion']) assert.ok(page.includes(hook), hook);
+  for (const hook of ['data-quote-action="copy"', 'data-quote-action="share"', 'data-quote-action="card"', 'linkedin.com/sharing/share-offsite', 'download', "'@type': 'Quotation'", 'prefers-reduced-motion']) assert.ok(page.includes(hook), hook);
   assert.match(page, /min-height:44px/);
   assert.ok(fs.readFileSync('src/layouts/Base.astro', 'utf8').includes('href="/quotes/"'));
 });

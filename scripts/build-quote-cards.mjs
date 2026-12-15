@@ -7,9 +7,11 @@ import sharp from 'sharp';
 import { allQuotes } from '../src/lib/quotes.js';
 
 const out = 'public/quotes';
+const walls = 'public/quotes/wallpapers';
 const masters = 'design/quote-cards';
 fs.mkdirSync(out, { recursive: true });
 fs.mkdirSync(masters, { recursive: true });
+fs.mkdirSync(walls, { recursive: true });
 const esc = (value) => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;');
 
 function wrap(text, max) {
@@ -43,6 +45,24 @@ function card(quote, dark, number) {
 </svg>`;
 }
 
+// A phone wallpaper (1170 x 2532). The top third stays clear for the lock-screen clock
+// and the bottom stays clear for the phone's own controls.
+function wallpaper(quote, number) {
+  const size = quote.text.length <= 80 ? 86 : quote.text.length <= 130 ? 74 : quote.text.length <= 190 ? 64 : 56;
+  const lines = wrap(quote.text, Math.floor(960 / (size * 0.47)));
+  const lead = Math.round(size * 1.3);
+  const top = Math.round(1560 - (lines.length * lead) / 2 + size * 0.8);
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="1170" height="2532" viewBox="0 0 1170 2532">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d3a52"/><stop offset="1" stop-color="#061c29"/></linearGradient></defs>
+  <rect width="1170" height="2532" fill="url(#g)"/>
+  <text x="105" y="${top - lead - 14}" font-family="Georgia, 'Times New Roman', serif" font-size="220" fill="#c9a55c">“</text>
+  ${lines.map((row, i) => `<text x="105" y="${top + i * lead}" font-family="Georgia, 'Times New Roman', serif" font-size="${size}" fill="#f5f3ed">${esc(row)}</text>`).join('\n  ')}
+  <rect x="105" y="${top + lines.length * lead + 20}" width="120" height="6" fill="#c9a55c"/>
+  <text x="105" y="${top + lines.length * lead + 96}" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="44" fill="#f5f3ed">Hardeep Anand</text>
+  <text x="105" y="${top + lines.length * lead + 146}" font-family="Helvetica, Arial, sans-serif" font-size="26" letter-spacing="5" fill="#bed0dc">THE SYSTEMS LENS · NO. ${number}</text>
+</svg>`;
+}
+
 const quotes = allQuotes(true);
 const keep = new Set(quotes.map((quote) => `${quote.id}.png`));
 for (const file of fs.readdirSync(out)) if (file.endsWith('.png') && !keep.has(file)) fs.unlinkSync(`${out}/${file}`);
@@ -53,5 +73,7 @@ for (const [index, quote] of quotes.entries()) {
   const art = card(quote, index % 2 === 0, number);
   fs.writeFileSync(`${masters}/${quote.id}.svg`, art);
   await sharp(Buffer.from(art)).png().toFile(`${out}/${quote.id}.png`);
+  await sharp(Buffer.from(wallpaper(quote, number))).png({ compressionLevel: 9 }).toFile(`${walls}/${quote.id}.png`);
 }
-console.log(`Made ${quotes.length} quote cards in ${out}, with vector masters in ${masters}.`);
+for (const file of fs.readdirSync(walls)) if (file.endsWith('.png') && !keep.has(file)) fs.unlinkSync(`${walls}/${file}`);
+console.log(`Made ${quotes.length} quote cards and ${quotes.length} phone wallpapers in ${out}, with vector masters in ${masters}.`);
