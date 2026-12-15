@@ -6,7 +6,7 @@ import { quoteLeaderboard, quoteReactionsRequest, quoteTotals } from '../src/ser
 import { publishedQuoteIds, serializeQuoteIds } from '../scripts/build-published-quotes.mjs';
 
 const ORIGIN = 'https://hardeepanand.com';
-const ids = JSON.parse(fs.readFileSync('src/server/published-quotes.json', 'utf8'));
+import ids from '../src/server/published-quotes.js';
 const first = ids[0];
 const post = (body, { ip = '203.0.113.5', origin = ORIGIN, type = 'application/json' } = {}) => new Request(`${ORIGIN}/engage/quotes`, {
   method: 'POST',
@@ -17,7 +17,7 @@ const get = () => new Request(`${ORIGIN}/engage/quotes`);
 
 test('the list of quotes that can be hearted is current with the gallery', () => {
   assert.ok(ids.length >= 5);
-  assert.equal(fs.readFileSync('src/server/published-quotes.json', 'utf8'), serializeQuoteIds(publishedQuoteIds()), 'Run npm run build to refresh src/server/published-quotes.json');
+  assert.equal(fs.readFileSync('src/server/published-quotes.js', 'utf8'), serializeQuoteIds(publishedQuoteIds()), 'Run npm run build to refresh src/server/published-quotes.js');
 });
 
 test('a heart counts once per visitor, and totals add up across visitors', async () => {
@@ -69,6 +69,12 @@ test('one visitor cannot flood the counters, and no raw address is stored', asyn
   const keys = (await env.ENGAGE.list({ limit: 1000 })).keys.map(key => key.name);
   assert.ok(keys.length > 0);
   assert.ok(keys.every(name => !name.includes('203.0.113.5')), 'the visitor address must only appear hashed');
+});
+
+test('code the host bundles for Functions avoids JSON imports with attributes', () => {
+  // The host's bundler stops the whole publish on `import x from './file.json' with { type: 'json' }`.
+  const chain = ['functions/engage/quotes.js', 'src/server/quote-reactions.js', 'src/server/engage-shared.js', 'src/server/published-quotes.js'];
+  for (const file of chain) assert.doesNotMatch(fs.readFileSync(file, 'utf8'), /with\s*\{\s*type\s*:/, file);
 });
 
 test('the gallery page talks to the quote route and the route is served', () => {

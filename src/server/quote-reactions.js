@@ -7,7 +7,7 @@
 // The page reads one totals record, so showing the gallery costs one read, not a
 // listing. Totals are best effort under concurrency, like the site's other counters.
 // No raw IP address is stored.
-import published from './published-quotes.json' with { type: 'json' };
+import published from './published-quotes.js';
 import { isJson, json, rateLimited, readJson, sameOrigin, visitorHash } from './engage-shared.js';
 
 export const QUOTE_ACTIONS = ['heart', 'share', 'copy', 'card', 'wallpaper', 'want'];
