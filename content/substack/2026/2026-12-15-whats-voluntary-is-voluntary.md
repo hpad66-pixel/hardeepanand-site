@@ -1,6 +1,6 @@
 ---
-title: What's Voluntary Is Voluntary
-subtitle: The G20's water reuse initiative calls itself voluntary. In the county hosting the summit, reuse is the law.
+title: The G20 Calls Water Reuse Voluntary. In Miami-Dade, Where Its Leaders Meet, It's the Law.
+subtitle: In September, the G20 energy ministers' meeting in Houston produced a Water Reuse Initiative that calls itself voluntary. This week the G20 leaders meet in Miami-Dade, where water reuse is required by state law.
 deliverable: The Systems Lens article
 status: PUBLISHED
 presentation: illustrated
