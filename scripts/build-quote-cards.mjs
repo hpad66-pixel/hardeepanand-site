@@ -2,6 +2,7 @@
 // and keeps a vector master of each in design/quote-cards/ for print and merchandise.
 // The vector masters are not served by the website.
 // Run after adding or changing a pull quote: node scripts/build-quote-cards.mjs
+// Then, on a Mac, make the scan codes that send a line to a phone: node scripts/build-quote-qr.mjs
 import fs from 'node:fs';
 import sharp from 'sharp';
 import { allQuotes } from '../src/lib/quotes.js';

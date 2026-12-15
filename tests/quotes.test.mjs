@@ -40,6 +40,30 @@ test('the gallery page offers copy, share and save, and is linked from the foote
   assert.match(page, /navigator\.share\(\{ files: \[file\] \}\)/);
   assert.match(page, /navigator\.canShare\(\{ files: \[file\] \}\)/);
   assert.match(page, /pointer: coarse/);
-  assert.match(page, /event\.preventDefault\(\);\n\s+const address/, 'the default download must be stopped before anything is awaited');
+  assert.match(page, /if \(onPhone\(\)\) \{\n[^\n]*\n\s+event\.preventDefault\(\);\n\s+const outcome = await saveToPhone/, 'the default download must be stopped before anything is awaited');
+  // A phone that wants a fresh tap gets one big Save button, with the picture already loaded.
+  assert.match(page, /outcome === 'blocked' && !openSend\(tile, 'phone'\)/);
+  assert.match(page, /reason === 'AbortError' \? 'cancelled' : reason === 'NotAllowedError' \? 'blocked' : 'unsupported'/);
   assert.ok(fs.readFileSync('src/layouts/Base.astro', 'utf8').includes('href="/quotes/"'));
+});
+
+test('a reader on a computer gets a scan code that opens the same line on their phone', () => {
+  const page = fs.readFileSync('src/pages/quotes.astro', 'utf8');
+  // One scan code per gallery quote, and no stale ones.
+  const codes = fs.readdirSync('public/quotes/qr').filter(file => file.endsWith('.png')).map(file => file.replace('.png', '')).sort();
+  const gallery = allQuotes(true).map(quote => quote.id).sort();
+  assert.deepEqual(codes, gallery, 'run node scripts/build-quote-qr.mjs after adding a quote');
+  // The address in the code is the one the page understands.
+  assert.match(fs.readFileSync('scripts/build-quote-qr.mjs', 'utf8'), /`\$\{SITE\}\/quotes\/\?send=\$\{id\}`/);
+  assert.match(page, /new URLSearchParams\(window\.location\.search\)\.get\('send'\)/);
+  assert.match(page, /\/\^\[a-z0-9-\]\{1,120\}\$\/\.test\(asked\)/, 'only a plain quote id is accepted from the address');
+  assert.ok(gallery.every(id => /^[a-z0-9-]{1,120}$/.test(id)), 'every quote id fits the pattern the page accepts');
+  // The dialog: a labelled modal with a close button, the code on white, and the download kept one click away.
+  for (const hook of ['<dialog class="quote-send" data-send aria-labelledby="quote-send-title">', 'data-send-close aria-label="Close"', 'data-send-code', 'data-send-download download', 'data-send-save="wallpaper"', 'data-send-save="card"', 'dialog.showModal()', '.quote-send-code{', 'background:#fff']) assert.ok(page.includes(hook), hook);
+  // The box is named by the heading on show, and its messages appear inside it, where an open box cannot hide them.
+  assert.match(page, /dialog\.setAttribute\('aria-labelledby', mode === 'desk' \? 'quote-send-title' : 'quote-send-title-phone'\)/);
+  assert.match(page, /outcome === 'blocked'\) note\('Tap once more to save it\.'\)/);
+  // A quote without a scan code keeps the plain download.
+  assert.match(page, /else if \(tile\.dataset\.scan && canAsk\) \{/);
+  assert.match(page, /data-scan=\{quote\.scan \? `\/quotes\/qr\/\$\{quote\.id\}\.png` : undefined\}/);
 });
