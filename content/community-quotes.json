@@ -7,7 +7,7 @@
     "text": ""
   },
   {
-    "status": "DRAFT",
+    "status": "PUBLISHED",
     "name": "Daniella Levine Cava",
     "role": "Mayor, Miami-Dade County",
     "text": "But unlike other types of flooding, long-term sea-level rise does not recede.",
@@ -17,7 +17,7 @@
     "checked": "2026-12-15"
   },
   {
-    "status": "DRAFT",
+    "status": "PUBLISHED",
     "name": "Irela Bagué",
     "role": "Then Chief Bay Officer, Miami-Dade County",
     "text": "Everything we do on land ends up in Biscayne Bay.",
@@ -27,7 +27,7 @@
     "checked": "2026-12-15"
   },
   {
-    "status": "DRAFT",
+    "status": "PUBLISHED",
     "name": "Dr. Jennifer Jurado",
     "role": "Chief Resilience Officer, Broward County",
     "text": "Deferral is an option we cannot afford.",
@@ -37,9 +37,9 @@
     "checked": "2026-12-15"
   },
   {
-    "status": "DRAFT",
+    "status": "PUBLISHED",
     "name": "Roy Coley",
-    "role": "Director, Miami-Dade Water and Sewer Department",
+    "role": "Then Director, Miami-Dade Water and Sewer Department",
     "text": "Water flows through every aspect of our lives, and we know our lives depend on it.",
     "source": "Director’s message, Water and Sewer strategic plan",
     "url": "https://www.miamidade.gov/resources/water/documents/wasd-strategic-plan.pdf",
@@ -47,7 +47,7 @@
     "checked": "2026-12-15"
   },
   {
-    "status": "DRAFT",
+    "status": "PUBLISHED",
     "name": "Daniella Levine Cava",
     "role": "Mayor, Miami-Dade County",
     "text": "In Miami-Dade, our environment is our economy.",
@@ -57,7 +57,7 @@
     "checked": "2026-12-15"
   },
   {
-    "status": "DRAFT",
+    "status": "PUBLISHED",
     "name": "Charlie Martinez",
     "role": "Governing Board member, South Florida Water Management District",
     "text": "Everything we do in Miami revolves around the iconic Biscayne Bay.",
@@ -67,7 +67,7 @@
     "checked": "2026-12-15"
   },
   {
-    "status": "DRAFT",
+    "status": "PUBLISHED",
     "name": "Irela Bagué",
     "role": "Then Chair, Biscayne Bay Task Force",
     "text": "Biscayne Bay is Miami-Dade County’s most vital quality of life asset and the mainstay of our economy.",
@@ -77,7 +77,7 @@
     "checked": "2026-12-15"
   },
   {
-    "status": "DRAFT",
+    "status": "PUBLISHED",
     "name": "Radhika Fox",
     "role": "Then Assistant Administrator for Water, U.S. Environmental Protection Agency",
     "text": "Water shapes our lives.",
@@ -87,7 +87,7 @@
     "checked": "2026-12-15"
   },
   {
-    "status": "DRAFT",
+    "status": "PUBLISHED",
     "name": "Dr. Jennifer Jurado",
     "role": "Chief Resilience Officer, Broward County",
     "text": "Targeted, early investment is the foundation of community resilience.",
@@ -97,7 +97,7 @@
     "checked": "2026-12-15"
   },
   {
-    "status": "DRAFT",
+    "status": "PUBLISHED",
     "name": "George Hawkins",
     "role": "Then General Manager, DC Water",
     "text": "There is no job, there is no business, there is no building, there is no home that can get a certificate of occupancy without adequate connection for water and sewer service.",
@@ -107,7 +107,7 @@
     "checked": "2026-12-15"
   },
   {
-    "status": "DRAFT",
+    "status": "PUBLISHED",
     "name": "Harry S. Truman",
     "role": "President of the United States",
     "text": "Here is land, tranquil in its quiet beauty, serving not as the source of water but as the last receiver of it.",
@@ -117,7 +117,7 @@
     "checked": "2026-12-15"
   },
   {
-    "status": "DRAFT",
+    "status": "PUBLISHED",
     "name": "Benjamin Franklin",
     "role": "Writing as Poor Richard",
     "text": "When the Well’s dry, we know the Worth of Water.",
