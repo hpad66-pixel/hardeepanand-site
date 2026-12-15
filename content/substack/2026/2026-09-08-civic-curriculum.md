@@ -37,9 +37,9 @@ The operator. The laboratory. The maintenance crew. The electricity. The watersh
 
 All of it is present in that glass. Almost none of it is visible.
 
-<figure class="editorial-sketch" id="the-people-behind-the-tap">
-<img src="/images/articles/civic-curriculum/operators-at-treatment-plant-1536.webp" srcset="/images/articles/civic-curriculum/operators-at-treatment-plant-768.webp 768w, /images/articles/civic-curriculum/operators-at-treatment-plant-1536.webp 1536w" sizes="(max-width: 600px) calc(100vw - 48px), (max-width: 1000px) calc(100vw - 64px), 832px" width="1536" height="1024" alt="Ink and watercolor sketch of three utility operators inspecting pumping equipment beside treatment basins, one taking notes as a colleague points to the equipment." loading="lazy" decoding="async" />
-<figcaption>The water arrives because people show up, check the equipment, and know what to look for.<span class="sketch-note">AI-generated editorial sketch of an imagined treatment plant and crew.</span></figcaption>
+<figure class="editorial-sketch playful-sketch wl-scope" id="the-people-behind-the-tap">
+<img src="/images/articles/civic-curriculum/drawing-the-people-behind-the-tap.webp" data-drawing="the-people-behind-the-tap" width="1200" height="666" alt="A water pipe runs to a tap filling a glass. Along the way three workers in hard hats stand under it: one beside a gauge, one with a clipboard, one beside a valve wheel. Handwritten notes say someone reads this, someone turns this, and so it reaches you." loading="lazy" decoding="async" />
+<figcaption>The water arrives because people show up, check the equipment, and know what to look for.</figcaption>
 </figure>
 
 Then a main breaks or a bill goes up, and the system enters public life through the one thing nobody can ignore: a problem.
@@ -135,9 +135,9 @@ In [Your Capital Plan Needs a Glucose Monitor](/writing/vital-signs/), I asked w
 
 I would keep the curriculum practical. Every lesson should leave the learner able to do something they could not do before.
 
-<figure class="editorial-sketch" id="learn-from-the-operator">
-<img src="/images/articles/civic-curriculum/community-plant-tour-1536.webp" srcset="/images/articles/civic-curriculum/community-plant-tour-768.webp 768w, /images/articles/civic-curriculum/community-plant-tour-1536.webp 1536w" sizes="(max-width: 600px) calc(100vw - 48px), (max-width: 1000px) calc(100vw - 64px), 832px" width="1536" height="1024" alt="Hand-drawn sketch of an experienced operator explaining a water treatment plant to three adult visitors on a guarded walkway overlooking the basins." loading="lazy" decoding="async" />
-<figcaption>Let the people who run the system help teach it. A conversation beside the basin gives the lesson somewhere to land.<span class="sketch-note">AI-generated editorial sketch of an imagined community plant tour.</span></figcaption>
+<figure class="editorial-sketch playful-sketch wl-scope" id="learn-from-the-operator">
+<img src="/images/articles/civic-curriculum/drawing-learn-from-the-operator.webp" data-drawing="learn-from-the-operator" width="1200" height="666" alt="A worker in a hard hat points at a treatment basin and says, here is how it works. Three visitors stand listening. A handwritten note says the town is the classroom. A smiling water drop floats in the basin." loading="lazy" decoding="async" />
+<figcaption>Let the people who run the system help teach it. A conversation beside the basin gives the lesson somewhere to land.</figcaption>
 </figure>
 
 **1. Systems thinking: follow a consequence.**

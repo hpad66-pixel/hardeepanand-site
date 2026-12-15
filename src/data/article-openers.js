@@ -31,6 +31,9 @@ const spiral = (cx, cy, turns, maxR) => {
   return d;
 };
 
+// The same pieces draw the playful pictures inside articles (src/data/article-sketches.js).
+export const kit = { INK, pipe, drop, hand, person, arrow, spiral };
+
 export const openers = {
   'g20-water-reuse-voluntary-miami-dade-law': {
     line: 'Same water. Two very different words.',
@@ -131,5 +134,36 @@ export const openers = {
       hand(250, 184, 'before', { size: 30, ink: true }) + hand(430, 184, 'after', { size: 30, ink: true }) +
       hand(384, 36, 'you invest here', { size: 30, anchor: 'middle' }) +
       drop(60, 223),
+  },
+  'civic-curriculum': {
+    line: 'Start at the tap. Follow it all the way back.',
+    label: 'A pipe runs from a pond marked the actual source, past a small treatment works with a worker in a hard hat marked the people who treat it, to a kitchen tap filling a glass marked your kitchen. A smiling water drop in a graduation cap rides on the pipe.',
+    svg:
+      `<path d="M16 250 q2 -34 48 -34 q46 0 48 34 z" fill="var(--wl-aquifer)" stroke="${INK}" stroke-width="3.5"/><path d="M36 236 q8 -6 16 0 t16 0 t16 0" stroke="var(--wl-water)" stroke-width="3"/>` +
+      pipe('M106 238 H470 q14 0 14 -14 V150 q0 -14 14 -14 H520 q14 0 14 14 V166') +
+      `<rect x="212" y="196" width="74" height="66" rx="6" fill="var(--wl-white)" stroke="${INK}" stroke-width="3.5"/><path d="M204 198 L249 170 L294 198" fill="var(--wl-white)" stroke="${INK}" stroke-width="3.5"/><circle cx="249" cy="226" r="13" fill="var(--wl-white)" stroke="${INK}" stroke-width="3"/><path d="M249 226 l7 -8" stroke="var(--wl-water)" stroke-width="3"/>` +
+      person(318, 262) +
+      `<path class="wl-rundash" d="M534 172 V228" stroke="var(--wl-water)" stroke-width="6"/>` +
+      `<path d="M512 204 L518 262 H550 L556 204" fill="var(--wl-glass)" stroke="${INK}" stroke-width="3.5"/><path d="M515 232 L518 260 H550 L553 232 Z" fill="var(--wl-aquifer)" stroke="none"/>` +
+      drop(400, 205) +
+      `<g transform="translate(400 181)"><path d="M-20 -6 L0 -15 L20 -6 L0 3 Z" fill="${INK}" stroke="${INK}" stroke-width="2.5"/><path d="M20 -6 V8" stroke="var(--wl-gold)" stroke-width="3"/><circle cx="20" cy="10" r="3" fill="var(--wl-gold)" stroke="none"/></g>` +
+      hand(14, 196, 'the actual source', { size: 28 }) +
+      hand(176, 132, 'the people who treat it', { size: 28 }) + arrow('M300 142 q14 10 16 30', '316 174', 84) +
+      hand(590, 96, 'your kitchen', { size: 28, anchor: 'end' }) + arrow('M546 104 q-6 12 -16 20', '528 126', 140),
+  },
+  'there-is-no-away': {
+    line: 'There is no away. It only gets another address.',
+    label: 'A house with a bin at the curb. A dotted arrow marked away, with a question mark, arcs up from the bin and comes down on a heap further along the street, next to a letter box. A handwritten note calls the heap another address. A water drop looks at it, unimpressed.',
+    svg:
+      `<path d="M10 263 H590" stroke="${INK}" stroke-width="3"/>` +
+      `<rect x="40" y="200" width="70" height="62" fill="var(--wl-white)" stroke="${INK}" stroke-width="3.5"/><path d="M30 202 L75 166 L120 202 Z" fill="var(--wl-gold)" stroke="${INK}" stroke-width="3.5"/><rect x="66" y="228" width="18" height="34" fill="var(--wl-aquifer)" stroke="${INK}" stroke-width="3"/>` +
+      `<path d="M138 226 h32 l-5 36 h-22 z" fill="var(--wl-white)" stroke="${INK}" stroke-width="3.5"/><path d="M133 224 h42" stroke="${INK}" stroke-width="5"/>` +
+      `<path d="M154 212 C190 34 384 30 412 200" stroke="var(--wl-note)" stroke-width="3.2" stroke-dasharray="3 10"/><path d="M-10 -7 L0 0 L-10 7" transform="translate(413 204) rotate(82)" stroke="var(--wl-note)" stroke-width="3.2"/>` +
+      `<path d="M388 262 q24 -58 92 -56 q74 2 104 56 z" fill="var(--wl-soil-1)" stroke="${INK}" stroke-width="3.5"/>` +
+      `<rect x="452" y="222" width="20" height="14" rx="2" fill="var(--wl-white)" stroke="${INK}" stroke-width="2.6" transform="rotate(-14 462 229)"/><circle cx="512" cy="236" r="8" fill="var(--wl-blush)" stroke="${INK}" stroke-width="2.6"/><path d="M536 250 l16 -12 l8 14 z" fill="var(--wl-leaf)" stroke="${INK}" stroke-width="2.6"/><path d="M484 250 h22" stroke="${INK}" stroke-width="2.6"/>` +
+      `<path d="M366 262 V232" stroke="${INK}" stroke-width="4"/><rect x="352" y="216" width="28" height="17" rx="4" fill="var(--wl-white)" stroke="${INK}" stroke-width="3"/><path d="M380 220 h8 v-8" stroke="var(--wl-gold)" stroke-width="3"/>` +
+      drop(262, 240, { mouth: 'flat' }) +
+      hand(284, 60, 'away?', { size: 46, anchor: 'middle' }) +
+      hand(592, 176, 'another address', { size: 30, anchor: 'end' }),
   },
 };
