@@ -1,5 +1,6 @@
 ---
 import { readingLibrary } from '../lib/reading-library.js';
+import CarouselShelf from './CarouselShelf.astro';
 import { startHere, visualIndex, relatedReadings } from '../lib/discovery.js';
 const { posts = readingLibrary(import.meta.env.PROD), showFeature = true } = Astro.props;
 const routes = startHere(posts), figures = visualIndex(posts);
@@ -39,6 +40,7 @@ const searchText = p => `${p.title} ${p.summary||''} ${p.topic} ${p.takeaway}`;
  </div>
  <div id={`${uid}-visual-index`} data-room-panel="visual-index" aria-labelledby={`${uid}-tab-visual-index`}>
   <h3 class="mode-heading" id="visual-index">See the relationship.</h3>
+  <CarouselShelf />
   <div class="visual-grid">{figures.map(figure=><article class="visual-entry" data-content-path={figure.post.href} data-discovery-entry data-entry-id={`visual:${figure.post.path}:${figure.anchor}`} data-view="visual-index" data-topic={figure.post.topic} data-search-text={`${figure.title} ${figure.caption} ${searchText(figure.post)}`}>
    <a class="visual-image" href={figure.href} aria-label={`${figure.title} in ${figure.post.title}`}><picture>{figure.mobileImage&&<source media="(max-width: 600px)" srcset={figure.mobileImage}/>}<img src={figure.image} alt={figure.title} loading="lazy" decoding="async" width="900" height="500" /></picture></a>
    <div class="reading-meta"><span>{figure.post.topic}</span>{figure.post.status!=='PUBLISHED'&&<span>Draft</span>}</div><h4><a href={figure.href}>{figure.title} <span aria-hidden="true">↗</span></a></h4><p>{figure.caption}</p><a class="visual-parent" href={figure.post.href}>{figure.post.title}</a>
@@ -74,6 +76,7 @@ const searchText = p => `${p.title} ${p.summary||''} ${p.topic} ${p.takeaway}`;
    panels.forEach(panel=>panel.hidden=panel.dataset.roomPanel!==view);
    tabs.forEach(tab=>{const active=tab.dataset.roomView===view;tab.setAttribute('role','tab');tab.setAttribute('aria-selected',String(active));tab.tabIndex=active?0:-1;});
    reset.hidden=!(topic.value||search.value.trim());
+   room.querySelectorAll<HTMLElement>('[data-room-extra]').forEach(extra=>extra.hidden=!!(topic.value||search.value.trim()));
    const unit=view==='visual-index'?'diagram':view==='start-here'?'reading route':'essay';
    room.querySelector('[data-room-count]')!.textContent=selection.total?`Showing ${selection.ids.length} of ${selection.total} ${unit}${selection.total===1?'':'s'}`:`No matching ${unit}s`;
    room.querySelector<HTMLElement>('[data-room-empty]')!.hidden=selection.total>0;
