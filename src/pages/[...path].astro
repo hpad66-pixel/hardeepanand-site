@@ -1,5 +1,6 @@
 ---
 import VisualEditor from '../components/VisualEditor.astro';
+import ArticleOpener from '../components/ArticleOpener.astro';
 import RelatedReading from '../components/RelatedReading.astro';
 import '../styles/illustrated-essay.css';
 import ArticleEngage from '../components/ArticleEngage.astro';
@@ -21,7 +22,7 @@ const readMin=Math.max(1,Math.round(words/220));
 const byline=bylineNames(post.coauthors);
 const structuredData=articleSchema({title:post.title,description:post.description,path:post.path,date:post.date,words,coauthors:post.coauthors});
 ---
-<Base title={post.title} description={post.description} active={active} type="article" author={byline} publishedTime={post.date} structuredData={structuredData}><article class:list={['post', {'illustrated-essay': ['writing/data-governance','writing/fifty-steps-back','climb/adapt-dont-pivot','climb/in-your-head'].includes(post.path)}]}><header class="post-head"><a class="kicker" href={active}>{group}</a><h1>{post.title}</h1><p class="post-byline"><span class="av">HA</span><span>{byline} · <time datetime={post.date}>{post.date}</time> · {readMin} min read</span>{post.status!=='PUBLISHED'&&<span class="ribbon">{post.status}</span>}</p>{post.credit&&<p class="post-credit">{post.credit}</p>}</header><ArticleEngage part="top" title={post.title} path={post.path} /><div class="prose" set:html={post.path.startsWith('climb/') ? illustrateSecondClimb(post) : illustrateCompanion(post)}/><ApasSignature article={post.title} path={post.path} /><ArticleEngage part="end" title={post.title} path={post.path} /><RelatedReading slug={post.path.split('/').at(-1)} /></article><section class="post-end"><a class="text-link" href={active}>← Back to {group}</a><div style="margin-top:28px"><AuthorBio /></div><ReaderSignup /></section><VisualEditor path={post.path} />
+<Base title={post.title} description={post.description} active={active} type="article" author={byline} publishedTime={post.date} structuredData={structuredData}><article class:list={['post', {'illustrated-essay': ['writing/data-governance','writing/fifty-steps-back','climb/adapt-dont-pivot','climb/in-your-head'].includes(post.path)}]}><header class="post-head"><a class="kicker" href={active}>{group}</a><h1>{post.title}</h1><p class="post-byline"><span class="av">HA</span><span>{byline} · <time datetime={post.date}>{post.date}</time> · {readMin} min read</span>{post.status!=='PUBLISHED'&&<span class="ribbon">{post.status}</span>}</p>{post.credit&&<p class="post-credit">{post.credit}</p>}</header><ArticleOpener slug={post.path.split('/').pop()} /><ArticleEngage part="top" title={post.title} path={post.path} /><div class="prose" set:html={post.path.startsWith('climb/') ? illustrateSecondClimb(post) : illustrateCompanion(post)}/><ApasSignature article={post.title} path={post.path} /><ArticleEngage part="end" title={post.title} path={post.path} /><RelatedReading slug={post.path.split('/').at(-1)} /></article><section class="post-end"><a class="text-link" href={active}>← Back to {group}</a><div style="margin-top:28px"><AuthorBio /></div><ReaderSignup /></section><VisualEditor path={post.path} />
 </Base>
 
 <EditorialInteractions />

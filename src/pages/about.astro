@@ -1,24 +1,122 @@
 ---
 import Base from '../layouts/Base.astro';
 import { copy as c } from '../data/copy.js';
+import '../styles/waterworks.css';
+import '../styles/about-career.css';
 // Editable inline via the visual editor; copy lives in src/data/copy.js.
+// Each paragraph is one stop on the pipe. The hand-written line above it says where we are.
+const stops = [
+  { key: 'about.p1', note: 'First life: I ran it from the inside', icon: 'valve' },
+  { key: 'about.p2', note: 'The wall I kept hitting', icon: 'wall' },
+  { key: 'about.p3', note: 'So I went back to learn', icon: 'book' },
+  { key: 'about.p4', note: 'The idea: give the system a brain', icon: 'nodes' },
+  { key: 'about.p5', note: 'Second life: building it', icon: 'drop' },
+];
+const icons = {
+  valve: 'M12 3.5 a8.5 8.5 0 1 0 0 17 a8.5 8.5 0 1 0 0 -17 M12 3.5 V20.5 M3.5 12 H20.5 M6 6 L18 18 M18 6 L6 18',
+  wall: 'M3 5 H21 V19 H3 Z M3 9.7 H21 M3 14.3 H21 M9 5 V9.7 M15 9.7 V14.3 M9 14.3 V19',
+  book: 'M12 7 C9 5 5 5 3 6 V18 C5 17 9 17 12 19 C15 17 19 17 21 18 V6 C19 5 15 5 12 7 Z M12 7 V19',
+  nodes: 'M6 7 L18 7 L12 17 Z M6 4.4 a2.6 2.6 0 1 0 0 5.2 a2.6 2.6 0 1 0 0 -5.2 M18 4.4 a2.6 2.6 0 1 0 0 5.2 a2.6 2.6 0 1 0 0 -5.2 M12 14.4 a2.6 2.6 0 1 0 0 5.2 a2.6 2.6 0 1 0 0 -5.2',
+  drop: 'M12 3 C7 10 5 12.5 5 15.5 a7 7 0 0 0 14 0 C19 12.5 17 10 12 3 Z M9.2 16 q2.8 2.6 5.6 0',
+};
 ---
 <Base
   title="About"
   active="/about/"
   description="Hardeep Anand. Three decades inside water infrastructure, now building the intelligence layer it was missing."
 >
+  <div class="about-page wl-scope">
   <section class="page-head">
     <p class="kicker" data-edit="about.kicker">{c['about.kicker']}</p>
     <h1 data-edit="about.h1">{c['about.h1']}</h1>
     <p class="lede" data-edit="about.lede">{c['about.lede']}</p>
   </section>
 
-  <div class="about-layout"><figure class="about-photo"><img src="/portrait.jpg" alt="Hardeep Anand" width="1194" height="1243"/><figcaption>Hardeep Anand, P.E.<br/>Operator. Builder. Systems thinker.</figcaption><a class="text-link" href="https://www.linkedin.com/in/hardeepanand/" style="margin-top:20px">Connect on LinkedIn ↗</a><a class="text-link" href="https://www.instagram.com/onewater.ai/" rel="me noopener" style="margin-top:10px">OneWater on Instagram ↗</a></figure><div class="prose">
-    <p data-edit="about.p1">{c['about.p1']}</p>
-    <p data-edit="about.p2">{c['about.p2']}</p>
-    <p data-edit="about.p3">{c['about.p3']}</p>
-    <p data-edit="about.p4">{c['about.p4']}</p>
-    <p data-edit="about.p5">{c['about.p5']}</p>
+  <figure class="about-anchor">
+    <svg class="about-anchor-wide" viewBox="0 0 1000 214" role="img" aria-label="One pipe runs across the page. On the left, a person in a hard hat turns a valve on it: the first life, running the system. On the right, the same person stands by a sensor on the same pipe, with a small network of connected points above it: the second life, building the system a brain.">
+      <g fill="none" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M0 186 H1000" stroke="var(--wl-ink)" stroke-width="3" />
+        <path d="M-6 138 H1006" stroke="var(--wl-ink)" stroke-width="24" stroke-linecap="butt" />
+        <path d="M-6 138 H1006" stroke="var(--wl-water)" stroke-width="15" stroke-linecap="butt" />
+        <path class="wl-rundash" d="M-6 138 H1006" stroke="var(--wl-water-light)" stroke-width="3" />
+        <path d="M90 124 V152 M400 124 V152 M600 124 V152 M930 124 V152" stroke="var(--wl-ink)" stroke-width="4.5" />
+        <rect x="484" y="118" width="32" height="40" rx="5" fill="var(--wl-gold)" stroke="var(--wl-ink)" stroke-width="3.5" />
+        <!-- first life: a valve and the person who turns it -->
+        <path d="M222 126 V96" stroke="var(--wl-ink)" stroke-width="9" />
+        <circle cx="222" cy="70" r="27" fill="var(--wl-white)" stroke="var(--wl-ink)" stroke-width="3.5" />
+        <g class="wl-spin" stroke="var(--wl-ink)" stroke-width="3"><path d="M222 49 V91 M201 70 H243 M207 55 L237 85 M237 55 L207 85" /></g>
+        <circle cx="222" cy="70" r="5" fill="var(--wl-gold)" stroke="var(--wl-ink)" stroke-width="2.5" />
+        <g stroke="var(--wl-ink)" stroke-width="3.5">
+          <path d="M296 116 V152 M296 152 l-10 34 M296 152 l10 34 M296 124 l-44 -42 M296 126 l16 22" />
+          <circle cx="296" cy="102" r="11" fill="var(--wl-white)" />
+          <path d="M283 99 a13 13 0 0 1 26 0 z" fill="var(--wl-gold)" /><path d="M280 99 h32" />
+        </g>
+        <!-- second life: the same pipe, a sensor, and a small network above it -->
+        <rect x="716" y="108" width="30" height="24" rx="4" fill="var(--wl-white)" stroke="var(--wl-ink)" stroke-width="3" />
+        <path d="M731 108 V92" stroke="var(--wl-ink)" stroke-width="3" />
+        <g class="wl-signal" stroke="var(--wl-water)" stroke-width="3"><path d="M741 84 a12 12 0 0 0 -20 0" /><path d="M749 76 a23 23 0 0 0 -36 0" /></g>
+        <path d="M731 66 C731 50 760 52 778 48" stroke="var(--wl-water)" stroke-width="2.5" stroke-dasharray="2 8" />
+        <g stroke="var(--wl-ink)" stroke-width="3">
+          <path d="M790 46 L836 22 L880 44 L850 78 L802 76 Z M836 22 L850 78 M790 46 L850 78 M802 76 L880 44" />
+          <circle cx="790" cy="46" r="8" fill="var(--wl-white)" /><circle cx="836" cy="22" r="8" fill="var(--wl-gold)" /><circle cx="880" cy="44" r="8" fill="var(--wl-white)" /><circle cx="850" cy="78" r="8" fill="var(--wl-aquifer)" /><circle cx="802" cy="76" r="8" fill="var(--wl-white)" />
+        </g>
+        <g stroke="var(--wl-ink)" stroke-width="3.5">
+          <path d="M660 116 V152 M660 152 l-10 34 M660 152 l10 34 M660 124 l40 -6 M660 126 l-16 22" />
+          <circle cx="660" cy="102" r="11" fill="var(--wl-white)" />
+          <path d="M647 99 a13 13 0 0 1 26 0 z" fill="var(--wl-gold)" /><path d="M644 99 h32" />
+        </g>
+      </g>
+      <text class="wl-hand" x="40" y="40">first life: I ran it</text>
+      <text class="wl-hand" x="436" y="100">one system</text>
+      <text class="wl-hand" x="560" y="40">second life:</text>
+      <text class="wl-hand" x="560" y="66">I build its brain</text>
+    </svg>
+    <svg class="about-anchor-phone" viewBox="0 0 400 214" role="img" aria-label="One pipe. On the left, a person in a hard hat turns a valve on it. On the right, a sensor on the same pipe feeds a small network of connected points.">
+      <g fill="none" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M0 186 H400" stroke="var(--wl-ink)" stroke-width="3" />
+        <path d="M-6 138 H406" stroke="var(--wl-ink)" stroke-width="24" stroke-linecap="butt" />
+        <path d="M-6 138 H406" stroke="var(--wl-water)" stroke-width="15" stroke-linecap="butt" />
+        <path class="wl-rundash" d="M-6 138 H406" stroke="var(--wl-water-light)" stroke-width="3" />
+        <rect x="186" y="118" width="28" height="40" rx="5" fill="var(--wl-gold)" stroke="var(--wl-ink)" stroke-width="3.5" />
+        <path d="M62 126 V96" stroke="var(--wl-ink)" stroke-width="9" />
+        <circle cx="62" cy="70" r="27" fill="var(--wl-white)" stroke="var(--wl-ink)" stroke-width="3.5" />
+        <g class="wl-spin" stroke="var(--wl-ink)" stroke-width="3"><path d="M62 49 V91 M41 70 H83 M47 55 L77 85 M77 55 L47 85" /></g>
+        <circle cx="62" cy="70" r="5" fill="var(--wl-gold)" stroke="var(--wl-ink)" stroke-width="2.5" />
+        <g stroke="var(--wl-ink)" stroke-width="3.5">
+          <path d="M136 116 V152 M136 152 l-10 34 M136 152 l10 34 M136 124 l-44 -42 M136 126 l16 22" />
+          <circle cx="136" cy="102" r="11" fill="var(--wl-white)" />
+          <path d="M123 99 a13 13 0 0 1 26 0 z" fill="var(--wl-gold)" /><path d="M120 99 h32" />
+        </g>
+        <rect x="262" y="108" width="30" height="24" rx="4" fill="var(--wl-white)" stroke="var(--wl-ink)" stroke-width="3" />
+        <path d="M277 108 V94" stroke="var(--wl-ink)" stroke-width="3" />
+        <g class="wl-signal" stroke="var(--wl-water)" stroke-width="3"><path d="M287 86 a12 12 0 0 0 -20 0" /><path d="M295 78 a23 23 0 0 0 -36 0" /></g>
+        <g stroke="var(--wl-ink)" stroke-width="3">
+          <path d="M306 46 L346 24 L384 44 L358 74 L316 72 Z M346 24 L358 74 M306 46 L358 74 M316 72 L384 44" />
+          <circle cx="306" cy="46" r="7" fill="var(--wl-white)" /><circle cx="346" cy="24" r="7" fill="var(--wl-gold)" /><circle cx="384" cy="44" r="7" fill="var(--wl-white)" /><circle cx="358" cy="74" r="7" fill="var(--wl-aquifer)" /><circle cx="316" cy="72" r="7" fill="var(--wl-white)" />
+        </g>
+      </g>
+      <text class="wl-hand" x="104" y="34">first life</text>
+      <text class="wl-hand" x="208" y="206" style="font-size:24px">second life</text>
+    </svg>
+  </figure>
+
+  <div class="about-layout"><figure class="about-photo"><img src="/portrait.jpg" alt="Hardeep Anand" width="1194" height="1243"/><figcaption>Hardeep Anand, P.E.<br/>Operator. Builder. Systems thinker.</figcaption><a class="text-link" href="https://www.linkedin.com/in/hardeepanand/" style="margin-top:20px">Connect on LinkedIn ↗</a><a class="text-link" href="https://www.instagram.com/onewater.ai/" rel="me noopener" style="margin-top:10px">OneWater on Instagram ↗</a></figure><div class="prose career-pipe">
+    {stops.map((stop) => <section class="career-stop">
+      <span class="career-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d={icons[stop.icon]} /></svg></span>
+      <p class="career-note">{stop.note}</p>
+      <p data-edit={stop.key}>{c[stop.key]}</p>
+    </section>)}
+    <div class="career-end">
+      <svg viewBox="0 0 44 118" aria-hidden="true" focusable="false">
+        <g fill="none" stroke-linejoin="round">
+          <path class="wl-drip" d="M22 8 V30" stroke="var(--wl-water)" stroke-width="5" stroke-linecap="round" />
+          <path d="M5 54 l5 56 h24 l5 -56 z" fill="var(--wl-white)" stroke="var(--wl-ink)" stroke-width="3.5" />
+          <path d="M8.2 76 l3.2 32.5 h21.2 l3.2 -32.5 z" fill="var(--wl-aquifer)" />
+          <path d="M5 54 l5 56 h24 l5 -56 z" stroke="var(--wl-ink)" stroke-width="3.5" />
+        </g>
+      </svg>
+      <p><span class="hand">Where it all pours out.</span>The essays in The Systems Lens. <a href="/writing/">Read the writing →</a></p>
+    </div>
   </div></div>
+  </div>
 </Base>

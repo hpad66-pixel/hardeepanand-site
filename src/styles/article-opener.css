@@ -1,0 +1,8 @@
+/* The opening drawing on an article page. */
+.post-opener{max-width:620px;margin:4px auto 28px;padding:0}
+.post-opener svg{display:block;width:100%;height:auto;overflow:visible}
+.post-opener .wl-hand{fill:var(--wl-note)}
+.post-opener .wl-ink-text{fill:var(--wl-ink)}
+.post-opener .wl-fast{animation-duration:7s}
+.post-opener figcaption{margin-top:14px;text-align:center;font:italic 400 23px/1.3 var(--font-display);color:var(--text)}
+@media(max-width:650px){.post-opener{margin:0 auto 22px}.post-opener figcaption{font-size:20px}}

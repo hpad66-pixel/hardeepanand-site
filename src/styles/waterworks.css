@@ -1,0 +1,41 @@
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@600;700&display=swap');
+
+/* Shared by the home page, the About page and the article opening drawings:
+   the hand-drawn colours, the hand-written and bold headline faces, the small
+   movements, and the tap. */
+:root{--font-headline:'Anton','Arial Narrow','Impact',sans-serif;--font-hand:'Caveat','Bradley Hand',cursive}
+.wl-scope{--wl-ink:var(--text);--wl-white:#fffdf8;--wl-gold:#d9a94e;--wl-leaf:#8fbf96;--wl-water:#2a7f93;--wl-water-light:#d3f0f3;--wl-glass:#e4f1f2;--wl-ground:#ebe5d5;--wl-soil-1:#e2d2aa;--wl-soil-2:#d0b886;--wl-soil-3:#bea26f;--wl-aquifer:#a7d8df;--wl-sewer:#76a069;--wl-root:#5e7f4e;--wl-note:var(--publication-gold);--wl-pipe-empty:#e2e9e8;--wl-blush:#e9b9a3}
+[data-theme='obsidian'] .wl-scope{--wl-white:#22343f;--wl-gold:#d8b575;--wl-leaf:#4f8a5b;--wl-water:#4fb0c4;--wl-water-light:#c9eef3;--wl-glass:#17303b;--wl-ground:#182733;--wl-soil-1:#3b3627;--wl-soil-2:#4a4230;--wl-soil-3:#5b5039;--wl-aquifer:#1f5563;--wl-sewer:#6f9a62;--wl-root:#8fbf96;--wl-pipe-empty:#223440;--wl-blush:#8a5a48}
+.wl-scope .hand,.wl-scope .wl-hand{font-family:var(--font-hand);font-weight:700;letter-spacing:0}
+.headline-face{font-family:var(--font-headline);font-weight:400;text-transform:uppercase;letter-spacing:.004em;line-height:1}
+
+@keyframes wl-flow{to{stroke-dashoffset:50}}
+@keyframes wl-run{to{stroke-dashoffset:-54}}
+@keyframes wl-spin{to{transform:rotate(360deg)}}
+@keyframes wl-bob{50%{translate:0 -5px}}
+@keyframes wl-wave{to{transform:translateX(-40px)}}
+@keyframes wl-rain{0%{transform:translate(2px,-6px);opacity:0}30%{opacity:1}100%{transform:translate(-3px,9px);opacity:0}}
+@keyframes wl-pulse{0%,100%{opacity:.25}50%{opacity:1}}
+@keyframes wl-drip{0%{transform:translateY(-4px);opacity:0}20%{opacity:1}100%{transform:translateY(26px);opacity:0}}
+@keyframes wl-sway{50%{rotate:3deg}}
+.wl-flowdash{stroke-dasharray:3 22;animation:wl-flow 1.7s linear infinite}
+.wl-rundash{stroke-dasharray:3 24;animation:wl-run 1.5s linear infinite}
+.wl-valve-wheel,.wl-spin{transform-box:fill-box;transform-origin:center;animation:wl-spin 16s linear infinite}
+.wl-drop,.wl-bob{animation:wl-bob 3.4s ease-in-out infinite}
+.wl-drop-late,.wl-late{animation-delay:-1.6s}
+.wl-wave{animation:wl-wave 5s linear infinite}
+.wl-wave-slow{animation-duration:8s}
+.wl-rain path{animation:wl-rain 1.3s linear infinite}
+.wl-rain path:nth-child(2){animation-delay:-.4s}.wl-rain path:nth-child(3){animation-delay:-.8s}.wl-rain path:nth-child(4){animation-delay:-.2s}.wl-rain path:nth-child(5){animation-delay:-.6s}
+.wl-signal path,.wl-pulse{animation:wl-pulse 2s ease-in-out infinite}
+.wl-signal path:nth-child(2){animation-delay:.35s}
+.wl-drip{animation:wl-drip 1.8s ease-in infinite}
+.wl-sway{transform-box:fill-box;transform-origin:center bottom;animation:wl-sway 4s ease-in-out infinite}
+
+/* The tap */
+.water-tap{flex:none;width:150px;height:150px;overflow:visible}
+.water-glass-fill{transform-box:fill-box;transform-origin:center bottom;transform:scaleY(.1);transition:transform 1.5s ease-out}
+.is-full .water-glass-fill{transform:scaleY(1)}
+.water-stream{opacity:0;transition:opacity .3s ease}
+.is-flowing .water-stream{opacity:1}
+.tap-water{transition:stroke .4s ease}

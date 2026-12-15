@@ -1,0 +1,134 @@
+---
+// The pipe that leaves the home page drawing and runs down the left edge of
+// the page, past each numbered stop, to the tap above the sign-up form.
+// It is drawn by script from where things really sit, so it follows the layout.
+// On screens too narrow for a side rail it stays hidden and the stops carry
+// their own numbers.
+---
+<svg class="waterline" aria-hidden="true" focusable="false" data-waterline>
+  <defs>
+    <mask id="wl-flowmask" maskUnits="userSpaceOnUse" x="0" y="0" width="10" height="10">
+      <path class="wl-maskpath" data-wl-path fill="none" stroke="#fff" stroke-width="20" />
+    </mask>
+  </defs>
+  <path class="wl-case" data-wl-path />
+  <path class="wl-empty" data-wl-path />
+  <path class="wl-fill" data-wl-path />
+  <g mask="url(#wl-flowmask)"><path class="wl-flow" data-wl-path /></g>
+  <g class="wl-stops"></g>
+</svg>
+
+<script>
+  const root = document.querySelector('.notebook-home');
+  const line = root?.querySelector('[data-waterline]');
+  if (root && line) {
+    const NS = 'http://www.w3.org/2000/svg';
+    const find = (selector) => root.querySelector(selector);
+    const scene = find('[data-lens-svg]');
+    const hero = find('.lens-opening');
+    const copy = find('.lens-opening-copy');
+    const column = find('.notebook-width');
+    const tap = find('[data-water-tap]');
+    const ending = find('[data-water-end]');
+    const chips = [...root.querySelectorAll('[data-water-stop]')];
+    const paths = [...line.querySelectorAll('[data-wl-path]')];
+    const fill = line.querySelector('.wl-fill');
+    const maskPath = line.querySelector('.wl-maskpath');
+    const mask = line.querySelector('mask');
+    const stopLayer = line.querySelector('.wl-stops');
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let total = 0;
+    let active = false;
+    let stops = [];
+    let endY = 0;
+    let queued = 0;
+
+    const make = (name, attrs) => {
+      const el = document.createElementNS(NS, name);
+      for (const [key, value] of Object.entries(attrs)) el.setAttribute(key, value);
+      return el;
+    };
+
+    const update = () => {
+      queued = 0;
+      if (!active || !total) return;
+      // The water has reached wherever sits about three fifths of the way down the screen.
+      const reach = still ? Infinity : innerHeight * 0.62 - root.getBoundingClientRect().top;
+      let length = total;
+      if (reach < endY - 1) {
+        let low = 0;
+        let high = total;
+        for (let i = 0; i < 18; i += 1) {
+          const mid = (low + high) / 2;
+          if (fill.getPointAtLength(mid).y < reach) low = mid; else high = mid;
+        }
+        length = high;
+      }
+      const offset = String(total - length);
+      fill.style.strokeDashoffset = offset;
+      maskPath.style.strokeDashoffset = offset;
+      for (const stop of stops) {
+        const wet = stop.y <= reach;
+        stop.mark.classList.toggle('is-wet', wet);
+        stop.chip.classList.toggle('is-wet', wet);
+      }
+      const arrived = length >= total - 1;
+      ending?.classList.toggle('is-flowing', arrived);
+      ending?.classList.toggle('is-full', arrived);
+    };
+
+    const layout = () => {
+      active = getComputedStyle(line).display !== 'none' && !!scene && !!tap && !!hero && !!copy && !!column;
+      root.classList.toggle('has-waterline', active);
+      if (!active) { ending?.classList.add('is-full'); ending?.classList.remove('is-flowing'); return; }
+      const frame = root.getBoundingClientRect();
+      const box = (el) => {
+        const r = el.getBoundingClientRect();
+        return { left: r.left - frame.left, right: r.right - frame.left, top: r.top - frame.top, bottom: r.bottom - frame.top, width: r.width, height: r.height };
+      };
+      const s = box(scene), h = box(hero), c = box(copy), w = box(column), t = box(tap);
+      line.setAttribute('viewBox', `0 0 ${frame.width} ${frame.height}`);
+      line.setAttribute('width', String(frame.width));
+      line.setAttribute('height', String(frame.height));
+      mask.setAttribute('width', String(frame.width));
+      mask.setAttribute('height', String(frame.height));
+      const bend = 22;
+      const x0 = s.left + 3;                               // where the main leaves the drawing
+      const y0 = s.top + s.height * 300 / 572;
+      const gap = Math.round((c.right + s.left) / 2);      // down between the words and the drawing
+      const under = Math.round(h.bottom - 24);             // across, under the opening
+      const rail = Math.round(w.left - 46);                // down the left edge of the page
+      const xEnd = t.left + 2;                             // into the tap
+      const yEnd = t.top + t.height * 36 / 150;
+      const d = `M${x0} ${y0}H${gap + bend}Q${gap} ${y0} ${gap} ${y0 + bend}V${under - bend}Q${gap} ${under} ${gap - bend} ${under}H${rail + bend}Q${rail} ${under} ${rail} ${under + bend}V${yEnd - bend}Q${rail} ${yEnd} ${rail + bend} ${yEnd}H${xEnd}`;
+      for (const path of paths) path.setAttribute('d', d);
+      total = fill.getTotalLength();
+      fill.style.strokeDasharray = `${total} ${total}`;
+      maskPath.style.strokeDasharray = `${total} ${total}`;
+      endY = yEnd;
+      stopLayer.replaceChildren();
+      stops = chips.map((chip, index) => {
+        const k = box(chip);
+        const y = k.top + k.height / 2;
+        const mark = make('g', {});
+        mark.append(
+          make('path', { class: 'wl-tick', d: `M${rail + 15} ${y}H${Math.max(rail + 24, k.left - 10)}` }),
+          make('circle', { cx: rail, cy: y, r: 16 }),
+        );
+        const number = make('text', { x: rail, y });
+        number.textContent = String(index + 1);
+        mark.append(number);
+        stopLayer.append(mark);
+        return { y, mark, chip };
+      });
+      update();
+    };
+
+    const onScroll = () => { if (!queued) queued = requestAnimationFrame(update); };
+    addEventListener('scroll', onScroll, { passive: true });
+    addEventListener('load', layout);
+    new ResizeObserver(layout).observe(root);
+    document.fonts?.ready.then(layout);
+    layout();
+  }
+</script>

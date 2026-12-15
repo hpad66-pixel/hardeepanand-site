@@ -1,5 +1,6 @@
 ---
 import VisualEditor from '../../components/VisualEditor.astro';
+import ArticleOpener from '../../components/ArticleOpener.astro';
 import NatureArticle from '../../components/NatureArticle.astro';
 import RelatedReading from '../../components/RelatedReading.astro';
 import { readFileSync } from 'node:fs';
@@ -67,6 +68,7 @@ const structuredData = articleSchema({ title: post.title, description, path: `wr
       </p>
       {post.credit && <p class="post-credit">{post.credit}</p>}
     </header>
+    <ArticleOpener slug={post.slug} />
     <ArticleEngage part="top" title={post.title} path={`writing/${post.slug}`} />
     {isNature ? <NatureArticle title={post.title} published={post.status === 'PUBLISHED'} /> : dashboardParts.map(part => part === '<!-- resilience-dashboard -->' ? <ResilienceDashboard /> : part === '<!-- resilience-chain -->' ? <ResilienceChain /> : <div class="prose" set:html={part} />)}
     {!isNature && <ApasSignature article={post.title} path={`writing/${post.slug}`} />}
