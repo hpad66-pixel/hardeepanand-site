@@ -4,9 +4,9 @@
 
 - Title: There Is No Away
 - Manuscript: `content/substack/2026/2026-09-08-there-is-no-away.md`
-- Manuscript SHA-256 after the punctuation fixes listed at the end: `1db776dccc56e746b90d6a65e3ae005093e583b68e9d78a2c16f78ef4afacad2`
+- Manuscript SHA-256 as fact-checked, after the punctuation fixes listed at the end and before the corrections: `1db776dccc56e746b90d6a65e3ae005093e583b68e9d78a2c16f78ef4afacad2`
 - Check date: 2026-12-15, by an independent reviewer that did not write or edit the article
-- State: DRAFT. Not released. The corrections below need the author's decision.
+- State: corrections applied and released on the author's word, 2026-12-15. See the last section and `THERE-IS-NO-AWAY-RELEASE-2026-12-15.md`.
 
 ## Verdict
 
@@ -68,3 +68,25 @@ Three mild points, none of them an error:
 - The three date ranges fixed in the 2026-09-22 review but never committed were applied: "2025 to 2026", "pages 8 to 9", "1990 to 2020".
 - The two generated watercolour scenes were replaced with drawings in the site's own hand, and the article gained an opening drawing (pull request 19).
 - Voice check: PASS. Browser check at nine widths on a preview copy: clean.
+
+## Corrections applied on the publish branch, 2026-12-15
+
+These are the reviewer's corrections in wording proposed by the assistant. The author approved them on 2026-12-15. Nothing else in the manuscript changed.
+
+| Where | Before | After |
+|---|---|---|
+| The cost finds another address, second paragraph | "a proposed capital cost of approximately $3.16 billion." | "a projected construction cost of approximately $3.16 billion, a figure reported by the mayor." |
+| Status note | "Status checked September 8, 2026. The Doral facility remains listed as non-operational." | "Status checked December 15, 2026. The Doral facility remains listed as non-operational. The Board had not selected a site for a replacement when the mayor wrote to it on October 16 (county record)." |
+| Fig. 01 note | "covers seven material categories, not a complete inventory of excavated soil." | "covers seven materials and does not include excavated soil." |
+| A ton is a weight, first ReFED sentence | "reached waste destinations in 2024" | "reached waste destinations in 2025" |
+| A ton is a weight, second ReFED paragraph | "The organization's 2026 report estimates the value of that food waste at $325 billion." | "The organization's 2026 report, which covers 2024, estimates the value of food waste that year at $325 billion." Added at the end: "ReFED revised its model in December 2026, so its website now shows different figures for the same year." with a link to ReFED's note. |
+
+Checked directly on 2026-12-15 for these corrections:
+
+- The county's facility page, opened in an ordinary browser, reads: the facility "is currently not operational due to a recent fire".
+- Page 2 of the mayor's veto message of 2026-10-16 says the Board's resolution selecting a site for the new facility "has not occurred".
+- ReFED's overview page opens with 2025 data and gives 25 percent and 60 million tons to waste destinations. Its 2024 value figures on that page are $365 billion of surplus food and $283 billion of food waste, against $380 billion and $325 billion in the 2026 report.
+
+Not applied, left for the author: the three fairness points above, and any mention of the county's lawsuit or the vetoed resolution, which are outside the article's argument.
+
+Checks on the corrected revision: build 35 pages; 173 tests, 171 pass, 0 fail, 2 skipped; site verification passes; voice check passes.

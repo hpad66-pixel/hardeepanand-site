@@ -2,7 +2,7 @@
 title: There Is No Away
 subtitle: What a burned waste plant, a demolition site, and an uneaten meal reveal about the decisions we make.
 deliverable: The Systems Lens article
-status: DRAFT
+status: PUBLISHED
 presentation: illustrated
 seo_description: Miami-Dade's waste crisis connects construction debris, food waste, methane, and water. A systems view of the capital decisions behind what we throw away.
 ---
@@ -21,11 +21,11 @@ From the curb, the service can look unchanged. Inside the system, the work has c
 
 Following the fire, the county relied on contracted disposal capacity, including transport by truck and rail. A January 2025 county memo documents agreements covering 3.5 million tons of landfill capacity. That is contracted capacity, not a claim that all of it was used. [County disposal memo](https://www.miamidade.gov/solidwaste/library/2025-01-25-second-update-sustainable-solid-waste-campus-directive-241676.pdf).
 
-By July 2026, the debate over a replacement had reached a proposed capital cost of approximately $3.16 billion. The mayor recommended pausing negotiations; FPL disputed how the comparison with earlier estimates was being presented. That figure is a proposal estimate, not an approved budget or money already spent. [Local 10, updated July 15, 2026](https://www.local10.com/news/local/2026/07/14/cost-of-new-miami-dade-incinerator-balloons-to-eye-popping-316-billion-mayor-says/).
+By July 2026, the debate over a replacement had reached a projected construction cost of approximately $3.16 billion, a figure reported by the mayor. The mayor recommended pausing negotiations; FPL disputed how the comparison with earlier estimates was being presented. That figure is a proposal estimate, not an approved budget or money already spent. [Local 10, updated July 15, 2026](https://www.local10.com/news/local/2026/07/14/cost-of-new-miami-dade-incinerator-balloons-to-eye-popping-316-billion-mayor-says/).
 
 Then, on July 31, the county unveiled a Zero Waste Master Plan with 31 strategies. Its announcement reported more than five million tons of waste generated countywide each year. That broad total is different from the former plant's capacity and the volume handled by county collection crews. [Miami-Dade announcement](https://www.miamidade.gov/global/release.page?Mduid_release=rel1785524734267603).
 
-<aside class="essay-status-note"><strong>Status checked September 8, 2026.</strong> The Doral facility remains listed as non-operational. Replacement costs and plans described here are proposals; the waste-reduction plan's results remain to be demonstrated.</aside>
+<aside class="essay-status-note"><strong>Status checked December 15, 2026.</strong> The Doral facility remains listed as non-operational. The Board had not selected a site for a replacement when the mayor wrote to it on October 16 (<a href="https://www.miamidade.gov/govaction/legistarfiles/Matters/Y2026/261855.pdf">county record</a>). Replacement costs and plans described here are proposals; the waste-reduction plan's results remain to be demonstrated.</aside>
 
 There are two decisions here that need to be made together. How much disposal capacity will the county need? And how much material can it credibly prevent, retain, reuse, or recover before that capacity is built?
 
@@ -59,7 +59,7 @@ EPA estimates that the United States generated **600 million tons of constructio
 <div><dt><span class="material-dot landfill-dot" aria-hidden="true"></span>Landfill</dt><dd>145M <span>tons, approximately</span><p>Material requiring disposal rather than another use.</p></dd></div>
 </dl>
 </div>
-<figcaption>Generation is not the same as disposal. Next use is not the same as retaining the original asset.<span class="figure-note">Rounded U.S. tons. EPA's estimate covers seven material categories, not a complete inventory of excavated soil. <a href="https://www.epa.gov/smm/sustainable-management-construction-and-demolition-materials">Source: EPA</a>.</span></figcaption>
+<figcaption>Generation is not the same as disposal. Next use is not the same as retaining the original asset.<span class="figure-note">Rounded U.S. tons. EPA's estimate covers seven materials and does not include excavated soil. <a href="https://www.epa.gov/smm/sustainable-management-construction-and-demolition-materials">Source: EPA</a>.</span></figcaption>
 </figure>
 
 Keeping a usable structure and crushing its concrete into road base are different achievements. Both deserve evaluation. A diversion percentage alone cannot tell a board which preserved more useful life or avoided more new production.
@@ -74,9 +74,9 @@ UNEP's 2025 to 2026 report places the broad buildings and construction sector at
 
 A ton of concrete and a ton of discarded food can occupy the same column in a disposal report. Their consequences are different.
 
-ReFED estimates that **60 million tons of food, about 25 percent of the U.S. food supply, reached waste destinations in 2024**. Those destinations include landfills, incineration, sewers, and food left in fields. We should not describe all of it as landfilled. [ReFED's national overview](https://refed.org/food-waste/the-problem).
+ReFED estimates that **60 million tons of food, about 25 percent of the U.S. food supply, reached waste destinations in 2025**. Those destinations include landfills, incineration, sewers, and food left in fields. We should not describe all of it as landfilled. [ReFED's national overview](https://refed.org/food-waste/the-problem).
 
-The organization's 2026 report estimates the value of that food waste at **$325 billion**. For the broader category of surplus food, which includes some donated food and recovered uses, it estimates **219 million metric tons of CO₂-equivalent emissions** across the lifecycle and **16 trillion gallons of water** used to grow it. These are modeled 2024 estimates, not meter readings or municipal disposal bills. [ReFED 2026 report, pages 8 to 9](https://refed.org/downloads/food-waste-report-design-final-2026.pdf).
+The organization's 2026 report, which covers 2024, estimates the value of food waste that year at **$325 billion**. For the broader category of surplus food, which includes some donated food and recovered uses, it estimates **219 million metric tons of CO₂-equivalent emissions** across the lifecycle and **16 trillion gallons of water** used to grow it. These are modeled 2024 estimates, not meter readings or municipal disposal bills. ReFED revised its model in December 2026, so its website now shows different figures for the same year. [ReFED 2026 report, pages 8 to 9](https://refed.org/downloads/food-waste-report-design-final-2026.pdf); [ReFED's note on the revision](https://refed.org/articles/memo-recent-updates-to-the-refed-insights-engine/).
 
 That water number brings this straight into my world.
 
