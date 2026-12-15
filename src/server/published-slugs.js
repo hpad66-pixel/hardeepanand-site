@@ -3,9 +3,9 @@ export default {
   "adapt-dont-pivot": "/climb/adapt-dont-pivot/",
   "data-governance": "/writing/data-governance/",
   "fifty-steps-back": "/writing/fifty-steps-back/",
+  "g20-water-reuse-voluntary-miami-dade-law": "/writing/g20-water-reuse-voluntary-miami-dade-law/",
   "head-in-the-clouds-is-not-an-insult": "/writing/head-in-the-clouds-is-not-an-insult/",
   "in-your-head": "/climb/in-your-head/",
   "nature-already-has-the-math": "/writing/nature-already-has-the-math/",
-  "vital-signs": "/writing/vital-signs/",
-  "whats-voluntary-is-voluntary": "/writing/whats-voluntary-is-voluntary/"
+  "vital-signs": "/writing/vital-signs/"
 };

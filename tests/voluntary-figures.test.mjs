@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import test from 'node:test';
 import { inlineVoluntaryFigures, voluntaryFigures } from '../src/lib/voluntary-figures.js';
 
-const articlePath = 'content/substack/2026/2026-12-15-whats-voluntary-is-voluntary.md';
+const articlePath = 'content/substack/2026/2026-12-15-g20-water-reuse-voluntary-miami-dade-law.md';
 const exportDir = 'public/images/articles/whats-voluntary-is-voluntary';
 const ids = Object.keys(voluntaryFigures);
 const files = Object.values(voluntaryFigures).flatMap(({ file }) => [`${file}.svg`, `${file}-mobile.svg`]);
