@@ -8,5 +8,6 @@ export default {
   "head-in-the-clouds-is-not-an-insult": "/writing/head-in-the-clouds-is-not-an-insult/",
   "in-your-head": "/climb/in-your-head/",
   "nature-already-has-the-math": "/writing/nature-already-has-the-math/",
+  "there-is-no-away": "/writing/there-is-no-away/",
   "vital-signs": "/writing/vital-signs/"
 };
