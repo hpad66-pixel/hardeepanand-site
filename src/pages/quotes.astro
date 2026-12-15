@@ -202,7 +202,7 @@ const icons = {
   tiles.forEach(tile => {
     const id = tile.dataset.id!;
     paint(tile);
-    tile.querySelectorAll<HTMLElement>('[data-quote-action]').forEach(control => control.addEventListener('click', async () => {
+    tile.querySelectorAll<HTMLElement>('[data-quote-action]').forEach(control => control.addEventListener('click', async (event) => {
       const action = control.dataset.quoteAction!;
       if (action === 'heart') {
         if (did(id, 'heart')) { say('You already hearted this one.'); return; }
@@ -218,6 +218,23 @@ const icons = {
       }
       paint(tile);
       send(id, action);
+      if ((action === 'card' || action === 'wallpaper') && matchMedia('(pointer: coarse)').matches && typeof navigator.canShare === 'function') {
+        // On a phone, hand the picture to the phone's own share sheet. From there it saves
+        // straight to Photos, or goes to Instagram, without a trip through the Files app.
+        // A website cannot set a wallpaper itself, so the last step stays with the reader.
+        event.preventDefault();
+        const address = (control as HTMLAnchorElement).href;
+        try {
+          const picture = await (await fetch(address)).blob();
+          const file = new File([picture], `${id}${action === 'wallpaper' ? '-wallpaper' : ''}.png`, { type: 'image/png' });
+          if (!navigator.canShare({ files: [file] })) { window.location.href = address; return; }
+          await navigator.share({ files: [file] });
+          if (action === 'wallpaper') say('Saved? Open it in Photos and choose Use as Wallpaper.');
+        } catch (error) {
+          // Closing the share sheet is not an error. Anything else falls back to opening the picture.
+          if ((error as Error).name !== 'AbortError') window.location.href = address;
+        }
+      }
     }));
     // A ripple from wherever the tile is tapped, apart from its buttons and links.
     tile.addEventListener('pointerdown', event => {
