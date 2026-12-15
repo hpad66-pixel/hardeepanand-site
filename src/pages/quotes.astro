@@ -1,17 +1,23 @@
 ---
 // The quote gallery. Every pull quote from a published essay, each with its source,
-// a share link and a ready-made card for Instagram.
+// a heart, share and copy, a card for Instagram and a wallpaper for a phone.
+import { existsSync } from 'node:fs';
 import Base from '../layouts/Base.astro';
+import ReaderSignup from '../components/ReaderSignup.astro';
 import { allQuotes } from '../lib/quotes.js';
 import { AUTHOR, SITE } from '../lib/seo.js';
-import { existsSync } from 'node:fs';
 
 const quotes = allQuotes(import.meta.env.PROD);
-// Number the lines from the oldest up, so a number stays with its quote as new ones arrive.
-// A card exists for every published line. Draft lines in the preview have none yet.
-const numbered = quotes.map((quote, index) => ({ ...quote, number: String(quotes.length - index).padStart(2, '0'), card: existsSync(`public/quotes/${quote.id}.png`) }));
-const [lead, ...rest] = numbered;
-const tones = ['light', 'deep', 'tint'];
+// Numbered from the oldest up, so a number stays with its quote as new ones arrive.
+// A card and a wallpaper exist for every published line. Draft lines in the preview have none yet.
+const numbered = quotes.map((quote, index) => ({
+  ...quote,
+  number: String(quotes.length - index).padStart(2, '0'),
+  card: existsSync(`public/quotes/${quote.id}.png`),
+  wallpaper: existsSync(`public/quotes/wallpapers/${quote.id}.png`),
+}));
+const topics = [...new Set(numbered.map((quote) => quote.topic).filter(Boolean))];
+const tones = ['deep', 'light', 'tint'];
 const size = (text) => (text.length <= 70 ? 'xl' : text.length <= 120 ? 'lg' : text.length <= 180 ? 'md' : 'sm');
 const linkedin = (quote) => `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(quote.href ? `${SITE}${quote.href}` : `${SITE}/quotes/#${quote.id}`)}`;
 const copyText = (quote) => `“${quote.text}” Hardeep Anand, The Systems Lens. ${SITE}/quotes/#${quote.id}`;
@@ -27,40 +33,28 @@ const structuredData = [{
 }];
 const icon = (paths) => `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
 const icons = {
+  heart: icon('<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.600-7 10-7 10Z"/>'),
   copy: icon('<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>'),
   linkedin: icon('<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7 10v7m0-10v.01M11 17v-7m0 3c0-4 6-4 6 0v4"/>'),
-  save: icon('<path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/>'),
 };
 ---
 <Base title="Quotes" active="/writing/" description="Short lines from The Systems Lens by Hardeep Anand, on water, infrastructure, AI and learning. Each one links back to the essay it came from." structuredData={structuredData}>
   <section class="page-head quotes-head">
     <span class="kicker">The Systems Lens</span>
     <h1>Lines worth carrying.</h1>
-    <p class="lede">Short lines from the essays. Each one links back to the piece it came from. Copy one, share one, or save the card.</p>
+    <p class="lede">Short lines from the essays. Each one links back to the piece it came from. Heart one, share one, or save it as a card or a phone wallpaper.</p>
   </section>
 
-  {lead && (
-    <section class="quotes-lead" aria-label="Latest line">
-      <figure class="quote-tile quote-lead" id={lead.id} data-quote={copyText(lead)}>
-        <span class="quote-number">No. {lead.number}</span>
-        <span class="quote-mark" aria-hidden="true">“</span>
-        <blockquote><p>{lead.text}</p></blockquote>
-        <figcaption>
-          <span class="quote-name">Hardeep Anand</span>
-          {lead.href && <a class="quote-source" href={lead.href}>From “{lead.title}” →</a>}
-        </figcaption>
-        <div class="quote-actions">
-          <button type="button" data-copy-quote><Fragment set:html={icons.copy} />Copy</button>
-          <a href={linkedin(lead)} target="_blank" rel="noopener noreferrer"><Fragment set:html={icons.linkedin} />Share</a>
-          {lead.card && <a href={`/quotes/${lead.id}.png`} download><Fragment set:html={icons.save} />Save card</a>}
-        </div>
-      </figure>
-    </section>
+  {topics.length > 1 && (
+    <nav class="quotes-filter" aria-label="Filter the lines by theme">
+      <button type="button" class="quote-chip" data-filter="" aria-pressed="true">All</button>
+      {topics.map((topic) => <button type="button" class="quote-chip" data-filter={topic} aria-pressed="false">{topic}</button>)}
+    </nav>
   )}
 
-  <section class="quotes-wall" aria-label="All lines">
-    {rest.map((quote, index) => (
-      <figure class:list={['quote-tile', `tone-${tones[index % tones.length]}`, `size-${size(quote.text)}`]} id={quote.id} data-quote={copyText(quote)}>
+  <section class="quotes-wall" aria-label="All lines" data-local-preview={String(import.meta.env.DEV)}>
+    {numbered.map((quote, index) => (
+      <figure class:list={['quote-tile', index === 0 ? 'quote-lead' : `tone-${tones[index % tones.length]}`, `size-${size(quote.text)}`]} id={quote.id} data-id={quote.id} data-topic={quote.topic} data-quote={copyText(quote)}>
         <span class="quote-number">No. {quote.number}</span>
         <span class="quote-mark" aria-hidden="true">“</span>
         <blockquote><p>{quote.text}</p></blockquote>
@@ -69,26 +63,43 @@ const icons = {
           {quote.href && <a class="quote-source" href={quote.href}>From “{quote.title}” →</a>}
         </figcaption>
         <div class="quote-actions">
-          <button type="button" data-copy-quote><Fragment set:html={icons.copy} />Copy</button>
-          <a href={linkedin(quote)} target="_blank" rel="noopener noreferrer"><Fragment set:html={icons.linkedin} />Share</a>
-          {quote.card && <a href={`/quotes/${quote.id}.png`} download><Fragment set:html={icons.save} />Save card</a>}
+          <button type="button" class="quote-heart" data-quote-action="heart" aria-pressed="false" aria-label="Heart this line"><Fragment set:html={icons.heart} /><span data-heart-count></span></button>
+          <a href={linkedin(quote)} target="_blank" rel="noopener noreferrer" data-quote-action="share"><Fragment set:html={icons.linkedin} />Share</a>
+          <button type="button" data-quote-action="copy"><Fragment set:html={icons.copy} />Copy</button>
         </div>
+        {(quote.card || quote.wallpaper) && (
+          <p class="quote-save">
+            <span>Save</span>
+            {quote.card && <a href={`/quotes/${quote.id}.png`} download data-quote-action="card">Instagram card</a>}
+            {quote.wallpaper && <a href={`/quotes/wallpapers/${quote.id}.png`} download data-quote-action="wallpaper">Phone wallpaper</a>}
+          </p>
+        )}
+        <p class="quote-foot">
+          <button type="button" class="quote-want" data-quote-action="want" aria-pressed="false">Bring this line home</button>
+          <span class="quote-shared" data-shared-count hidden></span>
+        </p>
       </figure>
     ))}
   </section>
 
   <section class="quotes-foot">
     <p>New lines arrive with each essay.</p>
-    <a class="btn solid" href="/follow/">Follow The Systems Lens</a>
     <a class="text-link" href="/writing/">Read the essays →</a>
   </section>
+  <div class="quotes-signup"><ReaderSignup /></div>
   <p class="quote-toast" data-quote-toast role="status" aria-live="polite" hidden></p>
 </Base>
 
 <style>
 .quotes-head h1{font-style:italic}
-.quotes-lead,.quotes-wall,.quotes-foot{max-width:var(--maxw);margin:0 auto;padding-inline:var(--gutter)}
-.quote-tile{position:relative;margin:0;border-radius:18px;padding:34px 34px 26px;border:1px solid var(--line);background:var(--bg);color:var(--text);break-inside:avoid;scroll-margin-top:130px;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.quotes-filter,.quotes-wall,.quotes-foot,.quotes-signup{max-width:var(--maxw);margin:0 auto;padding-inline:var(--gutter)}
+.quotes-filter{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.quote-chip{min-height:44px;padding:8px 16px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--text);font:500 13px/1.2 var(--font-ui,var(--font-body));cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+.quote-chip:hover{border-color:var(--accent)}
+.quote-chip[aria-pressed="true"]{background:var(--text);border-color:var(--text);color:var(--bg)}
+.quotes-wall{columns:3 320px;column-gap:26px}
+.quote-tile{position:relative;overflow:hidden;margin:0 0 26px;border-radius:18px;padding:34px 34px 22px;border:1px solid var(--line);background:var(--bg);color:var(--text);break-inside:avoid;scroll-margin-top:130px;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.quote-tile[hidden]{display:none}
 .quote-tile:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgba(9,43,62,.14)}
 .quote-tile:target{border-color:var(--publication-gold,var(--accent));box-shadow:0 0 0 3px color-mix(in srgb,var(--publication-gold,var(--accent)) 35%,transparent)}
 .quote-number{position:absolute;top:26px;right:30px;font:600 11px/1 var(--font-label,var(--font-body));letter-spacing:.16em;text-transform:uppercase;opacity:.6}
@@ -102,25 +113,38 @@ const icons = {
 .quote-name{font:italic 400 18px/1.3 var(--font-display)}
 .quote-source{font:500 13px/1.5 var(--font-body);color:inherit;opacity:.78;text-decoration:none}
 .quote-source:hover{opacity:1;text-decoration:underline}
-.quote-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.quote-actions{position:relative;display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
 .quote-actions a,.quote-actions button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border:1px solid color-mix(in srgb,currentColor 28%,transparent);border-radius:999px;background:transparent;color:inherit;font:500 13px/1.2 var(--font-ui,var(--font-body));text-decoration:none;cursor:pointer;transition:background .15s,border-color .15s}
 .quote-actions a:hover,.quote-actions button:hover{border-color:currentColor;background:color-mix(in srgb,currentColor 10%,transparent)}
-.quote-actions a:focus-visible,.quote-actions button:focus-visible,.quote-source:focus-visible{outline:2px solid var(--publication-gold,var(--accent));outline-offset:2px}
+.quote-heart [data-heart-count]:empty{display:none}
+.quote-heart[aria-pressed="true"]{border-color:var(--publication-gold,var(--accent))}
+.quote-heart[aria-pressed="true"] svg{fill:var(--publication-gold,var(--accent));stroke:var(--publication-gold,var(--accent))}
+.quote-heart.is-pop svg{animation:quote-pop .35s ease}
+@keyframes quote-pop{0%{transform:scale(1)}45%{transform:scale(1.35)}100%{transform:scale(1)}}
+.quote-save,.quote-foot{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;margin:10px 0 0;font:500 13px/1.4 var(--font-body)}
+.quote-save span{opacity:.6;letter-spacing:.08em;text-transform:uppercase;font-size:11px}
+.quote-save a,.quote-want{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:transparent;color:inherit;font:inherit;text-decoration:underline;text-decoration-color:color-mix(in srgb,currentColor 35%,transparent);text-underline-offset:3px;cursor:pointer}
+.quote-save a:hover,.quote-want:hover{text-decoration-color:currentColor}
+.quote-want[aria-pressed="true"]{text-decoration:none;opacity:.8}
+.quote-shared{margin-left:auto;opacity:.65}
+.quote-tile a:focus-visible,.quote-tile button:focus-visible,.quote-chip:focus-visible{outline:2px solid var(--publication-gold,var(--accent));outline-offset:2px}
 .tone-deep,.quote-lead{background:var(--figure-deep,var(--deep,#092b3e));border-color:transparent;color:#f5f3ed}
 .tone-tint{background:color-mix(in srgb,var(--bg) 88%,var(--accent) 12%)}
-.quotes-lead{margin-bottom:26px}
-.quote-lead{padding:56px 60px 40px}
+.quote-lead{column-span:all;padding:56px 60px 34px}
 .quote-lead .quote-mark{height:66px;font-size:150px}
 .quote-lead blockquote p{font-size:clamp(34px,4.6vw,58px);line-height:1.1;max-width:22ch}
 .quote-lead .quote-number{top:40px;right:48px}
-.quotes-wall{columns:3 320px;column-gap:26px}
-.quotes-wall .quote-tile{margin:0 0 26px}
-.quotes-foot{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-top:34px;padding-top:30px;padding-bottom:70px;border-top:1px solid var(--line)}
+/* A water ripple from the point of a tap. */
+.quote-ripple{position:absolute;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;border:1.5px solid currentColor;opacity:.5;pointer-events:none;animation:quote-ripple .9s ease-out forwards}
+.quote-ripple + .quote-ripple{animation-delay:.14s}
+@keyframes quote-ripple{to{transform:scale(16);opacity:0}}
+.quotes-foot{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-top:20px;padding-top:30px;padding-bottom:30px;border-top:1px solid var(--line)}
 .quotes-foot p{margin:0 auto 0 0;font:400 24px/1.3 var(--font-display)}
+.quotes-signup{padding-bottom:60px}
 .quote-toast{position:fixed;left:50%;bottom:34px;transform:translateX(-50%);z-index:40;margin:0;padding:11px 18px;border-radius:999px;background:var(--text);color:var(--bg);font:500 13px/1.3 var(--font-ui,var(--font-body));box-shadow:0 8px 24px rgba(9,43,62,.25)}
 @media (max-width:700px){
-  .quote-tile{padding:28px 24px 22px}
-  .quote-lead{padding:36px 26px 26px}
+  .quote-tile{padding:28px 24px 18px}
+  .quote-lead{padding:36px 26px 22px}
   .quote-lead .quote-number{top:30px;right:26px}
   .quote-tile blockquote p{font-size:23px}
   .size-xl blockquote p{font-size:28px}
@@ -128,18 +152,99 @@ const icons = {
   .size-sm blockquote p{font-size:21px}
   .quotes-foot p{flex-basis:100%}
 }
-@media (prefers-reduced-motion:reduce){.quote-tile{transition:none}.quote-tile:hover{transform:none}}
-@media print{.quote-actions,.quotes-foot,.quote-toast{display:none!important}.quotes-wall{columns:2}}
+@media (prefers-reduced-motion:reduce){.quote-tile{transition:none}.quote-tile:hover{transform:none}.quote-ripple{display:none}.quote-heart.is-pop svg{animation:none}}
+@media print{.quote-actions,.quote-save,.quote-foot,.quotes-filter,.quotes-foot,.quotes-signup,.quote-toast{display:none!important}.quotes-wall{columns:2}}
 </style>
 
 <script>
+  const wall = document.querySelector<HTMLElement>('.quotes-wall');
   const toast = document.querySelector<HTMLElement>('[data-quote-toast]');
+  const local = wall?.dataset.localPreview === 'true';
+  const tiles = [...document.querySelectorAll<HTMLElement>('.quote-tile')];
   let timer: number | undefined;
-  document.querySelectorAll<HTMLButtonElement>('[data-copy-quote]').forEach(button => button.addEventListener('click', async () => {
-    const text = button.closest<HTMLElement>('[data-quote]')?.dataset.quote || '';
-    try { await navigator.clipboard.writeText(text); if (toast) { toast.textContent = 'Copied, with the link back to this line.'; toast.hidden = false; } }
-    catch { window.prompt('Copy this line', text); }
+  const say = (message: string) => {
+    if (!toast) return;
+    toast.textContent = message; toast.hidden = false;
     window.clearTimeout(timer);
-    timer = window.setTimeout(() => { if (toast) toast.hidden = true; }, 2600);
+    timer = window.setTimeout(() => { toast.hidden = true; }, 2800);
+  };
+
+  // What this reader has already done, kept on their own device.
+  const key = 'ha:quotes';
+  const mine: Record<string, string[]> = JSON.parse(localStorage.getItem(key) || '{}');
+  const did = (id: string, action: string) => (mine[id] || []).includes(action);
+  const remember = (id: string, action: string) => { mine[id] = [...new Set([...(mine[id] || []), action])]; localStorage.setItem(key, JSON.stringify(mine)); };
+  const totals: Record<string, { hearts?: number; shares?: number }> = {};
+
+  const paint = (tile: HTMLElement) => {
+    const id = tile.dataset.id!;
+    const heart = tile.querySelector<HTMLButtonElement>('.quote-heart')!;
+    const count = tile.querySelector<HTMLElement>('[data-heart-count]')!;
+    const want = tile.querySelector<HTMLButtonElement>('.quote-want')!;
+    const shared = tile.querySelector<HTMLElement>('[data-shared-count]')!;
+    const hearts = Math.max(totals[id]?.hearts ?? 0, did(id, 'heart') ? 1 : 0);
+    heart.setAttribute('aria-pressed', String(did(id, 'heart')));
+    count.textContent = hearts ? String(hearts) : '';
+    want.setAttribute('aria-pressed', String(did(id, 'want')));
+    if (did(id, 'want')) want.textContent = 'Noted. Thank you.';
+    const shares = totals[id]?.shares ?? 0;
+    shared.hidden = !shares;
+    shared.textContent = shares === 1 ? 'Shared once' : `Shared ${shares} times`;
+  };
+  const send = (id: string, action: string) => {
+    if (local) return;
+    fetch('/engage/quotes', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ quote: id, action }), keepalive: true })
+      .then(r => (r.ok ? r.json() : null))
+      .then(data => { if (data && data.quote) { totals[data.quote] = { hearts: Number(data.hearts) || 0, shares: Number(data.shares) || 0 }; const tile = document.getElementById(data.quote); if (tile) paint(tile); } })
+      .catch(() => {});
+  };
+
+  tiles.forEach(tile => {
+    const id = tile.dataset.id!;
+    paint(tile);
+    tile.querySelectorAll<HTMLElement>('[data-quote-action]').forEach(control => control.addEventListener('click', async () => {
+      const action = control.dataset.quoteAction!;
+      if (action === 'heart') {
+        if (did(id, 'heart')) { say('You already hearted this one.'); return; }
+        remember(id, 'heart'); totals[id] = { ...totals[id], hearts: (totals[id]?.hearts ?? 0) + 1 };
+        control.classList.remove('is-pop'); void control.offsetWidth; control.classList.add('is-pop');
+      } else if (action === 'copy') {
+        const text = tile.dataset.quote || '';
+        try { await navigator.clipboard.writeText(text); say('Copied, with the link back to this line.'); }
+        catch { window.prompt('Copy this line', text); }
+      } else if (action === 'want') {
+        if (did(id, 'want')) return;
+        remember(id, 'want'); say('Noted. Hardeep will see which lines people want to keep.');
+      }
+      paint(tile);
+      send(id, action);
+    }));
+    // A ripple from wherever the tile is tapped, apart from its buttons and links.
+    tile.addEventListener('pointerdown', event => {
+      if ((event.target as HTMLElement).closest('a,button') || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const box = tile.getBoundingClientRect();
+      for (let i = 0; i < 2; i += 1) {
+        const ring = document.createElement('span');
+        ring.className = 'quote-ripple';
+        ring.style.left = `${event.clientX - box.left}px`; ring.style.top = `${event.clientY - box.top}px`;
+        tile.append(ring);
+        ring.addEventListener('animationend', () => ring.remove());
+      }
+    });
+  });
+
+  if (!local) {
+    fetch('/engage/quotes', { cache: 'no-store' })
+      .then(r => (r.ok ? r.json() : null))
+      .then(data => { if (data && data.quotes) { Object.assign(totals, data.quotes); tiles.forEach(paint); } })
+      .catch(() => {});
+  }
+
+  // Theme filters.
+  const chips = [...document.querySelectorAll<HTMLButtonElement>('.quote-chip')];
+  chips.forEach(chip => chip.addEventListener('click', () => {
+    const topic = chip.dataset.filter || '';
+    chips.forEach(other => other.setAttribute('aria-pressed', String(other === chip)));
+    tiles.forEach(tile => { tile.hidden = Boolean(topic) && tile.dataset.topic !== topic; });
   }));
 </script>
