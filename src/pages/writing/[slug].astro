@@ -16,7 +16,10 @@ import { inlineGovernanceWorkFigures } from '../../lib/governance-work-figures.j
 import { inlineAiAccessFigures } from '../../lib/ai-access-figures.js';
 import { inlineHeadCloudsFigures } from '../../lib/head-clouds-figures.js';
 import { addTakeawayActions } from '../../lib/takeaway-actions.js';
-import ArticleResponse from '../../components/ArticleResponse.astro';
+import ArticleEngage from '../../components/ArticleEngage.astro';
+import AuthorBio from '../../components/AuthorBio.astro';
+import ReaderSignup from '../../components/ReaderSignup.astro';
+import { articleSchema, bylineNames } from '../../lib/seo.js';
 
 const isProd = import.meta.env.PROD;
 
@@ -45,8 +48,11 @@ const html = illustrated ? addTakeawayActions(illustratedProse, post.title, new 
 const dashboardParts = isGovernance ? html.split(/(<!-- (?:resilience-dashboard|resilience-chain) -->)/) : [html];
 const words = (post.body || '').split(/\s+/).filter(Boolean).length;
 const readMin = Math.max(1, Math.round(words / 220));
+const description = post.description || post.summary || post.subtitle || undefined;
+const byline = bylineNames(post.coauthors);
+const structuredData = articleSchema({ title: post.title, description, path: `writing/${post.slug}`, date: post.date, words, coauthors: post.coauthors, section: post.topic || 'The Systems Lens' });
 ---
-<Base title={post.title} active="/writing/" description={post.description}>
+<Base title={post.title} active="/writing/" description={description} type="article" author={byline} publishedTime={post.date} structuredData={structuredData}>
   <article class:list={['post', { 'illustrated-essay': illustrated, 'nature-article': isNature }]}>
     <header class="post-head">
       <a class="kicker" href="/writing/">The Systems Lens</a>
@@ -54,24 +60,20 @@ const readMin = Math.max(1, Math.round(words / 220));
       {post.subtitle && <p class="post-subtitle">{post.subtitle}</p>}
       <p class="post-byline">
         <span class="av">HA</span>
-        <span>Hardeep Anand · {post.date} · {readMin} min read</span>
+        <span>{byline} · <time datetime={post.date}>{post.date}</time> · {readMin} min read</span>
         {!isProd && post.status !== 'PUBLISHED' && <span class="ribbon">{post.status}</span>}
       </p>
+      {post.credit && <p class="post-credit">{post.credit}</p>}
     </header>
+    <ArticleEngage part="top" title={post.title} path={`writing/${post.slug}`} />
     {isNature ? <NatureArticle title={post.title} published={post.status === 'PUBLISHED'} /> : dashboardParts.map(part => part === '<!-- resilience-dashboard -->' ? <ResilienceDashboard /> : part === '<!-- resilience-chain -->' ? <ResilienceChain /> : <div class="prose" set:html={part} />)}
     {!isNature && <ApasSignature article={post.title} path={`writing/${post.slug}`} />}
-    <ArticleResponse />
+    <ArticleEngage part="end" title={post.title} path={`writing/${post.slug}`} />
     <RelatedReading slug={post.slug} />
   </article>
   <section class="post-end">
-    <div class="author">
-      <span class="av">HA</span>
-      <div>
-        <div class="nm">Hardeep Anand</div>
-        <p>{isGovernanceWork ? 'Hardeep writes about water infrastructure, evidence, and the decisions people make together. The Systems Lens connects those questions to everyday work.' : 'Thirty years inside water infrastructure, now building the intelligence layer it was missing. The Systems Lens is where the thinking lives, in plain language, with the work shown.'}</p>
-        <p style="margin-top:14px"><a class="btn solid" href="/follow/" style="display:inline-block">Follow The Systems Lens</a></p>
-      </div>
-    </div>
+    <AuthorBio blurb={isGovernanceWork ? 'Hardeep writes about water infrastructure, evidence, and the decisions people make together. The Systems Lens connects those questions to everyday work.' : undefined} />
+    <ReaderSignup />
   </section>
 <VisualEditor path={`writing/${post.slug}`} />
 </Base>

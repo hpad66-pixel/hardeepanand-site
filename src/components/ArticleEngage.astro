@@ -1,0 +1,510 @@
+---
+// Reader engagement for every article: clap, comment, share and print.
+// part="top" renders the bar under the byline plus the rail that follows the reader.
+// part="end" renders the closing invitation and the comments.
+const { part = 'top', title, path } = Astro.props;
+const article = path.split('/').at(-1);
+const url = new URL(`/${path}/`, Astro.site ?? 'https://hardeepanand.com').href;
+const localPreview = import.meta.env.DEV;
+const shareLinkedIn = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`;
+const shareFacebook = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`;
+const icons = {
+  clap: '<path d="M8 13V6.5a1.5 1.5 0 0 1 3 0V11m0-5.5v-1a1.5 1.5 0 0 1 3 0V11m0-5a1.5 1.5 0 0 1 3 0v8a6 6 0 0 1-6 6h-1a5 5 0 0 1-4.2-2.3L4 14.5a1.5 1.5 0 0 1 2.5-1.6L8 15"/><path d="M19.5 3.4l.9-1.4M21.6 6.4l1.5-.5M16.8 2.2V.8"/>',
+  comment: '<path d="M4 5h16v11H11l-5 4v-4H4V5Z"/><path d="M8 9h8M8 12h5"/>',
+  share: '<circle cx="6" cy="12" r="2.4"/><circle cx="18" cy="5.5" r="2.4"/><circle cx="18" cy="18.5" r="2.4"/><path d="m8.1 10.9 7.8-4.3M8.1 13.1l7.8 4.3"/>',
+  print: '<path d="M7 8V3h10v5M7 17H4V9h16v8h-3"/><path d="M7 14h10v7H7zM17 11h.01"/>',
+  linkedin: '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7 10v7m0-10v.01M11 17v-7m0 3c0-4 6-4 6 0v4"/>',
+  facebook: '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M15.5 8H14a1.5 1.5 0 0 0-1.5 1.5V21M10 13h5"/>',
+  instagram: '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.2 6.8h.01"/>',
+  link: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+  google: '<path d="M18.4 6.6A8.5 8.5 0 1 0 20.5 12H12"/>',
+  mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/>',
+};
+const svg = (name, size = 20) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[name]}</svg>`;
+---
+{part === 'top' && (
+  <div class="engage engage-top" data-engage data-article={article} data-url={url} data-title={title} data-local-preview={String(localPreview)}>
+    <button type="button" class="engage-btn engage-clap" data-clap aria-label="Clap for this article">
+      <Fragment set:html={svg('clap')} /><span>Clap</span><span class="engage-count" data-clap-count aria-live="polite"></span>
+    </button>
+    <a class="engage-btn" href="#comments" data-comment-jump hidden><Fragment set:html={svg('comment')} /><span>Comment</span><span class="engage-count" data-comment-count></span></a>
+    <span class="engage-divider" aria-hidden="true"></span>
+    <span class="engage-label">Share</span>
+    <a class="engage-btn engage-icon" href={shareLinkedIn} target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn" title="Share on LinkedIn"><Fragment set:html={svg('linkedin')} /><span>LinkedIn</span></a>
+    <a class="engage-btn engage-icon" href={shareFacebook} target="_blank" rel="noopener noreferrer" aria-label="Share on Facebook" title="Share on Facebook"><Fragment set:html={svg('facebook')} /><span>Facebook</span></a>
+    <button type="button" class="engage-btn engage-icon" data-share-instagram aria-label="Share on Instagram" title="Share on Instagram"><Fragment set:html={svg('instagram')} /><span>Instagram</span></button>
+    <button type="button" class="engage-btn engage-icon" data-copy-link aria-label="Copy link" title="Copy link"><Fragment set:html={svg('link')} /><span>Copy link</span></button>
+    <button type="button" class="engage-btn engage-icon" data-print-article aria-label="Print this article" title="Print this article"><Fragment set:html={svg('print')} /><span>Print</span></button>
+  </div>
+  <nav class="engage engage-rail" data-engage data-engage-rail data-article={article} data-url={url} data-title={title} data-local-preview={String(localPreview)} aria-label="Respond to and share this article" hidden>
+    <button type="button" class="engage-round engage-clap" data-clap aria-label="Clap for this article"><Fragment set:html={svg('clap', 22)} /><span class="engage-count" data-clap-count></span></button>
+    <a class="engage-round" href="#comments" data-comment-jump aria-label="Go to comments" hidden><Fragment set:html={svg('comment', 22)} /><span class="engage-count" data-comment-count></span></a>
+    <div class="engage-share">
+      <button type="button" class="engage-round" data-share-toggle aria-expanded="false" aria-label="Share this article"><Fragment set:html={svg('share', 22)} /></button>
+      <div class="engage-menu" data-share-menu hidden>
+        <a href={shareLinkedIn} target="_blank" rel="noopener noreferrer"><Fragment set:html={svg('linkedin', 18)} />LinkedIn</a>
+        <a href={shareFacebook} target="_blank" rel="noopener noreferrer"><Fragment set:html={svg('facebook', 18)} />Facebook</a>
+        <button type="button" data-share-instagram><Fragment set:html={svg('instagram', 18)} />Instagram</button>
+        <button type="button" data-copy-link><Fragment set:html={svg('link', 18)} />Copy link</button>
+      </div>
+    </div>
+    <button type="button" class="engage-round" data-print-article aria-label="Print this article"><Fragment set:html={svg('print', 22)} /></button>
+  </nav>
+  <p class="engage-toast" data-engage-toast role="status" aria-live="polite" hidden></p>
+)}
+{part === 'end' && (
+  <section class="engage-end" data-engage data-article={article} data-url={url} data-title={title} data-local-preview={String(localPreview)} aria-labelledby="engage-end-title">
+    <span class="engage-kicker">Your turn</span>
+    <h2 id="engage-end-title">Did this move your thinking?</h2>
+    <p>Clap if it did. Share it with someone who carries the same decisions.</p>
+    <div class="engage-end-actions">
+      <button type="button" class="engage-btn engage-clap engage-primary" data-clap aria-label="Clap for this article"><Fragment set:html={svg('clap', 22)} /><span>Clap</span><span class="engage-count" data-clap-count aria-live="polite"></span></button>
+      <a class="engage-btn" href={shareLinkedIn} target="_blank" rel="noopener noreferrer"><Fragment set:html={svg('linkedin')} /><span>LinkedIn</span></a>
+      <a class="engage-btn" href={shareFacebook} target="_blank" rel="noopener noreferrer"><Fragment set:html={svg('facebook')} /><span>Facebook</span></a>
+      <button type="button" class="engage-btn" data-share-instagram><Fragment set:html={svg('instagram')} /><span>Instagram</span></button>
+      <button type="button" class="engage-btn" data-copy-link><Fragment set:html={svg('link')} /><span>Copy link</span></button>
+      <button type="button" class="engage-btn" data-print-article><Fragment set:html={svg('print')} /><span>Print</span></button>
+    </div>
+  </section>
+  <section class="engage-discussion" id="comments" data-discussion data-article={article} data-local-preview={String(localPreview)} aria-labelledby="comments-title" hidden>
+    <span class="engage-kicker">The conversation</span>
+    <h2 id="comments-title">What does this bring to mind?</h2>
+    <p>Share an example, ask a question, or offer another view. Comments appear after Hardeep reads them.</p>
+    <div class="engage-signin" data-comment-signin hidden>
+      <p class="engage-signin-lead" id="signin-lead">Sign in to leave a comment.</p>
+      <p class="engage-preview" data-signin-preview hidden>Preview only. These buttons show the design. Sign-in works on the live site.</p>
+      <div class="engage-ways" role="group" aria-labelledby="signin-lead">
+        <a class="engage-btn" data-signin-way="linkedin" href={`/community/login?provider=linkedin&article=${encodeURIComponent(article)}`} rel="nofollow" hidden><Fragment set:html={svg('linkedin')} /><span>Continue with LinkedIn</span></a>
+        <a class="engage-btn" data-signin-way="google" href={`/community/login?provider=google&article=${encodeURIComponent(article)}`} rel="nofollow" hidden><Fragment set:html={svg('google')} /><span>Continue with Google</span></a>
+        <button type="button" class="engage-btn" data-signin-way="email" aria-expanded="false" aria-controls="signin-email-form" hidden><Fragment set:html={svg('mail')} /><span>Email me a code</span></button>
+      </div>
+      <form class="engage-form" id="signin-email-form" data-signin-email hidden>
+        <label for="signin-email">Your email</label>
+        <input id="signin-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="254" required />
+        <button class="engage-btn engage-primary" type="submit">Send my code</button>
+      </form>
+      <form class="engage-form" data-signin-code hidden>
+        <label for="signin-code">The 6-digit code from the email</label>
+        <input id="signin-code" class="engage-code" name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9 ]*" maxlength="7" required />
+        <label for="signin-name">Your name <span class="engage-optional">(optional, you can add it with your comment)</span></label>
+        <input id="signin-name" name="name" autocomplete="name" maxlength="60" />
+        <div class="engage-form-row">
+          <button class="engage-btn engage-primary" type="submit">Sign in</button>
+          <button class="engage-btn" type="button" data-signin-restart>Use a different email</button>
+        </div>
+      </form>
+      <p class="engage-status" data-signin-status role="status" aria-live="polite"></p>
+      <p class="engage-note">Hardeep sees your name and email. Your email is never shown on the site.</p>
+    </div>
+    <div class="engage-signed" data-comment-signed hidden>
+      <span><span data-reader-lead>Signed in as </span><strong data-reader-name></strong></span>
+      <button type="button" class="engage-link" data-signout>Sign out</button>
+    </div>
+    <form class="engage-form" data-comment-form hidden>
+      <label for="comment-name">Display name</label>
+      <input id="comment-name" name="name" autocomplete="nickname" maxlength="60" required />
+      <label for="comment-body">Your comment</label>
+      <textarea id="comment-body" name="body" rows="5" maxlength="2000" required></textarea>
+      <p class="engage-note">Your name and comment will be public once approved. Up to 2,000 characters.</p>
+      <button class="engage-btn engage-primary" type="submit">Post comment</button>
+    </form>
+    <p class="engage-status" data-comment-status role="status" aria-live="polite">Loading the conversation…</p>
+    <ol class="engage-comments" data-comment-list aria-label="Reader comments"></ol>
+    <button type="button" class="engage-btn" data-comment-more hidden>More comments</button>
+    <noscript><p>Turn on JavaScript to read and post comments.</p></noscript>
+    <div class="engage-private">
+      <a href={`mailto:hardeep@apas.ai?subject=${encodeURIComponent(`A question about ${title}`)}`}>Ask Hardeep privately →</a>
+      <a href="/work/">Request a diagnostic →</a>
+      <a href="/follow/">Follow updates →</a>
+    </div>
+  </section>
+)}
+
+<style is:global>
+.post-credit{margin:-22px 0 30px;font:500 13px/1.5 var(--font-body);color:var(--text-dim)}
+.engage-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:9px 14px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--text);font:500 13px/1.2 var(--font-ui,var(--font-body));text-decoration:none;cursor:pointer;transition:border-color .15s,background .15s,transform .15s}
+.engage-btn:hover,.engage-round:hover{border-color:var(--accent);background:var(--surface)}
+.engage-btn:focus-visible,.engage-round:focus-visible,.engage-menu a:focus-visible,.engage-menu button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.engage-count{font-variant-numeric:tabular-nums;color:var(--text-dim)}
+.engage-count:empty{display:none}
+.engage-clap.is-clapped{border-color:var(--publication-gold,var(--accent))}
+.engage-clap.is-clapped svg{color:var(--publication-gold,var(--accent))}
+.engage-clap.is-pop svg{animation:engage-pop .35s ease}
+.engage-primary{background:var(--text);border-color:var(--text);color:var(--bg)}
+.engage-primary:hover{background:var(--accent);border-color:var(--accent);color:var(--on-accent,var(--bg))}
+.engage-primary .engage-count{color:inherit;opacity:.8}
+@keyframes engage-pop{0%{transform:scale(1)}45%{transform:scale(1.28) rotate(-8deg)}100%{transform:scale(1)}}
+.engage-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 14px;padding:12px 0;border-block:1px solid var(--line)}
+.post-head + .engage-top{margin-top:-37px;border-top:0}
+.engage-top .engage-icon span{display:none}
+.engage-top .engage-icon{padding:9px;width:44px;justify-content:center}
+.engage-divider{width:1px;height:26px;background:var(--line);margin-inline:6px}
+.engage-label{font:600 11px/1 var(--font-label,var(--font-body));letter-spacing:.12em;text-transform:uppercase;color:var(--text-dim);margin-right:2px}
+.engage-rail{position:fixed;left:max(14px,calc(50% - 590px));top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px;z-index:30;opacity:0;pointer-events:none;transition:opacity .2s}
+.engage-rail.is-shown{opacity:1;pointer-events:auto}
+.engage-round{position:relative;display:grid;place-items:center;width:48px;height:48px;border:1px solid var(--line);border-radius:50%;background:var(--bg);color:var(--text);text-decoration:none;cursor:pointer;box-shadow:0 2px 10px rgba(9,43,62,.08);transition:border-color .15s,background .15s}
+.engage-round .engage-count{position:absolute;top:-6px;right:-8px;min-width:20px;padding:2px 5px;border-radius:999px;background:var(--text);color:var(--bg);font:600 11px/1.3 var(--font-ui,var(--font-body));text-align:center}
+.engage-share{position:relative}
+.engage-menu{position:absolute;left:58px;top:50%;transform:translateY(-50%);display:grid;gap:2px;min-width:170px;padding:6px;border:1px solid var(--line);border-radius:12px;background:var(--bg);box-shadow:0 10px 30px rgba(9,43,62,.16)}
+.engage-menu a,.engage-menu button{display:flex;align-items:center;gap:10px;min-height:44px;padding:8px 12px;border:0;border-radius:8px;background:transparent;color:var(--text);font:500 13px/1.2 var(--font-ui,var(--font-body));text-decoration:none;text-align:left;cursor:pointer}
+.engage-menu a:hover,.engage-menu button:hover{background:var(--surface)}
+.engage-toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);z-index:40;margin:0;padding:11px 18px;border-radius:999px;background:var(--text);color:var(--bg);font:500 13px/1.3 var(--font-ui,var(--font-body));box-shadow:0 8px 24px rgba(9,43,62,.25)}
+.engage-end{margin:56px 0 0;padding:38px 0 34px;border-top:1px solid var(--line);text-align:center}
+.engage-kicker{font:600 11px/1.5 var(--font-label,var(--font-body));letter-spacing:.14em;text-transform:uppercase;color:var(--publication-gold,var(--accent))}
+.engage-end h2,.engage-discussion h2{font:400 34px/1.12 var(--font-display);margin:10px 0 8px}
+.engage-end p,.engage-discussion>p{font:15px/1.7 var(--font-body);color:var(--text-dim);max-width:56ch}
+.engage-end p{margin-inline:auto}
+.engage-end-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:22px}
+.engage-discussion{margin:0 0 26px;padding:34px 0;border-block:1px solid var(--line);scroll-margin-top:125px}
+.engage-discussion [hidden],.engage-discussion[hidden],.engage [data-comment-jump][hidden]{display:none!important}
+.engage-signin{display:grid;gap:10px;justify-items:start;margin:20px 0;max-width:640px}
+.engage-signin p,.engage-note,.engage-status{font:13px/1.6 var(--font-body);color:var(--text-dim);margin:0}
+.engage-signin .engage-signin-lead{font:600 15px/1.5 var(--font-ui,var(--font-body));color:var(--text)}
+.engage-ways{display:flex;flex-wrap:wrap;gap:10px;width:100%}
+.engage-signin .engage-form{width:100%;margin:6px 0 0}
+.engage-signin.is-preview .engage-ways .engage-btn{border-style:dashed}
+.engage-signin .engage-preview{padding:8px 12px;border:1px dashed var(--line);border-radius:8px;color:var(--text)}
+.engage-form{display:grid;gap:8px;margin:20px 0;max-width:640px}
+.engage-form label{font:600 13px/1.4 var(--font-ui,var(--font-body))}
+.engage-optional{font-weight:400;color:var(--text-dim)}
+.engage-form input,.engage-form textarea{width:100%;min-height:44px;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--text);font:16px/1.5 var(--font-body)}
+.engage-form input:focus-visible,.engage-form textarea:focus-visible,.engage-link:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.engage-form .engage-code{max-width:12em;font-variant-numeric:tabular-nums;letter-spacing:.3em}
+.engage-form button{justify-self:start;margin-top:6px}
+.engage-form-row{display:flex;flex-wrap:wrap;gap:10px}
+.engage-signed{display:flex;flex-wrap:wrap;align-items:center;gap:0 12px;margin:20px 0 -12px;font:13px/1.6 var(--font-body);color:var(--text-dim)}
+.engage-signed strong{color:var(--text);font-weight:600;overflow-wrap:anywhere}
+.engage-link{display:inline-flex;align-items:center;min-height:44px;padding:0 2px;border:0;background:none;color:var(--accent);font:600 13px/1.4 var(--font-ui,var(--font-body));text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.engage-status{margin:16px 0}
+.engage-signin .engage-status{margin:0}
+.engage-status.is-problem{color:var(--text)}
+.engage-comments{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.engage-comments li{padding:18px 0;border-top:1px solid var(--line)}
+.engage-comments .comment-byline{display:flex;gap:12px;align-items:baseline;font:13px/1.4 var(--font-ui,var(--font-body));color:var(--text-dim)}
+.engage-comments .comment-byline strong{color:var(--text);font-weight:600}
+.engage-comments p{margin:8px 0 0;font:15px/1.7 var(--font-body);white-space:pre-wrap}
+.engage-private{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:24px}
+.engage-private a{display:inline-flex;align-items:center;min-height:44px;font:600 13px/1.4 var(--font-ui,var(--font-body));color:var(--accent)}
+@media (max-width:1179px){
+  .engage-rail{left:50%;top:auto;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);flex-direction:row;gap:6px;padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:var(--bg);box-shadow:0 8px 28px rgba(9,43,62,.2)}
+  .engage-round{width:46px;height:46px;border-color:transparent;box-shadow:none}
+  .engage-menu{left:50%;top:auto;bottom:58px;transform:translateX(-50%)}
+}
+@media (max-width:640px){
+  .engage-top{gap:6px}
+  .engage-divider,.engage-label{display:none}
+  .engage-end h2,.engage-discussion h2{font-size:28px}
+  .engage-end-actions .engage-btn{flex:1 1 44%;justify-content:center}
+  .engage-end-actions .engage-primary{flex-basis:100%}
+  .engage-ways .engage-btn{flex:1 1 100%;justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){.engage-clap.is-pop svg{animation:none}.engage-rail{transition:none}}
+@media print{
+  .engage-top,.engage-rail,.engage-toast,.engage-end,.engage-discussion{display:none!important}
+  body.print-article{background:#fff!important;color:#111!important}
+  body.print-article>:not(main),body.print-article main>:not(article),body.print-article .post>:not(.post-head):not(.prose):not(.nature-prose){display:none!important}
+  body.print-article .post,body.print-article main{margin:0;padding:0;max-width:none}
+  body.print-article .figure-replay{display:none!important}
+}
+</style>
+
+<script>
+  const MAX = 10;
+  const parts = [...document.querySelectorAll<HTMLElement>('[data-engage]')];
+  const toast = document.querySelector<HTMLElement>('[data-engage-toast]');
+  const first = parts[0];
+  if (first) {
+    const article = first.dataset.article!;
+    const url = first.dataset.url!;
+    const title = first.dataset.title || document.title;
+    const local = first.dataset.localPreview === 'true';
+    const key = `ha:claps:${article}`;
+    let mine = Math.min(MAX, Number(localStorage.getItem(key)) || 0);
+    let total: number | null = null;
+    let pending = 0;
+    let timer: number | undefined;
+    let toastTimer: number | undefined;
+
+    const say = (message: string) => {
+      if (!toast) return;
+      toast.textContent = message; toast.hidden = false;
+      window.clearTimeout(toastTimer);
+      toastTimer = window.setTimeout(() => { toast.hidden = true; }, 2600);
+    };
+    const paint = () => {
+      const shown = total === null ? (mine || '') : Math.max(total, mine);
+      document.querySelectorAll<HTMLElement>('[data-clap-count]').forEach(el => { el.textContent = shown === '' ? '' : String(shown); });
+      document.querySelectorAll<HTMLElement>('[data-clap]').forEach(el => {
+        el.classList.toggle('is-clapped', mine > 0);
+        el.setAttribute('aria-label', mine >= MAX ? 'Thank you. You have given this article all ten claps.' : `Clap for this article. You have clapped ${mine} of ${MAX}.`);
+      });
+    };
+    const send = async () => {
+      const add = pending; pending = 0;
+      if (!add || local) return;
+      try {
+        const response = await fetch('/engage/reactions', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ article, add }) });
+        if (response.ok) { const data = await response.json(); total = Number(data.claps); mine = Math.min(MAX, Number(data.mine) || mine); localStorage.setItem(key, String(mine)); paint(); }
+      } catch { /* The clap stays on this device; nothing else to do. */ }
+    };
+    document.querySelectorAll<HTMLElement>('[data-clap]').forEach(button => button.addEventListener('click', () => {
+      if (mine >= MAX) { say('Thank you. That is all ten claps.'); return; }
+      mine += 1; pending += 1; if (total !== null) total += 1;
+      localStorage.setItem(key, String(mine));
+      button.classList.remove('is-pop'); void button.offsetWidth; button.classList.add('is-pop');
+      paint();
+      window.clearTimeout(timer); timer = window.setTimeout(send, 700);
+    }));
+    paint();
+    if (!local) {
+      fetch(`/engage/reactions?article=${encodeURIComponent(article)}`, { cache: 'no-store' })
+        .then(r => (r.ok ? r.json() : null))
+        .then(data => { if (data) { total = Number(data.claps) || 0; mine = Math.max(mine, Math.min(MAX, Number(data.mine) || 0)); paint(); } })
+        .catch(() => {});
+    }
+
+    const copy = async (message: string) => {
+      try { await navigator.clipboard.writeText(url); say(message); }
+      catch { window.prompt('Copy this link', url); }
+    };
+    document.querySelectorAll<HTMLElement>('[data-copy-link]').forEach(el => el.addEventListener('click', () => copy('Link copied.')));
+    document.querySelectorAll<HTMLElement>('[data-share-instagram]').forEach(el => el.addEventListener('click', async () => {
+      // Instagram has no web share link. Phones get the system share sheet; computers get the link to paste.
+      if (navigator.share && matchMedia('(pointer:coarse)').matches) { try { await navigator.share({ title, url }); } catch { /* closed by the reader */ } }
+      else copy('Link copied. Paste it into your Instagram story or message.');
+    }));
+    document.querySelectorAll<HTMLElement>('[data-print-article]').forEach(el => el.addEventListener('click', () => {
+      document.body.classList.add('print-article');
+      window.addEventListener('afterprint', () => document.body.classList.remove('print-article'), { once: true });
+      window.print();
+    }));
+
+    const toggle = document.querySelector<HTMLButtonElement>('[data-share-toggle]');
+    const menu = document.querySelector<HTMLElement>('[data-share-menu]');
+    if (toggle && menu) {
+      const close = () => { menu.hidden = true; toggle.setAttribute('aria-expanded', 'false'); };
+      toggle.addEventListener('click', async event => {
+        event.stopPropagation();
+        if (navigator.share && matchMedia('(pointer:coarse)').matches) { try { await navigator.share({ title, url }); } catch { /* closed by the reader */ } return; }
+        menu.hidden = !menu.hidden; toggle.setAttribute('aria-expanded', String(!menu.hidden));
+      });
+      menu.addEventListener('click', close);
+      document.addEventListener('click', event => { if (!menu.hidden && !menu.contains(event.target as Node)) close(); });
+      document.addEventListener('keydown', event => { if (event.key === 'Escape') close(); });
+    }
+
+    // The rail appears once the bar under the byline has scrolled away, and steps aside at the closing block.
+    const rail = document.querySelector<HTMLElement>('[data-engage-rail]');
+    const top = document.querySelector<HTMLElement>('.engage-top');
+    const end = document.querySelector<HTMLElement>('.engage-end');
+    if (rail && top) {
+      rail.hidden = false;
+      let queued = false;
+      const update = () => {
+        queued = false;
+        const topGone = top.getBoundingClientRect().bottom < 0;
+        const endReached = end ? end.getBoundingClientRect().top < window.innerHeight : false;
+        rail.classList.toggle('is-shown', topGone && !endReached);
+      };
+      const onScroll = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll);
+      update();
+    }
+  }
+
+  const discussion = document.querySelector<HTMLElement>('[data-discussion]');
+  if (discussion) {
+    const article = discussion.dataset.article!;
+    const local = discussion.dataset.localPreview === 'true';
+    const pick = <T extends HTMLElement>(selector: string) => discussion.querySelector<T>(selector)!;
+    const status = pick<HTMLElement>('[data-comment-status]');
+    const list = pick<HTMLOListElement>('[data-comment-list]');
+    const form = pick<HTMLFormElement>('[data-comment-form]');
+    const more = pick<HTMLButtonElement>('[data-comment-more]');
+    const signin = pick<HTMLElement>('[data-comment-signin]');
+    const signinStatus = pick<HTMLElement>('[data-signin-status]');
+    const signed = pick<HTMLElement>('[data-comment-signed]');
+    const readerName = pick<HTMLElement>('[data-reader-name]');
+    const readerLead = pick<HTMLElement>('[data-reader-lead]');
+    const draftField = form.querySelector<HTMLTextAreaElement>('textarea')!;
+    const emailToggle = pick<HTMLButtonElement>('[data-signin-way="email"]');
+    const emailForm = pick<HTMLFormElement>('[data-signin-email]');
+    const codeForm = pick<HTMLFormElement>('[data-signin-code]');
+    const nameField = form.querySelector<HTMLInputElement>('input[name="name"]')!;
+    const ways = [...discussion.querySelectorAll<HTMLElement>('[data-signin-way]')];
+    const nameKey = 'ha:comment-name';
+    const draftKey = `ha:comment-draft:${article}`;
+    let cursor: string | null = null;
+    let codeEmail = '';
+    let reader = '';   // which sign-in the remembered display name belongs to
+    const seen = new Set<string>();
+    type Comment = { id: string; name: string; body: string; createdAt: string };
+    type Session = { authenticated: boolean; name?: string; provider?: string; providers: Record<string, boolean> };
+
+    const count = () => document.querySelectorAll<HTMLElement>('[data-comment-count]').forEach(el => { el.textContent = seen.size ? String(seen.size) : ''; });
+    const render = (comment: Comment) => {
+      if (seen.has(comment.id)) return;
+      seen.add(comment.id);
+      const item = document.createElement('li');
+      const header = document.createElement('div'); header.className = 'comment-byline';
+      const name = document.createElement('strong'); name.textContent = comment.name;
+      const time = document.createElement('time'); time.dateTime = comment.createdAt;
+      time.textContent = new Date(comment.createdAt).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
+      const body = document.createElement('p'); body.textContent = comment.body;
+      header.append(name, time); item.append(header, body); list.append(item);
+    };
+    const tell = (message: string) => { signinStatus.textContent = message; };
+    const post = (path: string, body: unknown) => fetch(path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    const busy = (target: HTMLFormElement, on: boolean) => target.querySelectorAll<HTMLButtonElement>('button').forEach(button => { button.disabled = on; });
+
+    // Signed out: only the ways to sign in that the site has switched on.
+    const showSignedOut = (providers: Record<string, boolean>, message = '') => {
+      const any = ways.map(way => { way.hidden = !providers[way.dataset.signinWay!]; return !way.hidden; }).some(Boolean);
+      form.hidden = true; signed.hidden = true; codeForm.hidden = true;
+      emailForm.hidden = true; emailToggle.setAttribute('aria-expanded', 'false');
+      signin.hidden = !any;
+      tell(message);
+      return any;
+    };
+    const showSignedIn = (session: Session) => {
+      signin.hidden = true; signed.hidden = false; form.hidden = false;
+      readerLead.textContent = session.name ? 'Signed in as ' : 'You are signed in';
+      readerName.textContent = session.name || '';
+      reader = `${session.provider || ''}:${session.name || ''}`;
+      // The name starts as the one from sign-in, or the one this reader last posted under on this device. They can change it.
+      let last = '';
+      try { const saved = JSON.parse(localStorage.getItem(nameKey) || 'null'); if (saved && saved.reader === reader && typeof saved.name === 'string') last = saved.name; } catch { /* Nothing remembered. */ }
+      if (!nameField.value) nameField.value = last || session.name || '';
+      // A comment that was being written when the sign-in ran out comes back.
+      if (!draftField.value) draftField.value = sessionStorage.getItem(draftKey) || '';
+    };
+
+    const loadComments = async () => {
+      more.disabled = true;
+      try {
+        const response = await fetch(`/engage/comments?article=${encodeURIComponent(article)}${cursor ? `&cursor=${encodeURIComponent(cursor)}` : ''}`, { cache: 'no-store' });
+        if (!response.ok) throw new Error('unavailable');
+        const data = await response.json();
+        (data.comments as Comment[]).forEach(render);
+        cursor = data.cursor; more.hidden = !cursor; count();
+        status.textContent = seen.size ? '' : 'No comments yet. Add the first one.';
+        return true;
+      } catch { status.textContent = 'Comments could not be loaded just now. Please try again in a moment.'; return false; }
+      finally { more.disabled = false; }
+    };
+    // The conversation stays off the page until a way to sign in is switched on, so no reader meets a closed door.
+    // Once it is on, comments are fetched when the reader gets near them, not on every page view.
+    const jumps = document.querySelectorAll<HTMLElement>('[data-comment-jump]');
+    const openDiscussion = () => {
+      if (!discussion.hidden) return;
+      discussion.hidden = false;
+      jumps.forEach(jump => { jump.hidden = false; });
+      const asked = window.location.hash === '#comments';
+      if (asked) discussion.scrollIntoView();
+      if (asked || !('IntersectionObserver' in window)) { loadComments(); return; }
+      const watcher = new IntersectionObserver(entries => {
+        if (entries.some(entry => entry.isIntersecting)) { watcher.disconnect(); loadComments(); }
+      }, { rootMargin: '800px 0px' });
+      watcher.observe(discussion);
+    };
+    const loadSession = async () => {
+      try {
+        const response = await fetch('/community/session', { cache: 'no-store' });
+        if (!response.ok) throw new Error('unavailable');
+        const session = await response.json() as Session;
+        if (session.authenticated) { showSignedIn(session); openDiscussion(); return; }
+        // A sign-in that did not finish comes back with a flag on the address. Say so once, then tidy the address.
+        const address = new URL(window.location.href);
+        const failed = address.searchParams.get('signin') === 'failed';
+        if (failed) { address.searchParams.delete('signin'); window.history.replaceState(null, '', address); }
+        if (showSignedOut(session.providers || {}, failed ? 'That sign-in did not finish. Please try again, or pick another way.' : '')) openDiscussion();
+      } catch { /* Sign-in is not available, so the conversation stays off the page. */ }
+    };
+
+    more.addEventListener('click', loadComments);
+    emailToggle.addEventListener('click', () => {
+      const opening = emailForm.hidden && codeForm.hidden;
+      emailForm.hidden = !opening; codeForm.hidden = true;
+      emailToggle.setAttribute('aria-expanded', String(opening));
+      tell('');
+      if (opening) emailForm.querySelector<HTMLInputElement>('input')!.focus();
+    });
+    emailForm.addEventListener('submit', async event => {
+      event.preventDefault();
+      const email = String(new FormData(emailForm).get('email') || '').trim();
+      if (local) { codeEmail = email; emailForm.hidden = true; codeForm.hidden = false; tell('Preview only. No email is sent here. On the live site a 6-digit code arrives within a minute.'); return; }
+      busy(emailForm, true); tell('Sending your code…');
+      try {
+        const response = await post('/community/email/start', { email, article });
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(data.error || 'We could not send the code just now. Please try again.');
+        codeEmail = email; emailForm.hidden = true; codeForm.hidden = false;
+        tell(`We sent a 6-digit code to ${email}. It works for 10 minutes. If you do not see it, look in your spam folder.`);
+        codeForm.querySelector<HTMLInputElement>('input')!.focus();
+      } catch (error) { tell(error instanceof TypeError ? 'We could not send the code just now. Please try again.' : (error as Error).message); }
+      finally { busy(emailForm, false); }
+    });
+    codeForm.addEventListener('submit', async event => {
+      event.preventDefault();
+      if (local) { tell('Preview only. Sign-in works on the live site.'); return; }
+      const values = new FormData(codeForm);
+      busy(codeForm, true); tell('Checking your code…');
+      try {
+        const response = await post('/community/email/verify', { email: codeEmail, code: String(values.get('code') || ''), name: String(values.get('name') || '') });
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(data.error || 'That code did not work. Please try again.');
+        codeForm.reset(); emailForm.reset(); tell('');
+        showSignedIn({ authenticated: true, name: data.name, provider: 'email', providers: {} });
+        status.textContent = 'You are signed in.';
+        (nameField.value ? draftField : nameField).focus();
+      } catch (error) { tell(error instanceof TypeError ? 'That did not go through. Please try again.' : (error as Error).message); }
+      finally { busy(codeForm, false); }
+    });
+    pick<HTMLButtonElement>('[data-signin-restart]').addEventListener('click', () => {
+      codeForm.hidden = true; codeForm.reset(); emailForm.hidden = false; tell('');
+      emailForm.querySelector<HTMLInputElement>('input')!.focus();
+    });
+    pick<HTMLButtonElement>('[data-signout]').addEventListener('click', async () => {
+      try { await fetch('/community/signout', { method: 'POST' }); } catch { /* The next page load asks again. */ }
+      // Nothing about this reader stays behind on a shared computer.
+      localStorage.removeItem(nameKey); sessionStorage.removeItem(draftKey);
+      nameField.value = ''; draftField.value = '';
+      status.textContent = 'You are signed out.';
+      await loadSession();
+    });
+    form.addEventListener('submit', async event => {
+      event.preventDefault();
+      const submit = form.querySelector<HTMLButtonElement>('button')!;
+      submit.disabled = true; status.textContent = 'Sending your comment…';
+      const values = new FormData(form);
+      try {
+        const response = await post('/community/comments', { article, name: values.get('name'), body: values.get('body') });
+        if (response.status === 401) {
+          sessionStorage.setItem(draftKey, String(values.get('body') || ''));
+          await loadSession();
+          throw new Error('Your sign-in has run out. Sign in again to post. Your comment is kept for you.');
+        }
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || 'Your comment could not be saved. Please try again.');
+        localStorage.setItem(nameKey, JSON.stringify({ reader, name: String(values.get('name') || '') }));
+        sessionStorage.removeItem(draftKey);
+        draftField.value = '';
+        status.textContent = 'Thank you. Your comment will appear once Hardeep has read it.';
+      } catch (error) { status.textContent = (error as Error).message; }
+      finally { submit.disabled = false; }
+    });
+
+    if (local) {
+      // Local preview: every way to sign in is shown so the design can be judged. None of them does anything here.
+      discussion.hidden = false; jumps.forEach(jump => { jump.hidden = false; });
+      showSignedOut({ linkedin: true, google: true, email: true });
+      signin.classList.add('is-preview');
+      pick<HTMLElement>('[data-signin-preview]').hidden = false;
+      ways.forEach(way => { if (way instanceof HTMLAnchorElement) { way.setAttribute('aria-disabled', 'true'); way.addEventListener('click', event => { event.preventDefault(); tell('Preview only. Sign-in works on the live site.'); }); } });
+      status.textContent = 'Preview: comments load here once the site is live.';
+    } else {
+      loadSession();
+    }
+  }
+</script>

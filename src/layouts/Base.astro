@@ -9,6 +9,8 @@ const {
   image = 'https://hardeepanand.com/og/og-default.png',
   type = 'website',
   structuredData = [],
+  author = '',
+  publishedTime = '',
 } = Astro.props;
 const isProd = import.meta.env.PROD;
 const pageTitle = title === 'Hardeep Anand' ? title : `${title} · Hardeep Anand`;
@@ -26,6 +28,11 @@ const jsonLd = (Array.isArray(structuredData) ? structuredData : [structuredData
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <meta property="og:type" content={type} />
+    {author && <meta name="author" content={author} />}
+    {type === 'article' && author && <meta property="article:author" content={author} />}
+    {type === 'article' && publishedTime && <meta property="article:published_time" content={publishedTime} />}
+    {type === 'article' && <meta name="robots" content="max-image-preview:large" />}
+    <meta property="og:site_name" content="The Systems Lens" />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
