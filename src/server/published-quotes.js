@@ -8,9 +8,11 @@ export default [
   "boards-do-not-need-more-numbers-they-need",
   "governance-that-lives-in-a-spreadsheet-is-not",
   "learning-never-stops",
+  "the-connections-are-already-there-our-education-should",
   "the-utilities-that-will-lead-the-next-decade",
   "vision-without-execution-is-fantasy-execution-without-vision",
   "we-have-to-start-respecting-our-natural-assets",
   "we-regulate-the-damage-but-never-book-the",
+  "when-a-community-tells-us-something-is-wrong",
   "you-can-write-five-hundred-action-items-if"
 ];

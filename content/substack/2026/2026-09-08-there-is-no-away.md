@@ -68,7 +68,7 @@ Before authorizing demolition, I would want to see the comparison: retain and re
 
 Then there is the dirt that never reaches a container. Exposed soil can leave a construction site in runoff. EPA describes how sediment can reduce light reaching aquatic plants and damage aquatic habitat. Concrete washwater requires separate containment and management. The material leaving through the gate and the material leaving through the drain belong in the same project review. [EPA construction runoff guidance](https://www.epa.gov/npdes/national-menu-best-management-practices-bmps-stormwater-construction); [concrete washout guidance](https://www.epa.gov/sites/default/files/2020-02/documents/concretewashout.pdf).
 
-UNEP's 2025–2026 report places the broad buildings and construction sector at around **37 percent of global CO₂ emissions**. That includes building operations; it is not a percentage attributable to demolition debris. The point is to evaluate the whole life of what we build, including the consequences of replacing it. [UNEP report](https://www.unep.org/resources/report/global-status-report-buildings-and-construction-2025-2026).
+UNEP's 2025 to 2026 report places the broad buildings and construction sector at around **37 percent of global CO₂ emissions**. That includes building operations; it is not a percentage attributable to demolition debris. The point is to evaluate the whole life of what we build, including the consequences of replacing it. [UNEP report](https://www.unep.org/resources/report/global-status-report-buildings-and-construction-2025-2026).
 
 ## A ton is a weight, not a diagnosis
 
@@ -76,7 +76,7 @@ A ton of concrete and a ton of discarded food can occupy the same column in a di
 
 ReFED estimates that **60 million tons of food, about 25 percent of the U.S. food supply, reached waste destinations in 2024**. Those destinations include landfills, incineration, sewers, and food left in fields. We should not describe all of it as landfilled. [ReFED's national overview](https://refed.org/food-waste/the-problem).
 
-The organization's 2026 report estimates the value of that food waste at **$325 billion**. For the broader category of surplus food, which includes some donated food and recovered uses, it estimates **219 million metric tons of CO₂-equivalent emissions** across the lifecycle and **16 trillion gallons of water** used to grow it. These are modeled 2024 estimates, not meter readings or municipal disposal bills. [ReFED 2026 report, pages 8–9](https://refed.org/downloads/food-waste-report-design-final-2026.pdf).
+The organization's 2026 report estimates the value of that food waste at **$325 billion**. For the broader category of surplus food, which includes some donated food and recovered uses, it estimates **219 million metric tons of CO₂-equivalent emissions** across the lifecycle and **16 trillion gallons of water** used to grow it. These are modeled 2024 estimates, not meter readings or municipal disposal bills. [ReFED 2026 report, pages 8 to 9](https://refed.org/downloads/food-waste-report-design-final-2026.pdf).
 
 That water number brings this straight into my world.
 
@@ -93,7 +93,7 @@ And disposal adds a consequence of its own. Food decomposing without oxygen in a
 <div class="waste-measure"><div class="waste-measure-label"><strong>58%</strong><span>Food's estimated share of methane escaping from those landfills</span></div><div class="waste-track methane-track" role="img" aria-label="Landfilled food accounts for an estimated 58 percent of fugitive methane emissions from municipal solid waste landfills."><span style="--share:58%"></span></div></div>
 </div>
 </div>
-<figcaption>These bars have different denominators: material by weight and methane emissions. They show why tonnage alone is an incomplete priority list.<span class="figure-note">EPA's food-composition estimate and its 2023 methane study, which models 1990–2020. The 58% figure does not refer to all U.S. methane. <a href="https://www.epa.gov/land-research/quantifying-methane-emissions-landfilled-food-waste">Source: EPA</a>.</span></figcaption>
+<figcaption>These bars have different denominators: material by weight and methane emissions. They show why tonnage alone is an incomplete priority list.<span class="figure-note">EPA's food-composition estimate and its 2023 methane study, which models 1990 to 2020. The 58% figure does not refer to all U.S. methane. <a href="https://www.epa.gov/land-research/quantifying-methane-emissions-landfilled-food-waste">Source: EPA</a>.</span></figcaption>
 </figure>
 
 If your capital plan treats every diverted ton as an equivalent result, ask what the metric is leaving out.

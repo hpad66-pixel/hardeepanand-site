@@ -2,7 +2,7 @@
 title: The Civic Curriculum We Never Had
 subtitle: Rethink. Reduce. Rewire.
 deliverable: The Systems Lens article
-status: DRAFT
+status: PUBLISHED
 presentation: illustrated
 seo_description: Civic education should teach us how the systems we depend on work. Start with water, follow the decisions, and close the loop between participation and response.
 ---
