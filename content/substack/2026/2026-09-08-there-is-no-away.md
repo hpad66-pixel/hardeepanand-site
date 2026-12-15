@@ -41,9 +41,9 @@ Look at a demolition site. The material in the container was once a specificatio
 
 By the time the hauling contractor arrives, many of the choices that determine what can be saved have already been made.
 
-<figure class="editorial-sketch" id="before-the-demolition">
-<img src="/images/articles/there-is-no-away/deconstruction-recovery-1536.webp" srcset="/images/articles/there-is-no-away/deconstruction-recovery-768.webp 768w, /images/articles/there-is-no-away/deconstruction-recovery-1536.webp 1536w" sizes="(max-width: 600px) calc(100vw - 48px), (max-width: 1000px) calc(100vw - 64px), 832px" width="1536" height="1024" alt="Pen and watercolor sketch of two civil works staff discussing reclaimed bricks, concrete aggregate, and steel beams at a deconstruction site." loading="lazy" decoding="async" />
-<figcaption>The recovery decision starts before the container is filled.<span class="sketch-note">AI-generated editorial illustration of an imagined site and crew, not a depiction of the Doral facility.</span></figcaption>
+<figure class="editorial-sketch playful-sketch wl-scope" id="before-the-demolition">
+<img src="/images/articles/there-is-no-away/drawing-before-the-demolition.webp" data-drawing="before-the-demolition" width="1200" height="666" alt="A drawing of a building with a pencil, marked decide here. An arrow leads to the old building frame, then splits two ways: up to a skip marked not here, and down to neat stacks of bricks and beams marked use again, with a smiling water drop sitting on the bricks." loading="lazy" decoding="async" />
+<figcaption>The recovery decision starts before the container is filled.</figcaption>
 </figure>
 
 EPA estimates that the United States generated **600 million tons of construction and demolition debris in 2018**. More than 90 percent came from demolition. This covers buildings, roads, bridges, and other structures, not just new construction. It is a dated national estimate, not a measurement of this year's building activity. [EPA construction and demolition data](https://www.epa.gov/smm/sustainable-management-construction-and-demolition-materials).
@@ -122,9 +122,9 @@ EPA's Wasted Food Scale puts prevention, donation, and upcycling among the most 
 
 Water resource recovery facilities can be part of that conversation. EPA distinguishes food delivered directly to a digester from food sent through the sewer. Those are different pathways, with different consequences. A garbage disposal in the kitchen is not a substitute for a designed organics recovery system. [EPA pathway definitions](https://www.epa.gov/sustainable-management-food/wasted-food-scale).
 
-<figure class="editorial-sketch" id="a-real-next-destination">
-<img src="/images/articles/there-is-no-away/organics-recovery-1536.webp" srcset="/images/articles/there-is-no-away/organics-recovery-768.webp 768w, /images/articles/there-is-no-away/organics-recovery-1536.webp 1536w" sizes="(max-width: 600px) calc(100vw - 48px), (max-width: 1000px) calc(100vw - 64px), 832px" width="1536" height="1024" alt="Pen and watercolor sketch of a resource recovery operator and logistics manager reviewing closed collection bins beside enclosed digester tanks." loading="lazy" decoding="async" />
-<figcaption>A recovery pathway needs people responsible for what arrives, how it is processed, and where it goes next.<span class="sketch-note">AI-generated editorial illustration of an imagined receiving area, not a documented Miami-Dade project.</span></figcaption>
+<figure class="editorial-sketch playful-sketch wl-scope" id="a-real-next-destination">
+<img src="/images/articles/there-is-no-away/drawing-a-real-next-destination.webp" data-drawing="a-real-next-destination" width="1200" height="666" alt="Three stops joined by a pipe, each with a worker in a hard hat beside it: a bin of food scraps marked what arrives, a tank marked how it is processed, and a plant growing in soil marked where it goes next." loading="lazy" decoding="async" />
+<figcaption>A recovery pathway needs people responsible for what arrives, how it is processed, and where it goes next.</figcaption>
 </figure>
 
 Before a utility accepts another organic feedstock, I would ask about contamination, loading, receiving facilities, staffing, gas handling, residuals, and dependable destinations for what comes out. A promising energy balance does not answer all those questions.

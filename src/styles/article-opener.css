@@ -6,3 +6,10 @@
 .post-opener .wl-fast{animation-duration:7s}
 .post-opener figcaption{margin-top:14px;text-align:center;font:italic 400 23px/1.3 var(--font-display);color:var(--text)}
 @media(max-width:650px){.post-opener{margin:0 auto 22px}.post-opener figcaption{font-size:20px}}
+
+/* A playful drawing inside an article, in the same hand as the opening drawing. */
+.illustrated-essay .editorial-sketch.playful-sketch{width:100%;max-width:680px;margin:44px auto}
+.playful-sketch svg{display:block;width:100%;height:auto;overflow:visible}
+.playful-sketch .wl-hand{fill:var(--wl-note)}
+.playful-sketch .wl-ink-text{fill:var(--wl-ink)}
+.playful-sketch img{display:block;width:100%;height:auto}

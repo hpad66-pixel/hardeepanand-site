@@ -13,6 +13,7 @@ import '../../styles/illustrated-essay.css';
 import '../../styles/waste-essay.css';
 import { readArticles, isVisible, renderMarkdown } from '../../lib/content.js';
 import { inlineVitalSignsFigures } from '../../lib/illustrated-figures.js';
+import { inlinePlayfulSketches } from '../../lib/playful-sketches.js';
 import { inlineGovernanceWorkFigures } from '../../lib/governance-work-figures.js';
 import { inlineAiAccessFigures } from '../../lib/ai-access-figures.js';
 import { inlineHeadCloudsFigures } from '../../lib/head-clouds-figures.js';
@@ -46,7 +47,7 @@ const governanceWorkBody = isGovernanceWork ? inlineGovernanceWorkFigures(govern
 const aiAccessBody = isAiAccess ? inlineAiAccessFigures(governanceWorkBody) : governanceWorkBody;
 const headCloudsBody = isHeadClouds ? inlineHeadCloudsFigures(aiAccessBody) : aiAccessBody;
 const voluntaryBody = post.slug === 'g20-water-reuse-voluntary-miami-dade-law' ? inlineVoluntaryFigures(headCloudsBody) : headCloudsBody;
-const illustratedProse = post.slug === 'vital-signs' ? inlineVitalSignsFigures(voluntaryBody) : voluntaryBody;
+const illustratedProse = inlinePlayfulSketches(post.slug === 'vital-signs' ? inlineVitalSignsFigures(voluntaryBody) : voluntaryBody);
 const html = illustrated ? addTakeawayActions(illustratedProse, post.title, new URL(`/writing/${post.slug}/`, Astro.site).href, { published: post.status === 'PUBLISHED' }) : prose;
 const dashboardParts = isGovernance ? html.split(/(<!-- (?:resilience-dashboard|resilience-chain) -->)/) : [html];
 const words = (post.body || '').split(/\s+/).filter(Boolean).length;

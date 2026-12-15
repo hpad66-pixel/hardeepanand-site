@@ -33,6 +33,11 @@ export function relatedReadings(posts,slug,limit=2) {
  return related.slice(0,limit);
 }
 const visualSeeds = [
+ // Playful drawings inside essays: the live drawing sits in the essay, a still picture of it sits here.
+ {slug:'civic-curriculum',anchor:'the-people-behind-the-tap',title:'The people behind the tap',image:'/images/articles/civic-curriculum/drawing-the-people-behind-the-tap.webp',caption:'The water arrives because people show up, check the equipment, and know what to look for.'},
+ {slug:'civic-curriculum',anchor:'learn-from-the-operator',title:'Learn from the people who run it',image:'/images/articles/civic-curriculum/drawing-learn-from-the-operator.webp',caption:'Let the people who run the system help teach it.'},
+ {slug:'there-is-no-away',anchor:'before-the-demolition',title:'Decide before the container is filled',image:'/images/articles/there-is-no-away/drawing-before-the-demolition.webp',caption:'The recovery decision starts before the container is filled.'},
+ {slug:'there-is-no-away',anchor:'a-real-next-destination',title:'A real next destination',image:'/images/articles/there-is-no-away/drawing-a-real-next-destination.webp',caption:'A recovery pathway needs people responsible for what arrives, how it is processed, and where it goes next.'},
  {slug:'vital-signs',anchor:'figure-1',title:'From snapshot to operating curve',image:'/images/articles/vital-signs/v3/01-snapshot-to-curve.png',caption:'Conceptual comparison: a snapshot shows a moment; a curve shows how conditions change.'},
  {slug:'vital-signs',anchor:'figure-2',title:'Close the operating feedback loop',image:'/images/articles/vital-signs/v3/02-feedback-loop.png',caption:'Conceptual feedback loop linking observation, decisions, action, and learning.'},
  {slug:'vital-signs',anchor:'figure-3',title:'Test what changed after the investment',image:'/images/articles/vital-signs/v3/03-curve-test.png',caption:'Illustrative curves, not measured outcomes. A change after an intervention does not establish its cause.'},
