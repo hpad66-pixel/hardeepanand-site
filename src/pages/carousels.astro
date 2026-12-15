@@ -1,0 +1,82 @@
+---
+// The carousel gallery: every carousel that has been posted, to swipe through on the site.
+import Base from '../layouts/Base.astro';
+import ReaderSignup from '../components/ReaderSignup.astro';
+import '../styles/waterworks.css';
+import '../styles/carousels.css';
+import { carousels, slideImage } from '../data/carousels.js';
+---
+<Base
+  title="Carousels"
+  active="/writing/"
+  description="The short version of the writing: carousels from LinkedIn and Instagram, one idea in a few slides, to swipe through here."
+>
+  <div class="carousels-page wl-scope">
+    <section class="page-head">
+      <p class="kicker">Carousels</p>
+      <h1>The short version.</h1>
+      <p class="lede">One idea in a few slides, just as it went out on LinkedIn and Instagram. Swipe through, then go deeper if it pulls you in.</p>
+    </section>
+    <div class="carousel-list">
+      {carousels.map((carousel, n) => <section class="carousel-block" id={carousel.id} aria-labelledby={`${carousel.id}-title`}>
+        <div class="carousel-head">
+          <p class="carousel-date">{carousel.dateLabel} · {carousel.slides.length} slides</p>
+          <h2 id={`${carousel.id}-title`}>{carousel.title}</h2>
+          <p class="carousel-summary">{carousel.summary}</p>
+        </div>
+        <div class="cr" data-carousel>
+          <div class="cr-track" data-track tabindex="0" role="group" aria-roledescription="carousel" aria-label={`${carousel.title} ${carousel.slides.length} slides. Use the arrow keys to move.`}>
+            {carousel.slides.map((words, i) => <figure class="cr-slide" role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${carousel.slides.length}`}>
+              <img src={slideImage(carousel, i)} alt={words} width="1080" height="1350" loading={n === 0 && i === 0 ? 'eager' : 'lazy'} decoding="async" />
+            </figure>)}
+          </div>
+          <div class="cr-bar">
+            <button type="button" data-prev aria-label="Previous slide" disabled><span aria-hidden="true">←</span></button>
+            <span class="cr-count" data-count>1 / {carousel.slides.length}</span>
+            <button type="button" data-next aria-label="Next slide"><span aria-hidden="true">→</span></button>
+          </div>
+        </div>
+        <div class="carousel-foot">
+          <div class="carousel-links">
+            {carousel.article && <a class="is-main" href={carousel.article.href}>{carousel.article.label} <span aria-hidden="true">→</span></a>}
+            {carousel.posts.map((post) => <a href={post.href} target="_blank" rel="noopener noreferrer">{post.label} <span aria-hidden="true">↗</span></a>)}
+          </div>
+          <p class="carousel-hint" aria-hidden="true">← swipe or use the arrows</p>
+        </div>
+      </section>)}
+    </div>
+    <ReaderSignup />
+  </div>
+</Base>
+
+<script>
+  // Each viewer is a row of slides that snaps one at a time. Swiping works without this script;
+  // the script adds the arrow buttons, the arrow keys and the "3 / 10" count.
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll<HTMLElement>('[data-carousel]').forEach((root) => {
+    const track = root.querySelector<HTMLElement>('[data-track]')!;
+    const count = root.querySelector<HTMLElement>('[data-count]')!;
+    const prev = root.querySelector<HTMLButtonElement>('[data-prev]')!;
+    const next = root.querySelector<HTMLButtonElement>('[data-next]')!;
+    const total = track.children.length;
+    const index = () => Math.max(0, Math.min(total - 1, Math.round(track.scrollLeft / Math.max(1, track.clientWidth))));
+    const go = (i: number) => track.scrollTo({ left: Math.max(0, Math.min(total - 1, i)) * track.clientWidth, behavior: still ? 'auto' : 'smooth' });
+    let queued = false;
+    const update = () => {
+      queued = false;
+      const i = index();
+      count.textContent = `${i + 1} / ${total}`;
+      prev.disabled = i === 0;
+      next.disabled = i === total - 1;
+    };
+    track.addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(update); } }, { passive: true });
+    prev.addEventListener('click', () => go(index() - 1));
+    next.addEventListener('click', () => go(index() + 1));
+    track.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowRight') { event.preventDefault(); go(index() + 1); }
+      if (event.key === 'ArrowLeft') { event.preventDefault(); go(index() - 1); }
+    });
+    window.addEventListener('resize', update);
+    update();
+  });
+</script>

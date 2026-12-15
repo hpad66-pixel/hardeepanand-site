@@ -1,0 +1,28 @@
+---
+// The covers of the posted carousels, shown inside the Visual index. Each opens the gallery at that carousel.
+import '../styles/carousels.css';
+import { carousels, slideImage } from '../data/carousels.js';
+---
+{carousels.length > 0 && <section class="carousel-shelf" aria-labelledby="carousel-shelf-title" data-room-extra>
+  <div class="carousel-shelf-head">
+    <div>
+      <span class="carousel-shelf-kicker">The short version</span>
+      <h4 id="carousel-shelf-title">Carousels: one idea, a few slides.</h4>
+      <p>These went out on LinkedIn and Instagram. Open one and swipe through.</p>
+    </div>
+    <a class="carousel-shelf-all" href="/carousels/">See all carousels <span aria-hidden="true">→</span></a>
+  </div>
+  <div class="carousel-shelf-grid">
+    {carousels.map((carousel) => <a class="carousel-cover" href={`/carousels/#${carousel.id}`}>
+      <img src={slideImage(carousel, 0)} alt="" width="1080" height="1350" loading="lazy" decoding="async" />
+      <span>{carousel.slides.length} slides · {carousel.dateLabel}</span>
+      <strong>{carousel.title}</strong>
+    </a>)}
+  </div>
+</section>}
+{carousels.length > 0 && <div class="carousel-shelf-head diagrams-head" data-room-extra>
+  <div>
+    <span class="carousel-shelf-kicker">From the essays</span>
+    <h4>Diagrams: the idea in one picture.</h4>
+  </div>
+</div>}
