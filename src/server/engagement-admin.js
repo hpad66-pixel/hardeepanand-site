@@ -7,6 +7,7 @@ import { articlePath } from './articles.js';
 import { authorizeOwner, json } from './cms.js';
 import { COMMENT_STATUSES, COMMENTS_ROOT, commentKey, commentStatus } from './comments.js';
 import { clapTotals } from './reactions.js';
+import { quoteLeaderboard } from './quote-reactions.js';
 import { READER_PROVIDERS } from './reader-auth.js';
 
 export const ENGAGEMENT_AUDIT_PREFIX = 'engagement/audit/v1/';
@@ -105,6 +106,8 @@ async function overview(request, env) {
   return json({
     ...body,
     claps: env.ENGAGE ? await clapTotals(env.ENGAGE) : [],
+    // Every gallery quote, most hearted, shared and wanted first.
+    quotes: env.ENGAGE ? await quoteLeaderboard(env) : [],
     subscribers: await subscriberCounts(env.IDEAS),
   });
 }

@@ -1,11 +1,14 @@
 ---
 import AdminBase from '../../../layouts/AdminBase.astro';
+import { allQuotes } from '../../../lib/quotes.js';
+// The words of each gallery quote, so the counts below can name the line instead of an id.
+const quoteText = Object.fromEntries(allQuotes(true).map(quote => [quote.id, quote.text]));
 ---
 <AdminBase title="Engagement" active="engagement">
   <div class="admin-top">
     <div>
       <h1>Reader engagement</h1>
-      <div class="sub">Claps on each article, comments waiting for you to read, and newsletter sign-ups.</div>
+      <div class="sub">Claps on each article, which quotes people heart, share and want, comments waiting for you to read, and newsletter sign-ups.</div>
     </div>
     <div class="actions">
       <a class="abtn" href="/admin/analytics/">Analytics</a>
@@ -13,8 +16,9 @@ import AdminBase from '../../../layouts/AdminBase.astro';
     </div>
   </div>
 
-  <div class="stats">
+  <div class="stats eng-stats">
     <div class="stat"><div class="k">CLAPS</div><div class="v" data-stat="claps">0</div><div class="d" data-stat="claps-note">across all articles</div></div>
+    <div class="stat"><div class="k">QUOTE SHARES</div><div class="v" data-stat="quote-shares">0</div><div class="d" data-stat="quote-note">hearts and wants shown below</div></div>
     <div class="stat"><div class="k">COMMENTS WAITING</div><div class="v" data-stat="pending">0</div><div class="d">readers cannot see these yet</div></div>
     <div class="stat"><div class="k">COMMENTS SHOWN</div><div class="v" data-stat="approved">0</div><div class="d" data-stat="hidden-note">approved by you</div></div>
     <div class="stat"><div class="k">NEWSLETTER READERS</div><div class="v" data-stat="subscribers">--</div><div class="d" data-stat="subscribers-note">confirmed sign-ups</div></div>
@@ -25,6 +29,11 @@ import AdminBase from '../../../layouts/AdminBase.astro';
   <div class="panel">
     <div class="panel-h"><h2>Claps by article</h2><span class="lk">up to 10 per reader</span></div>
     <div class="panel-b"><div class="rank-list" data-claps></div></div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-h"><h2>Quotes people respond to</h2><a class="lk" href="/quotes/" target="_blank" rel="noopener">Open the gallery</a></div>
+    <div class="panel-b"><div class="rank-list quote-rank" data-quotes data-quote-text={JSON.stringify(quoteText)}></div></div>
   </div>
 
   <div class="panel">
@@ -48,6 +57,8 @@ import AdminBase from '../../../layouts/AdminBase.astro';
   <p class="admin-note">Approve shows a comment under its article. Hide takes it off the site but keeps it here. Delete removes it for good. Claps are anonymous: the site keeps a scrambled code for each reader's network address, never the address itself. Each comment keeps the display name, the text, the time, how the reader signed in and their email. The email shows on this page only, never on the site. A change can take up to a minute to appear on the public page.</p>
 
   <style is:global>
+    .stats.eng-stats { grid-template-columns: repeat(5, 1fr); }
+    @media (max-width: 1100px) { .stats.eng-stats { grid-template-columns: repeat(2, 1fr); } }
     /* The line keeps its height when empty so the buttons below do not jump after a save. */
     .eng-status { min-height: 1.6em; margin: 0 0 14px; }
     .eng-status.is-error { color: #d46a6a; }
@@ -128,6 +139,32 @@ import AdminBase from '../../../layouts/AdminBase.astro';
         const value = el('b', `${plural(row.total, 'clap', 'claps')} from ${plural(row.readers, 'reader', 'readers')}`);
         const meter = document.createElement('i');
         meter.style.setProperty('--w', `${Math.round(row.total / max * 100)}%`);
+        line.append(label, value, meter);
+        box.append(line);
+      }
+    }
+
+    // One row per gallery quote that anyone has responded to, most responses first.
+    // "Shared" adds up every way of taking a line elsewhere; the breakdown follows it.
+    function renderQuotes(quotes) {
+      const box = document.querySelector('[data-quotes]');
+      const words = JSON.parse(box.dataset.quoteText || '{}');
+      box.replaceChildren();
+      const active = quotes.filter(row => row.hearts + row.shares + row.wants > 0);
+      const shares = quotes.reduce((sum, row) => sum + row.shares, 0);
+      const hearts = quotes.reduce((sum, row) => sum + row.hearts, 0);
+      const wants = quotes.reduce((sum, row) => sum + row.wants, 0);
+      setStat('quote-shares', fmt(shares));
+      setStat('quote-note', `${plural(hearts, 'heart', 'hearts')} · ${plural(wants, 'want', 'wants')}`);
+      if (!active.length) { box.append(el('div', 'No hearts or shares yet.', 'cms-empty')); return; }
+      const max = Math.max(1, ...active.map(row => row.hearts + row.shares + row.wants));
+      for (const row of active) {
+        const line = el('div', undefined, 'rank-row');
+        const label = el('span', words[row.id] || `${row.id} (no longer in the gallery)`);
+        const ways = [[row.share, 'by share button'], [row.copy, 'link copied'], [row.card, 'Instagram card'], [row.wallpaper, 'wallpaper']].filter(([count]) => count > 0).map(([count, name]) => `${fmt(count)} ${name}`);
+        const value = el('b', `${plural(row.hearts, 'heart', 'hearts')} · shared ${fmt(row.shares)}${ways.length ? ` (${ways.join(', ')})` : ''} · ${plural(row.wants, 'want', 'wants')}`);
+        const meter = document.createElement('i');
+        meter.style.setProperty('--w', `${Math.round((row.hearts + row.shares + row.wants) / max * 100)}%`);
         line.append(label, value, meter);
         box.append(line);
       }
@@ -242,12 +279,14 @@ import AdminBase from '../../../layouts/AdminBase.astro';
         state.lists.approved = { items: approved.comments, cursor: approved.cursor };
         state.lists.hidden = { items: hidden.comments, cursor: hidden.cursor };
         renderClaps(main.claps || []);
+        renderQuotes(main.quotes || []);
         renderSubscribers(main.subscribers);
         renderCounts();
         statuses.forEach(renderList);
         say(main.storage === false ? 'Engagement storage is not connected to this site yet, so there is nothing to show.' : '');
       } catch (error) {
         renderClaps([]);
+        renderQuotes([]);
         renderSubscribers(null);
         renderCounts();
         statuses.forEach(renderList);

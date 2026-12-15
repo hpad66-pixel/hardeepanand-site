@@ -130,6 +130,11 @@ test('the local preview shows every way to sign in, clearly marked as not workin
   assert.ok(preview.includes('return;'), 'the preview stops before any request');
 });
 
+test('the clap count stays blank until someone has clapped', () => {
+  assert.match(component, /el\.textContent = shown > 0 \? String\(shown\) : '';/);
+  assert.match(component, /\.engage-count:empty\{display:none\}/);
+});
+
 test('nothing a reader sees uses a long dash', () => {
   assert.doesNotMatch(component, /[\u2013\u2014]/);
 });

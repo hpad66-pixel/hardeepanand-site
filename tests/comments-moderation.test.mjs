@@ -5,6 +5,8 @@ import { readerLogin } from '../src/server/reader-auth.js';
 import { engagementAdminRequest, ENGAGEMENT_AUDIT_PREFIX } from '../src/server/engagement-admin.js';
 import { onRequest as gate } from '../functions/_middleware.js';
 import { fakeKV, fakeBucket, accessToken, readerCookie, signInSettings, READER_AUDIENCE } from './engagement-fakes.mjs';
+import fs from 'node:fs';
+import publishedQuotes from '../src/server/published-quotes.js';
 
 const site = 'https://hardeepanand.com';
 const article = 'vital-signs';
@@ -246,10 +248,18 @@ test('the owner sees claps, every comment newest first, and sign-up counts', asy
   for (const [key, state] of [['a', 'active'], ['b', 'active'], ['c', 'pending'], ['d', 'stopped']]) bucket.records.set(`newsletter/v1/${key}.json`, JSON.stringify({ email: `${key}@example.com`, state }));
   bucket.records.set('website-inquiries/v1/x.json', JSON.stringify({ state: 'active' }));
 
+  // Two gallery quotes have been responded to. The one with more responses comes first.
+  const [quiet, loved] = publishedQuotes;
+  kv.records.set('quote-totals/v1', { value: JSON.stringify({ [quiet]: { heart: 1 }, [loved]: { heart: 3, share: 1, card: 2, want: 1 }, 'not-in-the-gallery': { heart: 99 } }), metadata: null, expirationTtl: null });
+
   const response = await adminGet(env);
   assert.equal(response.status, 200);
   assert.match(response.headers.get('cache-control'), /no-store/);
   const data = await response.json();
+  assert.equal(data.quotes.length, publishedQuotes.length, 'every gallery quote is listed, and nothing else');
+  assert.deepEqual(data.quotes[0], { id: loved, heart: 3, share: 1, copy: 0, card: 2, wallpaper: 0, want: 1, hearts: 3, shares: 3, wants: 1 });
+  assert.deepEqual(data.quotes[1], { id: quiet, heart: 1, share: 0, copy: 0, card: 0, wallpaper: 0, want: 0, hearts: 1, shares: 0, wants: 0 });
+  assert.ok(data.quotes.slice(2).every(row => row.hearts + row.shares + row.wants === 0));
   assert.deepEqual(data.claps, [
     { article, path: '/writing/vital-signs/', total: 14, readers: 2 },
     { article: 'adapt-dont-pivot', path: '/climb/adapt-dont-pivot/', total: 3, readers: 1 },
@@ -277,7 +287,7 @@ test('the owner sees claps, every comment newest first, and sign-up counts', asy
 
   // Without storage the page still loads, empty.
   const bare = await (await adminGet({ IDEAS_OWNER_EMAIL: 'owner@example.com' })).json();
-  assert.deepEqual(bare, { storage: false, commentCounts: { pending: 0, approved: 0, hidden: 0, total: 0 }, comments: [], cursor: null, claps: [], subscribers: null });
+  assert.deepEqual(bare, { storage: false, commentCounts: { pending: 0, approved: 0, hidden: 0, total: 0 }, comments: [], cursor: null, claps: [], quotes: [], subscribers: null });
 });
 
 test('moderation requests are validated before anything changes', async () => {
@@ -300,4 +310,11 @@ test('moderation requests are validated before anything changes', async () => {
   const flaky = { ...env, IDEAS: { put: async () => { throw new Error('R2 unavailable'); } } };
   assert.equal((await moderate(flaky, { action: 'approve', article, id })).status, 200);
   assert.equal(JSON.parse(kv.records.get(key).value).status, 'approved');
+});
+
+test('the owner page names each quote by its words and shows hearts, shares and wants', () => {
+  const page = fs.readFileSync('src/pages/admin/engagement/index.astro', 'utf8');
+  for (const hook of ['data-quotes data-quote-text={JSON.stringify(quoteText)}', 'renderQuotes(main.quotes || [])', 'data-stat="quote-shares"', "allQuotes(true).map(quote => [quote.id, quote.text])"]) assert.ok(page.includes(hook), hook);
+  // Words reach the page as text, never as markup.
+  assert.match(page, /el\('span', words\[row\.id\] \|\| /);
 });
