@@ -105,6 +105,7 @@ const jsonLd = (Array.isArray(structuredData) ? structuredData : [structuredData
       </div>
       <div class="fbottom">
         <span>© 2026 Hardeep Anand</span>
+        <span class="fbottom-credit">Designed and developed by Hardeep Anand, P.E.</span>
         <span class="fbottom-r">Water · Infrastructure · Intelligence</span>
       </div>
     </footer>
@@ -228,9 +229,9 @@ const jsonLd = (Array.isArray(structuredData) ? structuredData : [structuredData
             visitorId: visitor,
           });
           if (navigator.sendBeacon) {
-            navigator.sendBeacon('/api/analytics/event', new Blob([payload], { type: 'application/json' }));
+            navigator.sendBeacon('/engage/visit', new Blob([payload], { type: 'application/json' }));
           } else {
-            fetch('/api/analytics/event', { method: 'POST', headers: { 'content-type': 'application/json' }, body: payload, keepalive: true }).catch(function () {});
+            fetch('/engage/visit', { method: 'POST', headers: { 'content-type': 'application/json' }, body: payload, keepalive: true }).catch(function () {});
           }
         } catch (e) {}
       })();
