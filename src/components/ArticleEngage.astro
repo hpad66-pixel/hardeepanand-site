@@ -232,8 +232,9 @@ const svg = (name, size = 20) => `<svg width="${size}" height="${size}" viewBox=
       toastTimer = window.setTimeout(() => { toast.hidden = true; }, 2600);
     };
     const paint = () => {
-      const shown = total === null ? (mine || '') : Math.max(total, mine);
-      document.querySelectorAll<HTMLElement>('[data-clap-count]').forEach(el => { el.textContent = shown === '' ? '' : String(shown); });
+      // No number until someone has clapped: a bare 0 beside the button reads as a verdict.
+      const shown = Math.max(total ?? 0, mine);
+      document.querySelectorAll<HTMLElement>('[data-clap-count]').forEach(el => { el.textContent = shown > 0 ? String(shown) : ''; });
       document.querySelectorAll<HTMLElement>('[data-clap]').forEach(el => {
         el.classList.toggle('is-clapped', mine > 0);
         el.setAttribute('aria-label', mine >= MAX ? 'Thank you. You have given this article all ten claps.' : `Clap for this article. You have clapped ${mine} of ${MAX}.`);
