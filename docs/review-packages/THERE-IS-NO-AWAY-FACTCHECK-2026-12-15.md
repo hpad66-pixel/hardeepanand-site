@@ -4,9 +4,9 @@
 
 - Title: There Is No Away
 - Manuscript: `content/substack/2026/2026-09-08-there-is-no-away.md`
-- Manuscript SHA-256 after the punctuation fixes listed at the end: `1db776dccc56e746b90d6a65e3ae005093e583b68e9d78a2c16f78ef4afacad2`
+- Manuscript SHA-256 as fact-checked, after the punctuation fixes listed at the end and before the corrections: `1db776dccc56e746b90d6a65e3ae005093e583b68e9d78a2c16f78ef4afacad2`
 - Check date: 2026-12-15, by an independent reviewer that did not write or edit the article
-- State on the publish branch: corrections applied and awaiting the author's release decision. See the last section.
+- State: corrections applied and released on the author's word, 2026-12-15. See the last section and `THERE-IS-NO-AWAY-RELEASE-2026-12-15.md`.
 
 ## Verdict
 
@@ -71,7 +71,7 @@ Three mild points, none of them an error:
 
 ## Corrections applied on the publish branch, 2026-12-15
 
-These are the reviewer's corrections in wording proposed by the assistant, for the author's approval. Nothing else in the manuscript changed.
+These are the reviewer's corrections in wording proposed by the assistant. The author approved them on 2026-12-15. Nothing else in the manuscript changed.
 
 | Where | Before | After |
 |---|---|---|
