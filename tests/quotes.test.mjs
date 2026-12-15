@@ -32,6 +32,13 @@ test('every published quote has an Instagram card on disk, and no stale cards re
   for (const file of files) assert.ok(ids.has(file), `stale card ${file}; run node scripts/build-quote-cards.mjs`);
 });
 
+test('every published quote has a phone wallpaper on disk, and no stale wallpapers remain', () => {
+  const ids = new Set(allQuotes(true).map(quote => `${quote.id}.png`));
+  const files = fs.readdirSync('public/quotes/wallpapers').filter(file => file.endsWith('.png'));
+  for (const id of ids) assert.ok(files.includes(id), `missing wallpaper ${id}; run node scripts/build-quote-cards.mjs`);
+  for (const file of files) assert.ok(ids.has(file), `stale wallpaper ${file}; run node scripts/build-quote-cards.mjs`);
+});
+
 test('the gallery page offers copy, share and save, and is linked from the footer', () => {
   const page = fs.readFileSync('src/pages/quotes.astro', 'utf8');
   for (const hook of ['data-quote-action="copy"', 'data-quote-action="share"', 'data-quote-action="card"', 'linkedin.com/sharing/share-offsite', 'download', "'@type': 'Quotation'", 'prefers-reduced-motion']) assert.ok(page.includes(hook), hook);

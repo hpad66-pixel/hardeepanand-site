@@ -1,0 +1,129 @@
+[
+  {
+    "status": "DRAFT",
+    "pinned": true,
+    "name": "Simi Anand",
+    "role": "",
+    "text": ""
+  },
+  {
+    "status": "PUBLISHED",
+    "name": "Daniella Levine Cava",
+    "role": "Mayor, Miami-Dade County",
+    "text": "But unlike other types of flooding, long-term sea-level rise does not recede.",
+    "source": "Testimony to the U.S. House Science Committee",
+    "url": "https://www.govinfo.gov/content/pkg/CHRG-117hhrg47493/html/CHRG-117hhrg47493.htm",
+    "date": "2022-04-28",
+    "checked": "2026-12-15"
+  },
+  {
+    "status": "PUBLISHED",
+    "name": "Irela Bagué",
+    "role": "Then Chief Bay Officer, Miami-Dade County",
+    "text": "Everything we do on land ends up in Biscayne Bay.",
+    "source": "Her article in The Invading Sea",
+    "url": "https://www.theinvadingsea.com/the-lesson-from-the-massive-fish-kill-in-biscayne-bay-everything-we-do-on-land-ends-up-in-the-bay/",
+    "date": "2021-08-06",
+    "checked": "2026-12-15"
+  },
+  {
+    "status": "PUBLISHED",
+    "name": "Dr. Jennifer Jurado",
+    "role": "Chief Resilience Officer, Broward County",
+    "text": "Deferral is an option we cannot afford.",
+    "source": "Testimony to the U.S. Senate Commerce Committee",
+    "url": "https://www.govinfo.gov/content/pkg/CHRG-115shrg26599/html/CHRG-115shrg26599.htm",
+    "date": "2017-04-10",
+    "checked": "2026-12-15"
+  },
+  {
+    "status": "PUBLISHED",
+    "name": "Roy Coley",
+    "role": "Then Director, Miami-Dade Water and Sewer Department",
+    "text": "Water flows through every aspect of our lives, and we know our lives depend on it.",
+    "source": "Director’s message, Water and Sewer strategic plan",
+    "url": "https://www.miamidade.gov/resources/water/documents/wasd-strategic-plan.pdf",
+    "date": "2023",
+    "checked": "2026-12-15"
+  },
+  {
+    "status": "PUBLISHED",
+    "name": "Daniella Levine Cava",
+    "role": "Mayor, Miami-Dade County",
+    "text": "In Miami-Dade, our environment is our economy.",
+    "source": "Testimony to the U.S. House Science Committee",
+    "url": "https://www.govinfo.gov/content/pkg/CHRG-117hhrg47493/html/CHRG-117hhrg47493.htm",
+    "date": "2022-04-28",
+    "checked": "2026-12-15"
+  },
+  {
+    "status": "PUBLISHED",
+    "name": "Charlie Martinez",
+    "role": "Governing Board member, South Florida Water Management District",
+    "text": "Everything we do in Miami revolves around the iconic Biscayne Bay.",
+    "source": "South Florida Water Management District release",
+    "url": "https://www.sfwmd.gov/news-events/news/sfwmd-governing-board-approves-last-component-biscayne-bay-coastal-wetlands",
+    "date": "2022-09-08",
+    "checked": "2026-12-15"
+  },
+  {
+    "status": "PUBLISHED",
+    "name": "Irela Bagué",
+    "role": "Then Chair, Biscayne Bay Task Force",
+    "text": "Biscayne Bay is Miami-Dade County’s most vital quality of life asset and the mainstay of our economy.",
+    "source": "Letter from the chair, Biscayne Bay Task Force report",
+    "url": "https://www.miamidade.gov/govaction/legistarfiles/MinMatters/Y2020/201747min.pdf",
+    "date": "2020-06",
+    "checked": "2026-12-15"
+  },
+  {
+    "status": "PUBLISHED",
+    "name": "Radhika Fox",
+    "role": "Then Assistant Administrator for Water, U.S. Environmental Protection Agency",
+    "text": "Water shapes our lives.",
+    "source": "EPA release, 50 years of the Clean Water Act",
+    "url": "https://www.epa.gov/newsreleases/epa-celebrates-50th-anniversary-clean-water-act-banks-cuyahoga-river",
+    "date": "2022-10-17",
+    "checked": "2026-12-15"
+  },
+  {
+    "status": "PUBLISHED",
+    "name": "Dr. Jennifer Jurado",
+    "role": "Chief Resilience Officer, Broward County",
+    "text": "Targeted, early investment is the foundation of community resilience.",
+    "source": "NOAA Climate.gov feature",
+    "url": "https://www.climate.gov/news-features/features/can-noaa-predict-next-flood-new-research-shows-promise",
+    "date": "2025-06-18",
+    "checked": "2026-12-15"
+  },
+  {
+    "status": "PUBLISHED",
+    "name": "George Hawkins",
+    "role": "Then General Manager, DC Water",
+    "text": "There is no job, there is no business, there is no building, there is no home that can get a certificate of occupancy without adequate connection for water and sewer service.",
+    "source": "Testimony to the U.S. House Transportation Committee",
+    "url": "https://www.govinfo.gov/content/pkg/CHRG-111hhrg57485/html/CHRG-111hhrg57485.htm",
+    "date": "2010-07-15",
+    "checked": "2026-12-15"
+  },
+  {
+    "status": "PUBLISHED",
+    "name": "Harry S. Truman",
+    "role": "President of the United States",
+    "text": "Here is land, tranquil in its quiet beauty, serving not as the source of water but as the last receiver of it.",
+    "source": "Address at the dedication of Everglades National Park",
+    "url": "https://www.trumanlibrary.gov/library/public-papers/231/address-conservation-dedication-everglades-national-park",
+    "date": "1947-12-06",
+    "checked": "2026-12-15"
+  },
+  {
+    "status": "PUBLISHED",
+    "name": "Benjamin Franklin",
+    "role": "Writing as Poor Richard",
+    "text": "When the Well’s dry, we know the Worth of Water.",
+    "source": "Poor Richard’s Almanack",
+    "url": "https://founders.archives.gov/documents/Franklin/01-03-02-0025",
+    "date": "1746",
+    "checked": "2026-12-15"
+  }
+]
