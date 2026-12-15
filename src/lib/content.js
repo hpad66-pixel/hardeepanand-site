@@ -139,6 +139,8 @@ export function readArticles(subdirs) {
         visual: data.visual || '',
         presentation: data.presentation || '',
         subtitle: data.subtitle || '',
+        coauthors: data.coauthors || '',
+        credit: data.credit || '',
         substackUrl: data.substack_url || data.substack || '',
         body,
       });

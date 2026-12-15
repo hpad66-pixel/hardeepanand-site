@@ -1,2 +1,2 @@
-import { readerLogin } from '../../src/server/comments.js';
+import { readerLogin } from '../../src/server/reader-auth.js';
 export const onRequestGet = readerLogin;

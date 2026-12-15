@@ -1,0 +1,39 @@
+---
+// About the author, shown at the foot of every article.
+// The blurb reuses the site's own approved wording; pass `blurb` to override it for one article.
+const {
+  blurb = 'Thirty years inside water infrastructure, now building the intelligence layer it was missing. The Systems Lens is where the thinking lives, in plain language, with the work shown.',
+} = Astro.props;
+---
+<aside class="author-bio" aria-labelledby="author-bio-name">
+  <img class="author-bio-photo" src="/portrait-author.jpg" alt="Hardeep Anand" width="120" height="120" loading="lazy" decoding="async" />
+  <div class="author-bio-copy">
+    <span class="author-bio-kicker">About the author</span>
+    <h2 id="author-bio-name">Hardeep Anand, P.E.</h2>
+    <p class="author-bio-role">Operator. Builder. Systems thinker.</p>
+    <p>{blurb}</p>
+    <div class="author-bio-links">
+      <a class="btn solid" href="/follow/">Follow The Systems Lens</a>
+      <a href="/about/">About Hardeep →</a>
+      <a href="https://www.linkedin.com/in/hardeepanand/" rel="me noopener">LinkedIn ↗</a>
+      <a href="https://www.instagram.com/onewater.ai/" rel="me noopener">Instagram ↗</a>
+    </div>
+  </div>
+</aside>
+
+<style>
+.author-bio{display:grid;grid-template-columns:120px 1fr;gap:26px;align-items:start;padding:32px 0;border-block:1px solid var(--line)}
+.author-bio-photo{width:120px;height:120px;border-radius:50%;object-fit:cover;object-position:top;background:var(--surface);border:1px solid var(--line)}
+.author-bio-kicker{font:600 11px/1.5 var(--font-label,var(--font-body));letter-spacing:.14em;text-transform:uppercase;color:var(--publication-gold,var(--accent))}
+.author-bio h2{font:400 30px/1.12 var(--font-display);margin:8px 0 4px}
+.author-bio-role{font:500 14px/1.5 var(--font-body);color:var(--text);margin:0}
+.author-bio-copy>p:not(.author-bio-role){font:15px/1.7 var(--font-body);color:var(--text-dim);margin:10px 0 0;max-width:58ch}
+.author-bio-links{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin-top:18px}
+.author-bio-links a:not(.btn){display:inline-flex;align-items:center;min-height:44px;font:600 13px/1.4 var(--font-ui,var(--font-body));color:var(--accent)}
+@media (max-width:640px){
+  .author-bio{grid-template-columns:1fr;gap:16px}
+  .author-bio-photo{width:96px;height:96px}
+  .author-bio h2{font-size:26px}
+}
+@media print{.author-bio-links{display:none}}
+</style>

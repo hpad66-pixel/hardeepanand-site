@@ -1,0 +1,262 @@
+---
+import AdminBase from '../../../layouts/AdminBase.astro';
+---
+<AdminBase title="Engagement" active="engagement">
+  <div class="admin-top">
+    <div>
+      <h1>Reader engagement</h1>
+      <div class="sub">Claps on each article, comments waiting for you to read, and newsletter sign-ups.</div>
+    </div>
+    <div class="actions">
+      <a class="abtn" href="/admin/analytics/">Analytics</a>
+      <button class="abtn primary" type="button" data-refresh>Refresh</button>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="k">CLAPS</div><div class="v" data-stat="claps">0</div><div class="d" data-stat="claps-note">across all articles</div></div>
+    <div class="stat"><div class="k">COMMENTS WAITING</div><div class="v" data-stat="pending">0</div><div class="d">readers cannot see these yet</div></div>
+    <div class="stat"><div class="k">COMMENTS SHOWN</div><div class="v" data-stat="approved">0</div><div class="d" data-stat="hidden-note">approved by you</div></div>
+    <div class="stat"><div class="k">NEWSLETTER READERS</div><div class="v" data-stat="subscribers">--</div><div class="d" data-stat="subscribers-note">confirmed sign-ups</div></div>
+  </div>
+
+  <p class="admin-note eng-status" data-engage-status role="status" aria-live="polite">Loading engagement…</p>
+
+  <div class="panel">
+    <div class="panel-h"><h2>Claps by article</h2><span class="lk">up to 10 per reader</span></div>
+    <div class="panel-b"><div class="rank-list" data-claps></div></div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-h"><h2>Waiting for your review</h2><span class="pill app" data-count="pending">0</span></div>
+    <div class="eng-list" data-list="pending"></div>
+    <div class="eng-more" data-more-wrap="pending" hidden><button class="abtn" type="button" data-more="pending">Show more</button></div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-h"><h2>Approved and shown on the site</h2><span class="pill pub" data-count="approved">0</span></div>
+    <div class="eng-list" data-list="approved"></div>
+    <div class="eng-more" data-more-wrap="approved" hidden><button class="abtn" type="button" data-more="approved">Show more</button></div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-h"><h2>Hidden from the site</h2><span class="pill off" data-count="hidden">0</span></div>
+    <div class="eng-list" data-list="hidden"></div>
+    <div class="eng-more" data-more-wrap="hidden" hidden><button class="abtn" type="button" data-more="hidden">Show more</button></div>
+  </div>
+
+  <p class="admin-note">Approve shows a comment under its article. Hide takes it off the site but keeps it here. Delete removes it for good. Claps are anonymous: the site keeps a scrambled code for each reader's network address, never the address itself. Each comment keeps the display name, the text, the time, how the reader signed in and their email. The email shows on this page only, never on the site. A change can take up to a minute to appear on the public page.</p>
+
+  <style is:global>
+    /* The line keeps its height when empty so the buttons below do not jump after a save. */
+    .eng-status { min-height: 1.6em; margin: 0 0 14px; }
+    .eng-status.is-error { color: #d46a6a; }
+    .eng-list { display: grid; }
+    .eng-item { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px 22px; padding: 18px 20px; border-bottom: 1px solid var(--line); }
+    .eng-item:last-child { border-bottom: 0; }
+    .eng-meta { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: baseline; font-size: 13px; color: var(--text-dim); }
+    .eng-meta b { color: var(--text); font-size: 15px; }
+    .eng-meta a { color: var(--accent); text-decoration: none; }
+    .eng-meta a:hover { text-decoration: underline; }
+    .eng-reader { flex-basis: 100%; overflow-wrap: anywhere; }
+    .eng-body { margin: 10px 0 0; font-size: 15px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; max-width: 78ch; }
+    .eng-actions { display: flex; gap: 8px; align-items: flex-start; flex-wrap: wrap; }
+    .eng-actions .abtn { padding: 9px 14px; }
+    .eng-actions .abtn[disabled] { opacity: .5; cursor: default; }
+    .eng-more { padding: 14px 20px; border-top: 1px solid var(--line); }
+    .rank-row a { color: inherit; text-decoration: none; }
+    .rank-row a:hover { text-decoration: underline; }
+    @media (max-width: 900px) { .eng-item { grid-template-columns: 1fr; } }
+  </style>
+
+  <script type="module">
+    const api = '/api/admin/engagement';
+    const fmt = n => Intl.NumberFormat().format(n || 0);
+    const plural = (n, one, many) => `${fmt(n)} ${n === 1 ? one : many}`;
+    const statuses = ['pending', 'approved', 'hidden'];
+    const pageSize = 20; // approved and hidden comments shown per "Show more"
+    const empty = {
+      pending: 'Nothing is waiting. New comments appear here first.',
+      approved: 'No approved comments yet.',
+      hidden: 'No hidden comments.',
+    };
+    // What each button does to a comment, by where the comment is now.
+    const buttons = {
+      pending: [['approve', 'Approve', true], ['hide', 'Hide'], ['delete', 'Delete']],
+      approved: [['hide', 'Hide'], ['delete', 'Delete']],
+      hidden: [['approve', 'Approve', true], ['delete', 'Delete']],
+    };
+    const providerNames = { google: 'Google', linkedin: 'LinkedIn', email: 'an emailed code' };
+    const state = { counts: { pending: 0, approved: 0, hidden: 0 }, lists: { pending: { items: [], cursor: null }, approved: { items: [], cursor: null }, hidden: { items: [], cursor: null } } };
+    const status = document.querySelector('[data-engage-status]');
+
+    function say(message, isError = false) {
+      status.textContent = message || '';
+      status.classList.toggle('is-error', isError);
+    }
+    function el(tag, text, className) {
+      const node = document.createElement(tag);
+      if (className) node.className = className;
+      if (text !== undefined) node.textContent = text;
+      return node;
+    }
+    function setStat(name, value) {
+      document.querySelector(`[data-stat="${name}"]`).textContent = value;
+    }
+    async function read(query) {
+      const response = await fetch(`${api}${query}`, { credentials: 'same-origin', cache: 'no-store' });
+      const isJson = (response.headers.get('content-type') || '').includes('application/json');
+      if (!isJson) throw new Error('Engagement loads on the live site after you sign in to the studio. This preview has no data behind it.');
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || 'Engagement could not be loaded.');
+      return data;
+    }
+
+    function renderClaps(claps) {
+      const box = document.querySelector('[data-claps]');
+      box.replaceChildren();
+      const total = claps.reduce((sum, row) => sum + row.total, 0);
+      setStat('claps', fmt(total));
+      setStat('claps-note', claps.length ? `on ${plural(claps.length, 'article', 'articles')}` : 'across all articles');
+      if (!claps.length) { box.append(el('div', 'No claps yet.', 'cms-empty')); return; }
+      const max = Math.max(1, ...claps.map(row => row.total));
+      for (const row of claps) {
+        const line = el('div', undefined, 'rank-row');
+        const label = el('span');
+        if (row.path) { const link = el('a', row.path); link.href = row.path; link.target = '_blank'; link.rel = 'noopener'; label.append(link); }
+        else label.textContent = `${row.article} (no longer published)`;
+        const value = el('b', `${plural(row.total, 'clap', 'claps')} from ${plural(row.readers, 'reader', 'readers')}`);
+        const meter = document.createElement('i');
+        meter.style.setProperty('--w', `${Math.round(row.total / max * 100)}%`);
+        line.append(label, value, meter);
+        box.append(line);
+      }
+    }
+
+    function renderSubscribers(subscribers) {
+      if (!subscribers) { setStat('subscribers', '--'); setStat('subscribers-note', 'not available here'); return; }
+      if (!subscribers.counted) { setStat('subscribers', fmt(subscribers.total)); setStat('subscribers-note', 'sign-ups on file, all states'); return; }
+      setStat('subscribers', fmt(subscribers.active));
+      setStat('subscribers-note', `confirmed · ${fmt(subscribers.pending)} not yet confirmed · ${fmt(subscribers.stopped)} unsubscribed`);
+    }
+
+    function renderCounts() {
+      for (const name of statuses) document.querySelector(`[data-count="${name}"]`).textContent = fmt(state.counts[name]);
+      setStat('pending', fmt(state.counts.pending));
+      setStat('approved', fmt(state.counts.approved));
+      setStat('hidden-note', state.counts.hidden ? `approved by you · ${fmt(state.counts.hidden)} hidden` : 'approved by you');
+    }
+
+    function renderList(name) {
+      const box = document.querySelector(`[data-list="${name}"]`);
+      const { items, cursor } = state.lists[name];
+      box.replaceChildren();
+      if (!items.length) box.append(el('div', empty[name], 'cms-empty'));
+      for (const comment of items) {
+        const row = el('div', undefined, 'eng-item');
+        const main = el('div');
+        const meta = el('div', undefined, 'eng-meta');
+        meta.append(el('b', comment.name));
+        const where = el('span', 'on ');
+        if (comment.path) { const link = el('a', comment.path); link.href = `${comment.path}#comments`; link.target = '_blank'; link.rel = 'noopener'; where.append(link); }
+        else where.append(`${comment.article} (no longer published)`);
+        const when = el('time', new Date(comment.createdAt).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' }));
+        when.dateTime = comment.createdAt;
+        meta.append(where, when);
+        // Owner only: how the reader signed in, and their email. Older comments have neither.
+        if (comment.provider || comment.email) {
+          const who = el('span', undefined, 'eng-reader');
+          if (comment.provider) who.append(`signed in with ${providerNames[comment.provider] || comment.provider}`);
+          if (comment.email) {
+            const mail = el('a', comment.email);
+            mail.href = `mailto:${encodeURI(comment.email)}`;
+            if (comment.provider) who.append(' · ');
+            who.append(mail);
+          }
+          meta.append(who);
+        }
+        // Reader text is always placed as plain text, never as HTML.
+        main.append(meta, el('p', comment.body, 'eng-body'));
+        const actions = el('div', undefined, 'eng-actions');
+        for (const [action, label, primary] of buttons[name]) {
+          const button = el('button', label, primary ? 'abtn primary' : 'abtn');
+          button.type = 'button';
+          button.addEventListener('click', () => moderate(comment, action, actions));
+          actions.append(button);
+        }
+        row.append(main, actions);
+        box.append(row);
+      }
+      document.querySelector(`[data-more-wrap="${name}"]`).hidden = !cursor;
+    }
+
+    async function moderate(comment, action, actions) {
+      if (action === 'delete' && !confirm(`Delete this comment from ${comment.name} for good? This cannot be undone.`)) return;
+      const controls = [...actions.querySelectorAll('button')];
+      controls.forEach(button => { button.disabled = true; });
+      say('Saving…');
+      try {
+        const response = await fetch(api, { method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ action, article: comment.article, id: comment.id }) });
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(data.error || 'That change could not be saved. Please try again.');
+        const from = comment.status;
+        state.lists[from].items = state.lists[from].items.filter(item => item.id !== comment.id);
+        state.counts[from] = Math.max(0, state.counts[from] - 1);
+        if (data.status !== 'deleted') {
+          comment.status = data.status;
+          const target = state.lists[data.status];
+          target.items = [comment, ...target.items.filter(item => item.id !== comment.id)].sort((a, b) => (a.id < b.id ? -1 : 1));
+          state.counts[data.status] += 1;
+        }
+        renderCounts();
+        statuses.forEach(renderList);
+        say({ approved: 'Approved. The comment now shows under its article.', hidden: 'Hidden. Readers no longer see it.', deleted: 'Deleted.' }[data.status] || 'Saved.');
+      } catch (error) {
+        controls.forEach(button => { button.disabled = false; });
+        say(error.message, true);
+      }
+    }
+
+    async function more(name) {
+      const list = state.lists[name];
+      if (!list.cursor) return;
+      try {
+        const data = await read(`?only=comments&status=${name}&limit=${pageSize}&cursor=${encodeURIComponent(list.cursor)}`);
+        const known = new Set(list.items.map(item => item.id));
+        list.items.push(...data.comments.filter(item => !known.has(item.id)));
+        list.cursor = data.cursor;
+        renderList(name);
+      } catch (error) { say(error.message, true); }
+    }
+
+    async function load() {
+      say('Loading engagement…');
+      try {
+        const [main, approved, hidden] = await Promise.all([
+          read('?status=pending'),
+          read(`?only=comments&status=approved&limit=${pageSize}`),
+          read(`?only=comments&status=hidden&limit=${pageSize}`),
+        ]);
+        state.counts = { pending: main.commentCounts.pending, approved: main.commentCounts.approved, hidden: main.commentCounts.hidden };
+        state.lists.pending = { items: main.comments, cursor: main.cursor };
+        state.lists.approved = { items: approved.comments, cursor: approved.cursor };
+        state.lists.hidden = { items: hidden.comments, cursor: hidden.cursor };
+        renderClaps(main.claps || []);
+        renderSubscribers(main.subscribers);
+        renderCounts();
+        statuses.forEach(renderList);
+        say(main.storage === false ? 'Engagement storage is not connected to this site yet, so there is nothing to show.' : '');
+      } catch (error) {
+        renderClaps([]);
+        renderSubscribers(null);
+        renderCounts();
+        statuses.forEach(renderList);
+        say(error.message, true);
+      }
+    }
+
+    document.querySelector('[data-refresh]').addEventListener('click', load);
+    document.querySelectorAll('[data-more]').forEach(button => button.addEventListener('click', () => more(button.dataset.more)));
+    load();
+  </script>
+</AdminBase>

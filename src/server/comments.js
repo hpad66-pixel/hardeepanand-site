@@ -1,80 +1,93 @@
-import { verifyAccess } from './access.js';
+// Reader comments. Reading is public; posting needs the site's own reader
+// sign-in (see reader-auth.js). Every new comment waits for the owner: it is
+// stored as "pending" and only "approved" comments are shown.
+//
+// Storage (KV ENGAGE): comments/v1/<slug>/<id>
+//   value    { id, name, body, createdAt, author, status, provider?, email?, moderatedAt? }
+//   metadata { status }
+// `author` is a SHA-256 of the signed-in email. `provider` is how the reader
+// signed in. `email` is PRIVATE: it is for the owner only and must never be
+// part of a public reply (see publicComment). Records written before the
+// site's own sign-in have neither field; records written before moderation
+// existed have no status and stay visible.
+import { resolveArticle } from './articles.js';
+import { isJson, json, rateLimited, readJson, sameOrigin, sha256Hex, visitorHash } from './engage-shared.js';
+import { cleanName, readSession, signInReady } from './reader-auth.js';
 
-const articlePaths = { 'vital-signs':'/writing/vital-signs/', 'data-governance':'/writing/data-governance/', 'fifty-steps-back':'/writing/fifty-steps-back/', 'adapt-dont-pivot':'/climb/adapt-dont-pivot/', 'in-your-head':'/climb/in-your-head/' };
-const articles = new Set(Object.keys(articlePaths));
-const json = (body, status = 200) => Response.json(body, { status, headers: { 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' } });
-const publicComment = ({id, name, body, createdAt}) => ({id, name, body, createdAt});
-const configured = env => Boolean(env.ENGAGE && env.COMMENTS_ACCESS_AUD);
+export const COMMENT_STATUSES = ['pending', 'approved', 'hidden'];
+export const COMMENTS_ROOT = 'comments/v1/';
+export const commentKey = (article, id) => `${COMMENTS_ROOT}${article}/${id}`;
+// No status means an older record: visible. An unrecognized status stays hidden.
+export const commentStatus = record => (record?.status === undefined ? 'approved' : COMMENT_STATUSES.includes(record.status) ? record.status : 'hidden');
 
-export async function readerIdentity(request, env, fetcher = fetch) {
-  // Reader tokens must never fall back to the owner/studio audience.
-  if (!env.COMMENTS_ACCESS_AUD) return null;
-  const valid = await verifyAccess(request, {
-    ACCESS_AUD: env.COMMENTS_ACCESS_AUD,
-    ACCESS_TEAM_DOMAIN: env.ACCESS_TEAM_DOMAIN,
-  }, fetcher);
-  if (!valid) return null;
-  const payload = request.headers.get('Cf-Access-Jwt-Assertion').split('.')[1];
-  const claims = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(payload.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0))));
-  const email = claims.email.toLowerCase();
-  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(email));
-  return { id: [...new Uint8Array(digest)].map(b => b.toString(16).padStart(2, '0')).join(''), email };
+const PAGE = 30;
+const MAX_LIST_CALLS = 4;
+const MAX_BYTES = 12000;
+const RATE_WINDOW = 600;      // seconds
+const RATE_PER_AUTHOR = 5;    // comments per signed-in reader per window
+const RATE_PER_IP = 10;       // comments per IP address per window
+
+// The only fields a reader ever receives. The email, the provider and the
+// author hash stay out of every public reply.
+const publicComment = ({ id, name, body, createdAt }) => ({ id, name, body, createdAt });
+const configured = env => Boolean(env.ENGAGE && signInReady(env));
+
+// The signed-in reader, from the site's own session cookie. Cloudflare Access
+// plays no part in reader sign-in: an Access token is not looked at here.
+export async function readerIdentity(request, env) {
+  const session = await readSession(request, env);
+  if (!session) return null;
+  return { id: await sha256Hex(session.email), email: session.email, name: session.name, provider: session.provider };
 }
 
+// Public: approved comments only, newest first.
+// Served at GET /engage/comments and, for older callers, GET /api/comments.
 export async function listComments({ request, env }) {
   if (!configured(env)) return json({ error: 'Discussion is not open yet.', configured: false }, 503);
   const url = new URL(request.url);
-  const article = url.searchParams.get('article');
-  if (!articles.has(article)) return json({ error: 'Article not found.' }, 404);
-  const cursor = url.searchParams.get('cursor') || undefined;
+  const article = resolveArticle(url.searchParams.get('article'));
+  if (!article) return json({ error: 'Article not found.' }, 404);
+  let cursor = url.searchParams.get('cursor') || undefined;
   if (cursor && cursor.length > 1024) return json({ error: 'Invalid page.' }, 400);
-  const page = await env.ENGAGE.list({ prefix: `comments/v1/${article}/`, limit: 30, cursor });
-  const records = await Promise.all(page.keys.map(key => env.ENGAGE.get(key.name, 'json')));
-  return json({ comments: records.filter(Boolean).map(publicComment), cursor: page.list_complete ? null : page.cursor });
-}
-
-export async function readerSession({ request, env }, fetcher = fetch) {
-  if (!configured(env)) return json({ error: 'Reader sign-in is not configured.' }, 503);
-  const identity = await readerIdentity(request, env, fetcher);
-  return identity ? json({ authenticated: true }) : json({ authenticated: false }, 401);
-}
-
-export async function readerLogin(context, fetcher = fetch) {
-  const response = await readerSession(context, fetcher);
-  if (!response.ok) return response;
-  const article = new URL(context.request.url).searchParams.get('article');
-  if (!articles.has(article)) return json({ error: 'Article not found.' }, 404);
-  return new Response(null, { status: 303, headers: { Location: `${articlePaths[article]}#comments`, 'Cache-Control': 'no-store' } });
-}
-
-export async function postComment({ request, env }, fetcher = fetch) {
-  if (!configured(env)) return json({ error: 'Discussion is not open yet.' }, 503);
-  if (request.headers.get('Origin') !== new URL(request.url).origin) return json({ error: 'Please post from this website.' }, 403);
-  const identity = await readerIdentity(request, env, fetcher);
-  if (!identity) return json({ error: 'Sign in to leave a comment.' }, 401);
-  if (!request.headers.get('Content-Type')?.startsWith('application/json')) return json({ error: 'Use a JSON request.' }, 415);
-  if (Number(request.headers.get('Content-Length')) > 12000) return json({ error: 'Comment is too long.' }, 413);
-  // Enforce the limit on actual bytes, including chunked requests.
-  const reader = request.body?.getReader();
-  if (!reader) return json({ error: 'Add a comment.' }, 400);
-  let size = 0; const chunks = [];
-  for (;;) {
-    const {value, done} = await reader.read(); if (done) break;
-    size += value.byteLength;
-    if (size > 12000) { await reader.cancel(); return json({ error: 'Comment is too long.' }, 413); }
-    chunks.push(value);
+  const comments = [];
+  let complete = false;
+  // Pending and hidden comments share the prefix, so keep listing until the
+  // page has something to show (or a sensible amount of work has been done).
+  for (let calls = 0; calls < MAX_LIST_CALLS && comments.length < PAGE; calls += 1) {
+    const page = await env.ENGAGE.list({ prefix: `${COMMENTS_ROOT}${article}/`, limit: PAGE, cursor });
+    // The key's metadata rules out pending and hidden comments without reading them.
+    const candidates = page.keys.filter(key => commentStatus(key.metadata || {}) === 'approved');
+    const records = await Promise.all(candidates.map(key => env.ENGAGE.get(key.name, 'json')));
+    for (const record of records) if (record && commentStatus(record) === 'approved') comments.push(publicComment(record));
+    if (page.list_complete || !page.cursor) { complete = true; break; }
+    cursor = page.cursor;
   }
-  const bytes = new Uint8Array(size); let offset = 0;
-  for (const chunk of chunks) { bytes.set(chunk, offset); offset += chunk.byteLength; }
-  let input;
-  try { input = JSON.parse(new TextDecoder().decode(bytes)); } catch { return json({error: 'Invalid comment.'}, 400); }
-  const article = input?.article;
-  const name = typeof input?.name === 'string' ? input.name.trim() : '';
+  return json({ comments, cursor: complete ? null : cursor });
+}
+
+export async function postComment({ request, env }) {
+  if (!configured(env)) return json({ error: 'Discussion is not open yet.' }, 503);
+  if (!sameOrigin(request)) return json({ error: 'Please post from this website.' }, 403);
+  const identity = await readerIdentity(request, env);
+  if (!identity) return json({ error: 'Sign in to leave a comment.' }, 401);
+  if (!isJson(request)) return json({ error: 'Use a JSON request.' }, 415);
+  const { value: input, problem } = await readJson(request, MAX_BYTES);
+  if (problem === 'too-large') return json({ error: 'Comment is too long.' }, 413);
+  if (problem === 'empty') return json({ error: 'Add a comment.' }, 400);
+  if (problem) return json({ error: 'Invalid comment.' }, 400);
+  const article = resolveArticle(input?.article);
+  // The form sends the display name; left blank, the name from sign-in is used.
+  const name = (typeof input?.name === 'string' ? input.name.trim() : '') || cleanName(identity.name);
   const body = typeof input?.body === 'string' ? input.body.trim() : '';
-  if (!articles.has(article)) return json({ error: 'Article not found.' }, 404);
+  if (!article) return json({ error: 'Article not found.' }, 404);
   if (!name || name.length > 60 || /[\r\n\x00-\x1f]/.test(name) || !body || body.length > 2000) return json({ error: 'Use a display name up to 60 characters and a comment up to 2,000 characters.' }, 400);
-  const id = `${String(9999999999999-Date.now()).padStart(13, '0')}-${crypto.randomUUID()}`;
-  const comment = { id, name, body, createdAt: new Date().toISOString(), author: identity.id };
-  await env.ENGAGE.put(`comments/v1/${article}/${id}`, JSON.stringify(comment));
-  return json({ comment: publicComment(comment) }, 201);
+  const limited = await rateLimited(env.ENGAGE, [
+    { key: `comment-rate/author/${identity.id}`, limit: RATE_PER_AUTHOR },
+    { key: `comment-rate/ip/${await visitorHash(request)}`, limit: RATE_PER_IP },
+  ], RATE_WINDOW);
+  if (limited) return json({ error: 'Please wait a little before posting another comment.' }, 429);
+  const id = `${String(9999999999999 - Date.now()).padStart(13, '0')}-${crypto.randomUUID()}`;
+  const comment = { id, name, body, createdAt: new Date().toISOString(), author: identity.id, status: 'pending', provider: identity.provider, email: identity.email };
+  await env.ENGAGE.put(commentKey(article, id), JSON.stringify(comment), { metadata: { status: 'pending' } });
+  return json({ ok: true, status: 'pending', comment: publicComment(comment) }, 201);
 }
