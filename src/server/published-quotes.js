@@ -10,5 +10,7 @@ export default [
   "learning-never-stops",
   "the-utilities-that-will-lead-the-next-decade",
   "vision-without-execution-is-fantasy-execution-without-vision",
+  "we-have-to-start-respecting-our-natural-assets",
+  "we-regulate-the-damage-but-never-book-the",
   "you-can-write-five-hundred-action-items-if"
 ];

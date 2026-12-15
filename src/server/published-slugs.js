@@ -6,5 +6,6 @@ export default {
   "head-in-the-clouds-is-not-an-insult": "/writing/head-in-the-clouds-is-not-an-insult/",
   "in-your-head": "/climb/in-your-head/",
   "nature-already-has-the-math": "/writing/nature-already-has-the-math/",
-  "vital-signs": "/writing/vital-signs/"
+  "vital-signs": "/writing/vital-signs/",
+  "whats-voluntary-is-voluntary": "/writing/whats-voluntary-is-voluntary/"
 };
