@@ -223,3 +223,13 @@
   .editorial-figure .vs-motion { animation: none !important; }
   .editorial-figure .figure-replay, .editorial-sketch .figure-replay { display: none !important; }
 }
+
+/* Small text one size up; small gold labels in the deeper gold. */
+.illustrated-essay .kicker{font-size:13px;letter-spacing:.1em}
+.illustrated-essay .pq-cite{font-size:13px}
+.illustrated-essay .pq-publication{font-size:13px;letter-spacing:.1em}
+.editorial-figure .figure-replay,.editorial-sketch .figure-replay{font-size:13px}
+.editorial-figure .plate-eyebrow{font-size:13px;letter-spacing:.12em}
+.editorial-figure .figure-note,.editorial-sketch .sketch-note{font-size:14px}
+.takeaways-question strong{font-size:13px}
+.article-discussion .comment-note,.comment-byline time{font-size:13px}

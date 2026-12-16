@@ -27,8 +27,8 @@ export const sketches = {
       `<path class="wl-rundash" d="M528 178 V232" stroke="var(--wl-water)" stroke-width="6"/>` +
       `<path d="M506 208 L512 264 H544 L550 208" fill="var(--wl-glass)" stroke="${INK}" stroke-width="3.5"/><path d="M509 236 L512 262 H544 L547 236 Z" fill="var(--wl-aquifer)" stroke="none"/>` +
       drop(452, 93) +
-      hand(22, 40, 'someone reads this', { size: 27 }) +
-      hand(252, 40, 'someone turns this', { size: 27 }) +
+      hand(10, 40, 'someone reads this', { size: 27 }) +
+      hand(262, 40, 'someone turns this', { size: 27 }) +
       hand(594, 294, 'so it reaches you', { size: 27, anchor: 'end' }),
   },
   'learn-from-the-operator': {
@@ -79,7 +79,7 @@ export const sketches = {
       `<g class="wl-sway"><path d="M542 246 V196" stroke="var(--wl-root)" stroke-width="4"/><path d="M542 214 q-24 -4 -26 -24 q22 0 26 24 z M542 204 q22 -8 22 -28 q-22 4 -22 28 z" fill="var(--wl-leaf)" stroke="${INK}" stroke-width="2.6"/></g>` +
       person(140, 264) + person(392, 264) + person(470, 264) +
       hand(16, 150, 'what arrives', { size: 28 }) +
-      hand(300, 132, "how it's processed", { size: 28, anchor: 'middle' }) +
+      hand(300, 114, "how it's processed", { size: 28, anchor: 'middle' }) +
       hand(594, 150, 'where it goes next', { size: 28, anchor: 'end' }) +
       `</g>`,
   },

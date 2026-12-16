@@ -14,6 +14,12 @@ const searchText = p => `${p.title} ${p.summary||''} ${p.topic} ${p.takeaway}`;
  <nav class="room-modes" aria-label="Ways to explore" data-room-tabs>
   {modes.map(mode=><a id={`${uid}-tab-${mode.id}`} href={`#${mode.anchor}`} data-room-view={mode.id} aria-controls={`${uid}-${mode.id}`}>{mode.label}</a>)}
  </nav>
+ <div class="room-legend">
+  <p data-room-legend="all"><strong>All writing.</strong> Every essay, newest first. Search by a word or filter by topic.</p>
+  <p data-room-legend="start-here"><strong>Start here.</strong> For a first visit. Pick the question closest to yours and get one essay to begin with.</p>
+  <p data-room-legend="visual-index"><strong>Visual index.</strong> The diagrams and carousels: one idea in one picture.</p>
+  <p class="room-legend-guides">Want something to use at work? <a href="/guides/">The Guides are checklists and worksheets to download <span aria-hidden="true">→</span></a></p>
+ </div>
  <div class="room-tools" hidden data-room-tools>
   <label class="room-search"><span>Search</span><input type="search" placeholder="An idea, question, or title" data-room-search /></label>
   <label class="room-topic"><span>Topic</span><select data-room-topic><option value="">All topics</option>{topics.map(topic=><option value={topic}>{topic}</option>)}</select></label>
@@ -75,6 +81,7 @@ const searchText = p => `${p.title} ${p.summary||''} ${p.topic} ${p.takeaway}`;
    cards.forEach(card=>card.hidden=!visible.has(card.dataset.entryId!));
    panels.forEach(panel=>panel.hidden=panel.dataset.roomPanel!==view);
    tabs.forEach(tab=>{const active=tab.dataset.roomView===view;tab.setAttribute('role','tab');tab.setAttribute('aria-selected',String(active));tab.tabIndex=active?0:-1;});
+   room.querySelectorAll<HTMLElement>('[data-room-legend]').forEach(line=>line.hidden=line.dataset.roomLegend!==view);
    reset.hidden=!(topic.value||search.value.trim());
    room.querySelectorAll<HTMLElement>('[data-room-extra]').forEach(extra=>extra.hidden=!!(topic.value||search.value.trim()));
    const unit=view==='visual-index'?'diagram':view==='start-here'?'reading route':'essay';
@@ -141,4 +148,20 @@ const searchText = p => `${p.title} ${p.summary||''} ${p.topic} ${p.takeaway}`;
 @media(max-width:750px){.reading-entry{grid-template-columns:24px minmax(0,1fr)}.reading-entry h3{font-size:29px}.reading-summary,.reading-value p,.reader-route p,.visual-entry p{font-size:15px}.reading-meta,.room-count{font-size:12px}.room-modes{gap:18px}.room-modes a{font-size:14px}}
 @media(max-width:360px){.room-modes{gap:14px}.room-modes a{font-size:13px}.reading-entry h3{font-size:27px}}
 @media(max-width:1000px){.reading-value .read-link,.reading-connection a,.visual-parent{display:inline-flex;align-items:center;min-height:44px}.reading-connection summary{min-height:44px;align-content:center}.reader-route h5 a{display:block;min-height:44px;align-content:center}}
+/* What each tab is for, in a line under the tabs. */
+.room-legend{padding:16px 0 2px}
+.room-legend p{margin:0;max-width:70ch;font-size:16px;line-height:1.6;color:var(--room-ink)}
+.room-legend .room-legend-guides{margin-top:4px;font-size:15px;color:var(--room-muted)}
+.room-legend .room-legend-guides a{color:var(--room-blue);font-weight:600}
+@media(max-width:1000px){.room-legend .room-legend-guides a{display:inline-block;padding:10px 0}}
+/* Small text one size up and a shade darker. */
+.reading-room{--room-muted:#36495a}
+.room-kicker,.room-tools label>span,.reading-value>span{font-size:13px}
+.room-count,.room-results,.entry-number,.reading-meta,.visual-parent{font-size:14px}
+.room-modes a{font-size:16px}
+.reading-value .read-link,.reading-connection{font-size:15px}
+.room-tools button,.room-more button{font-size:15px}
+:global([data-theme='obsidian']) .reading-room{--room-muted:#c5d0d8}
+@media(max-width:750px){.reading-summary,.reading-value p,.reader-route p,.visual-entry p{font-size:16px}.reading-meta,.room-count{font-size:14px}.room-modes a{font-size:15px}}
+@media(max-width:360px){.room-modes{gap:12px}.room-modes a{font-size:14px}}
 </style>

@@ -4,7 +4,7 @@
    the hand-drawn colours, the hand-written and bold headline faces, the small
    movements, and the tap. */
 :root{--font-headline:'Anton','Arial Narrow','Impact',sans-serif;--font-hand:'Caveat','Bradley Hand',cursive}
-.wl-scope{--wl-ink:var(--text);--wl-white:#fffdf8;--wl-gold:#d9a94e;--wl-leaf:#8fbf96;--wl-water:#2a7f93;--wl-water-light:#d3f0f3;--wl-glass:#e4f1f2;--wl-ground:#ebe5d5;--wl-soil-1:#e2d2aa;--wl-soil-2:#d0b886;--wl-soil-3:#bea26f;--wl-aquifer:#a7d8df;--wl-sewer:#76a069;--wl-root:#5e7f4e;--wl-note:var(--publication-gold);--wl-pipe-empty:#e2e9e8;--wl-blush:#e9b9a3}
+.wl-scope{--wl-ink:var(--text);--wl-white:#fffdf8;--wl-gold:#d9a94e;--wl-leaf:#8fbf96;--wl-water:#2a7f93;--wl-water-light:#d3f0f3;--wl-glass:#e4f1f2;--wl-ground:#ebe5d5;--wl-soil-1:#e2d2aa;--wl-soil-2:#d0b886;--wl-soil-3:#bea26f;--wl-aquifer:#a7d8df;--wl-sewer:#76a069;--wl-root:#5e7f4e;--wl-note:var(--gold-ink);--wl-pipe-empty:#e2e9e8;--wl-blush:#e9b9a3}
 [data-theme='obsidian'] .wl-scope{--wl-white:#22343f;--wl-gold:#d8b575;--wl-leaf:#4f8a5b;--wl-water:#4fb0c4;--wl-water-light:#c9eef3;--wl-glass:#17303b;--wl-ground:#182733;--wl-soil-1:#3b3627;--wl-soil-2:#4a4230;--wl-soil-3:#5b5039;--wl-aquifer:#1f5563;--wl-sewer:#6f9a62;--wl-root:#8fbf96;--wl-pipe-empty:#223440;--wl-blush:#8a5a48}
 .wl-scope .hand,.wl-scope .wl-hand{font-family:var(--font-hand);font-weight:700;letter-spacing:0}
 .headline-face{font-family:var(--font-headline);font-weight:400;text-transform:uppercase;letter-spacing:.004em;line-height:1}
