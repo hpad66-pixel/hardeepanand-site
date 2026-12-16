@@ -224,6 +224,8 @@ const jsonLd = (Array.isArray(structuredData) ? structuredData : [structuredData
       (function () {
         try {
           if (location.pathname.indexOf('/admin') === 0 || location.pathname.indexOf('/api/') === 0) return;
+          // A browser driven by a script (a test, a page checker) is not a reader.
+          if (navigator.webdriver) return;
           var key = 'ha-visitor-v1';
           var visitor = localStorage.getItem(key);
           if (!visitor) {

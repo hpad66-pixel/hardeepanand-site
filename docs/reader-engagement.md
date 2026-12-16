@@ -63,6 +63,8 @@ Everything is in the existing `ENGAGE` key-value store, except the audit trail.
 | `signin-code/v1/<sha256 of email>` | A sign-in code that is waiting to be used: a keyed hash of the six digits, the number of wrong tries, and when it runs out. Never the code itself. Removed when used, after 5 wrong tries, or after ten minutes. |
 | `signin-rate/email/<sha256 of email>`, `signin-rate/ip/<sha256 of IP>` and `signin-rate/verify/<sha256 of IP>` | Short-lived counters for the sign-in limits. |
 | `comment-rate/author/<sha256 of email>` and `comment-rate/ip/<sha256 of IP>` | Short-lived counters for the comment limit. |
+| `analytics:v2:visit:<date>:<random id>` | One page visit: path, country and region, referrer source, campaign, device type, and a code that tells visitors apart for that one day. The same details are kept in the key's metadata, so the owner's analytics page adds up a month from key listings. Kept for 400 days. |
+| `analytics:v1:day:<date>` | Daily totals written before visits had keys of their own. Still read, no longer written. |
 | `engagement/audit/v1/<time>-<id>.json` (in the private `IDEAS` bucket) | One line per approve, hide or delete: which comment, old and new status, who, when. The comment text is not copied. |
 
 A comment's status is `pending`, `approved` or `hidden`. Comments saved before review existed have no status and are treated as approved, so nothing already public disappears.
@@ -72,6 +74,8 @@ A comment's status is `pending`, `approved` or `hidden`. Comments saved before r
 - No raw IP address is stored or logged. Visitors are told apart by a SHA-256 code of their address. Be aware this code is not secret-proof: someone who could read the store could work an address back out by trying every possibility, so treat the store as private.
 - A network address is not a person. People sharing one address (an office, a household) share one clap allowance.
 - A clap record holds only the count. No time, no browser details.
+- A visit record holds no IP address and no time of day. Its visitor code is a hash of a random id kept in that browser and of the date, so it changes every day. Visits used to be added into one record per day; that record lost visits whenever two arrived within the same second, because Cloudflare allows one write a second to a key.
+- A browser driven by a script (`navigator.webdriver`) does not report a visit.
 - Deleting a comment removes it from the store, email included. Hiding keeps it, out of public view.
 - The owner page shows newsletter sign-up counts only. It never returns newsletter names or email addresses.
 
