@@ -14,10 +14,10 @@ test('every article template mounts the engagement bar at the top and the respon
   }
 });
 
-test('the bar offers clap, comment, LinkedIn, Facebook, Instagram, copy link and print', () => {
+test('the bar offers clap, comment, LinkedIn, Facebook, copy link and print', () => {
   assert.match(component, /https:\/\/www\.linkedin\.com\/sharing\/share-offsite\/\?url=/);
   assert.match(component, /https:\/\/www\.facebook\.com\/sharer\/sharer\.php\?u=/);
-  for (const hook of ['data-clap', 'data-comment-jump', 'data-share-instagram', 'data-copy-link', 'data-print-article', 'data-share-toggle']) {
+  for (const hook of ['data-clap', 'data-comment-jump', 'data-copy-link', 'data-print-article', 'data-share-toggle']) {
     assert.match(component, new RegExp(hook), `${hook} is missing`);
   }
   assert.match(component, /navigator\.share/, 'phones should get the system share sheet');
@@ -30,7 +30,7 @@ test('share links open safely and every control has a label and a full-size touc
   for (const link of external) assert.match(link, /rel="noopener noreferrer"/);
   assert.match(component, /\.engage-btn\{[^}]*min-height:44px/);
   assert.match(component, /\.engage-round\{[^}]*width:48px;height:48px/);
-  for (const label of ['Clap for this article', 'Share on LinkedIn', 'Share on Facebook', 'Share on Instagram', 'Copy link', 'Print this article']) {
+  for (const label of ['Clap for this article', 'Share on LinkedIn', 'Share on Facebook', 'Copy link', 'Print this article']) {
     assert.match(component, new RegExp(`aria-label="${label}"`));
   }
 });
@@ -49,11 +49,15 @@ test('printing an article hides the engagement controls and respects reduced mot
   assert.match(component, /prefers-reduced-motion:reduce/);
 });
 
-test('the Instagram handle is in the footer, the About page and the structured data', () => {
-  const handle = 'https://www.instagram.com/onewater.ai/';
-  assert.ok(fs.readFileSync('src/layouts/Base.astro', 'utf8').includes(handle));
-  assert.ok(fs.readFileSync('src/pages/about.astro', 'utf8').includes(handle));
-  assert.ok(fs.readFileSync('src/pages/index.astro', 'utf8').includes(handle));
+test('nothing on the site links to Instagram or offers an Instagram share button', () => {
+  // Instagram is set aside for now, at the author's request (2026-12-16).
+  const files = fs.readdirSync('src', { recursive: true }).map(name => `src/${name}`).filter(name => /\.(astro|js|mjs|ts|css|json)$/.test(name));
+  assert.ok(files.length > 20, 'the scan should cover the site source');
+  for (const file of files) {
+    const source = fs.readFileSync(file, 'utf8');
+    assert.ok(!/instagram\.com/i.test(source), `${file} links to Instagram`);
+    assert.ok(!/data-share-instagram|Share on Instagram|on Instagram/i.test(source), `${file} offers or points to Instagram`);
+  }
 });
 
 test('signed-out readers are offered LinkedIn, Google and an emailed code, and are told who sees their email', () => {

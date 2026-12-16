@@ -1,4 +1,4 @@
-// The carousels that have gone out on LinkedIn and Instagram, newest first.
+// The carousels that have gone out on LinkedIn, newest first.
 // Slides are the posted pages, saved as public/images/carousels/<id>/01.webp and up.
 // Each entry in `slides` is the words on that slide, read aloud by screen readers.
 // A carousel is added here only after it has been posted.
@@ -49,7 +49,6 @@ export const carousels = [
     article: { href: '/writing/nature-already-has-the-math/', label: 'Read the essay behind it' },
     posts: [
       { label: 'See the post on LinkedIn', href: 'https://www.linkedin.com/feed/update/urn:li:ugcPost:7537763427004350464/' },
-      { label: 'See the post on Instagram', href: 'https://www.instagram.com/p/Dg4L7yJDRYg/' },
     ],
     slides: [
       'Start here. Water is one cycle. We manage it in pieces. Hardeep Anand, APAS Consulting.',

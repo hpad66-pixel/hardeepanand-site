@@ -9,7 +9,7 @@ export const AUTHOR = {
   name: 'Hardeep Anand',
   url: `${SITE}/about/`,
   image: `${SITE}/portrait.jpg`,
-  sameAs: ['https://www.linkedin.com/in/hardeepanand/', 'https://www.instagram.com/onewater.ai/'],
+  sameAs: ['https://www.linkedin.com/in/hardeepanand/'],
 };
 
 const PUBLICATION = {

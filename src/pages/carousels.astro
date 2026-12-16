@@ -9,13 +9,13 @@ import { carousels, slideImage } from '../data/carousels.js';
 <Base
   title="Carousels"
   active="/writing/"
-  description="The short version of the writing: carousels from LinkedIn and Instagram, one idea in a few slides, to swipe through here."
+  description="The short version of the writing: carousels from LinkedIn, one idea in a few slides, to swipe through here."
 >
   <div class="carousels-page wl-scope">
     <section class="page-head">
       <p class="kicker">Carousels</p>
       <h1>The short version.</h1>
-      <p class="lede">One idea in a few slides, just as it went out on LinkedIn and Instagram. Swipe through, then go deeper if it pulls you in.</p>
+      <p class="lede">One idea in a few slides, just as it went out on LinkedIn. Swipe through, then go deeper if it pulls you in.</p>
     </section>
     <div class="carousel-list">
       {carousels.map((carousel, n) => <section class="carousel-block" id={carousel.id} aria-labelledby={`${carousel.id}-title`}>
