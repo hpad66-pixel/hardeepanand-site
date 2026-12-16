@@ -21,5 +21,11 @@ test('a visit posted to the public route is counted', async () => {
   const request = new Request('https://hardeepanand.com/engage/visit', { method: 'POST', headers: { 'content-type': 'application/json', origin: 'https://hardeepanand.com', 'cf-ipcountry': 'US', 'user-agent': 'Mozilla/5.0 test' }, body: JSON.stringify({ path: '/writing/vital-signs/', referrer: '', title: 'Vital Signs' }) });
   const response = await onRequestPost({ request, env });
   assert.ok(response.status < 300, `expected the visit to be accepted, got ${response.status}`);
-  assert.ok([...store.keys()].some(key => key.startsWith('analytics:v1:day:')), 'a daily record should be written');
+  assert.ok([...store.keys()].some(key => key.startsWith('analytics:v2:visit:')), 'the visit should be written under a key of its own');
+});
+
+test('a browser driven by a script is not counted as a reader', () => {
+  const layout = fs.readFileSync('src/layouts/Base.astro', 'utf8');
+  const script = layout.slice(layout.indexOf("var key = 'ha-visitor-v1'") - 400, layout.indexOf("navigator.sendBeacon('/engage/visit'"));
+  assert.match(script, /if \(navigator\.webdriver\) return;/, 'the visit script should stop before it reports anything');
 });

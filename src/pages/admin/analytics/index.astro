@@ -35,7 +35,8 @@ import AdminBase from '../../../layouts/AdminBase.astro';
     <div class="panel"><div class="panel-h"><h2>Regions</h2><span class="lk">country / region</span></div><div class="panel-b"><div class="rank-list" data-rank="regions"></div></div></div>
   </section>
 
-  <p class="admin-note">Analytics are first-party and lightweight. The system stores aggregate path, country, referrer, campaign, and device counts in Cloudflare KV without raw IP addresses.</p>
+  <p class="admin-note">Analytics are first-party and lightweight. Each visit is stored in Cloudflare KV as one small record: path, country and region, referrer, campaign, device type, and a code that changes every day to tell visitors apart. No raw IP addresses are stored. Browsers driven by a script are not counted.</p>
+  <p class="admin-note" data-incomplete hidden>Some visits could not be read just now, so these totals may be short. Press Refresh.</p>
 
   <script type="module">
     const fmt = n => Intl.NumberFormat().format(n || 0);
@@ -190,6 +191,7 @@ import AdminBase from '../../../layouts/AdminBase.astro';
         data = { days: Array.from({ length: 30 }, (_, index) => ({ day: String(index + 1), views: 0, visitors: 0 })), totals: { views: 0, visitors: 0 }, topPaths: [], countries: [], referrers: [], campaigns: [], regions: [] };
       }
       if (data.error) throw new Error(data.error);
+      document.querySelector('[data-incomplete]').hidden = data.complete !== false;
       document.querySelector('[data-total-views]').textContent = fmt(data.totals.views);
       document.querySelector('[data-total-visitors]').textContent = fmt(data.totals.visitors);
       document.querySelector('[data-top-country]').textContent = data.countries?.[0]?.label || '--';
