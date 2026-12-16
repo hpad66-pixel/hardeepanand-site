@@ -13,3 +13,10 @@
 .playful-sketch .wl-hand{fill:var(--wl-note)}
 .playful-sketch .wl-ink-text{fill:var(--wl-ink)}
 .playful-sketch img{display:block;width:100%;height:auto}
+
+/* On a phone the drawing is about half its drawn size, so its handwritten labels get a larger
+   minimum: about 19px on screen instead of 15 to 17. */
+@media(max-width:650px){
+  .post-opener .wl-hand,.playful-sketch .wl-hand{font-size:max(calc(var(--hs,30) * 1px),33px)}
+}
+

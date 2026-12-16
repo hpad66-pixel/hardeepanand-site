@@ -25,23 +25,31 @@ import { carousels, slideImage } from '../data/carousels.js';
           <p class="carousel-summary">{carousel.summary}</p>
         </div>
         <div class="cr" data-carousel>
-          <div class="cr-track" data-track tabindex="0" role="group" aria-roledescription="carousel" aria-label={`${carousel.title} ${carousel.slides.length} slides. Use the arrow keys to move.`}>
+          <div class="cr-track" data-track tabindex="0" role="group" aria-roledescription="carousel" aria-label={`${carousel.title} ${carousel.slides.length} slides. The left and right arrow keys move one slide. Home and End go to the first and last.`}>
             {carousel.slides.map((words, i) => <figure class="cr-slide" role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${carousel.slides.length}`}>
               <img src={slideImage(carousel, i)} alt={words} width="1080" height="1350" loading={n === 0 && i === 0 ? 'eager' : 'lazy'} decoding="async" />
             </figure>)}
           </div>
           <div class="cr-bar">
-            <button type="button" data-prev aria-label="Previous slide" disabled><span aria-hidden="true">←</span></button>
+            <button type="button" data-prev aria-label="Previous slide" aria-disabled="true"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true" focusable="false"><path d="M19 12H5M11.5 5.5 5 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
             <span class="cr-count" data-count>1 / {carousel.slides.length}</span>
-            <button type="button" data-next aria-label="Next slide"><span aria-hidden="true">→</span></button>
+            <button type="button" class="cr-next" data-next aria-label="Next slide"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true" focusable="false"><path d="M5 12h14M12.5 5.5 19 12l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
           </div>
+          <p class="cr-how" aria-hidden="true"><span class="cr-how-mouse">click an arrow, or press the arrow keys</span><span class="cr-how-touch">swipe, or tap an arrow</span></p>
+          <div class="cr-words">
+            <p class="cr-words-label" id={`${carousel.id}-words`}>What the slide says</p>
+            <ol class="cr-words-list" data-words aria-labelledby={`${carousel.id}-words`}>
+              {carousel.slides.map((words, i) => <li class={i === 0 ? 'is-current' : undefined}><b>Slide {i + 1} of {carousel.slides.length}</b>{words}</li>)}
+            </ol>
+            <button type="button" class="cr-words-all" data-all aria-expanded="false" data-more={`Read all ${carousel.slides.length} slides as text`} data-less="Show one slide at a time">Read all {carousel.slides.length} slides as text</button>
+          </div>
+          <p class="cr-live" data-live aria-live="polite"></p>
         </div>
         <div class="carousel-foot">
           <div class="carousel-links">
             {carousel.article && <a class="is-main" href={carousel.article.href}>{carousel.article.label} <span aria-hidden="true">→</span></a>}
             {carousel.posts.map((post) => <a href={post.href} target="_blank" rel="noopener noreferrer">{post.label} <span aria-hidden="true">↗</span></a>)}
           </div>
-          <p class="carousel-hint" aria-hidden="true">← swipe or use the arrows</p>
         </div>
       </section>)}
     </div>
@@ -50,33 +58,73 @@ import { carousels, slideImage } from '../data/carousels.js';
 </Base>
 
 <script>
-  // Each viewer is a row of slides that snaps one at a time. Swiping works without this script;
-  // the script adds the arrow buttons, the arrow keys and the "3 / 10" count.
+  // Each viewer is a row of slides that snaps one at a time. Swiping, and reading every slide's words,
+  // work without this script. The script adds the arrow buttons, the keyboard, the "3 / 10" count,
+  // and shows the words of the slide in view.
   const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.querySelectorAll<HTMLElement>('[data-carousel]').forEach((root) => {
     const track = root.querySelector<HTMLElement>('[data-track]')!;
     const count = root.querySelector<HTMLElement>('[data-count]')!;
     const prev = root.querySelector<HTMLButtonElement>('[data-prev]')!;
     const next = root.querySelector<HTMLButtonElement>('[data-next]')!;
+    const words = [...root.querySelectorAll<HTMLElement>('[data-words] li')];
+    const live = root.querySelector<HTMLElement>('[data-live]');
+    const all = root.querySelector<HTMLButtonElement>('[data-all]');
     const total = track.children.length;
-    const index = () => Math.max(0, Math.min(total - 1, Math.round(track.scrollLeft / Math.max(1, track.clientWidth))));
-    const go = (i: number) => track.scrollTo({ left: Math.max(0, Math.min(total - 1, i)) * track.clientWidth, behavior: still ? 'auto' : 'smooth' });
+    const clamp = (i: number) => Math.max(0, Math.min(total - 1, i));
+    const index = () => clamp(Math.round(track.scrollLeft / Math.max(1, track.clientWidth)));
+
+    // "aim" is the slide a button or key press is heading for, so that quick presses in a row each count.
+    let aim = -1;
+    let aimTimer = 0;
+    const go = (i: number) => {
+      aim = clamp(i);
+      window.clearTimeout(aimTimer);
+      aimTimer = window.setTimeout(() => { aim = -1; }, 900);
+      track.scrollTo({ left: aim * track.clientWidth, behavior: still ? 'auto' : 'smooth' });
+    };
+    const step = (by: number) => go((aim >= 0 ? aim : index()) + by);
+
+    let shown = -1;
     let queued = false;
     const update = () => {
       queued = false;
       const i = index();
+      if (i === aim) aim = -1;
+      if (i === shown) return;
+      const first = shown === -1;
+      shown = i;
       count.textContent = `${i + 1} / ${total}`;
-      prev.disabled = i === 0;
-      next.disabled = i === total - 1;
+      // aria-disabled, not disabled: a disabled button drops keyboard focus at the first and last slide.
+      prev.setAttribute('aria-disabled', String(i === 0));
+      next.setAttribute('aria-disabled', String(i === total - 1));
+      words.forEach((item, n) => item.classList.toggle('is-current', n === i));
+      if (!first && live) live.textContent = words[i]?.textContent ?? `Slide ${i + 1} of ${total}`;
     };
     track.addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(update); } }, { passive: true });
-    prev.addEventListener('click', () => go(index() - 1));
-    next.addEventListener('click', () => go(index() + 1));
-    track.addEventListener('keydown', (event) => {
-      if (event.key === 'ArrowRight') { event.preventDefault(); go(index() + 1); }
-      if (event.key === 'ArrowLeft') { event.preventDefault(); go(index() - 1); }
+    prev.addEventListener('click', () => step(-1));
+    next.addEventListener('click', () => step(1));
+
+    // The arrow keys work on the slides and on either arrow button; Home and End work on the slides.
+    root.addEventListener('keydown', (event) => {
+      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      const on = event.target as HTMLElement;
+      const onTrack = on === track;
+      if (!onTrack && on !== prev && on !== next) return;
+      if (event.key === 'ArrowRight') { event.preventDefault(); step(1); }
+      else if (event.key === 'ArrowLeft') { event.preventDefault(); step(-1); }
+      else if (onTrack && event.key === 'Home') { event.preventDefault(); go(0); }
+      else if (onTrack && event.key === 'End') { event.preventDefault(); go(total - 1); }
     });
-    window.addEventListener('resize', update);
+
+    all?.addEventListener('click', () => {
+      const open = root.classList.toggle('cr-all');
+      all.setAttribute('aria-expanded', String(open));
+      all.textContent = (open ? all.dataset.less : all.dataset.more) ?? '';
+    });
+
+    window.addEventListener('resize', () => { shown = -1; update(); });
+    root.classList.add('is-live');
     update();
   });
 </script>

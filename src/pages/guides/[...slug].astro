@@ -16,6 +16,7 @@ const items = selected ? [selected] : guides;
     <header><span>The Systems Lens · Field guides</span>
      <h1>For your next utility meeting</h1>
      <p>Choose a question your team needs to answer. Each three-page guide is free to download and share. No email required.</p>
+     <p class="guide-vs">The <a href="/writing/">essays</a> explain an idea. A guide is the worksheet you take into the meeting. New to the site? <a href="/writing/#start-here">Start here</a>, with a question.</p>
     </header>}
    {items.map(g => (
     <article>
@@ -35,7 +36,7 @@ const items = selected ? [selected] : guides;
 <style>
 .library{width:min(1040px,90%);margin:clamp(38px,6vw,88px) auto;font:16px/1.6 var(--font-body)}
 header{padding-bottom:30px}
-span{font:700 11px/1.6 var(--font-body);text-transform:uppercase;letter-spacing:.12em;color:var(--publication-gold)}
+span{font:700 13px/1.6 var(--font-body);text-transform:uppercase;letter-spacing:.1em;color:var(--gold-ink)}
 h1,h2{font:400 clamp(38px,5.4vw,72px)/1.06 var(--font-display);letter-spacing:-.03em;margin:16px 0;text-wrap:balance}
 h2{font-size:clamp(32px,3.7vw,48px)}
 p{max-width:60ch;color:var(--text-dim);font-size:clamp(16px,1.4vw,19px);margin:18px 0 24px}
@@ -46,6 +47,8 @@ a{color:inherit;text-underline-offset:4px}
 h2 a{text-decoration:none}
 h2 a:hover{text-decoration:underline}
 .download{display:inline-block;padding:13px 21px;background:var(--text);color:var(--bg);font:600 15px/1.5 var(--font-body);text-decoration:none}
-aside{font-size:14px;margin-top:24px}
+aside{font-size:15px;margin-top:24px}
+.guide-vs{font-size:16px;color:var(--text);margin-top:-6px}
+.guide-vs a{font-weight:600;color:var(--accent)}
 @media(max-width:700px){article{display:flex;flex-direction:column-reverse;gap:26px;align-items:start;padding:28px 0}.cover{width:100%;padding:18px;box-sizing:border-box}img{width:154px}header{padding-bottom:0}}
 </style>

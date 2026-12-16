@@ -1,7 +1,6 @@
 ---
 import '../styles/tokens.css';
 import '../styles/notebook-shell.css';
-import { NAV } from '../lib/content.js';
 const {
   title = 'Hardeep Anand',
   active = '/',
@@ -46,7 +45,7 @@ const jsonLd = (Array.isArray(structuredData) ? structuredData : [structuredData
     <link rel="alternate" type="application/feed+json" title="Hardeep Anand" href="/feed.json" />
     {jsonLd.map((record) => <script type="application/ld+json" set:html={JSON.stringify(record)} />)}
     <noscript><style is:inline>
-      @media(max-width:1000px){.ha-nav{position:static;flex-wrap:wrap}.ha-nav .menu-toggle{display:none}.ha-nav .ha-links{display:flex;position:static;flex-wrap:wrap;flex-basis:100%;padding:8px 0;max-height:none;gap:8px 20px;border-bottom:0}.ha-nav .ha-links a{padding:10px 0;min-height:44px;font-size:14px}.ha-nav .ha-links .nav-cta{margin:0;padding:10px 14px}}
+      @media(max-width:1000px){.ha-nav{position:static;flex-wrap:wrap}.ha-nav .menu-toggle{display:none}.ha-nav .ha-links{display:flex;position:static;flex-wrap:wrap;flex-basis:100%;padding:8px 0;max-height:none;gap:8px 20px;border-bottom:0}.ha-nav .ha-links a{padding:10px 0;min-height:44px;font-size:14px}.ha-nav .ha-links .nav-cta{margin:0;padding:10px 14px}.ha-nav .ha-links a small{display:none}}
     </style></noscript>
     <script is:inline>
       // No-flash theme: set the saved theme + any Theme Studio overrides before first paint.
@@ -70,13 +69,12 @@ const jsonLd = (Array.isArray(structuredData) ? structuredData : [structuredData
       <a class="ha-brand publication-brand" href="/" aria-label="The Systems Lens home"><span class="publication-name">The Systems Lens<span class="publication-author">By Hardeep Anand</span></span></a>
       <button class="menu-toggle" aria-expanded="false" aria-controls="main-links">Menu <span aria-hidden="true">+</span></button>
       <div class="ha-links" id="main-links">
-        {NAV.map((n) => (
-          <a href={n.href} aria-current={active === n.href ? 'page' : undefined}>{n.label}</a>
-        ))}
-        <a href="/writing/#start-here">Start here</a>
-        <a href="/writing/#visual-index">Visual index</a>
-        <a href="/guides/">Guides</a>
-        <a href="/work/">Work with me</a>
+        <a class="nav-start" href="/writing/#start-here">Start here<small>New? Pick a question and get one essay.</small></a>
+        <a href="/writing/" aria-current={active === '/writing/' ? 'page' : undefined}>Writing<small>Every essay, newest first.</small></a>
+        <a href="/guides/" aria-current={active === '/guides/' ? 'page' : undefined}>Guides<small>Checklists and worksheets to download.</small></a>
+        <a href="/writing/#visual-index">Visual index<small>Diagrams and carousels.</small></a>
+        <a href="/about/" aria-current={active === '/about/' ? 'page' : undefined}>About</a>
+        <a href="/work/" aria-current={active === '/work/' ? 'page' : undefined}>Work with me</a>
         <a class="nav-cta" href="/follow/">Follow updates <span aria-hidden="true">→</span></a>
       </div>
     </nav>

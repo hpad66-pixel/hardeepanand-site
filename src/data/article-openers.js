@@ -11,8 +11,9 @@ const drop = (x, y, { s = 1, mouth = 'smile', late = false } = {}) =>
   `<path d="M0 -22 C-9 -8 -14 0 -14 8 a14 14 0 0 0 28 0 C14 0 9 -8 0 -22 Z" fill="var(--wl-aquifer)" stroke="${INK}" stroke-width="3"/>` +
   `<circle cx="-5" cy="6" r="1.9" fill="${INK}" stroke="none"/><circle cx="5" cy="6" r="1.9" fill="${INK}" stroke="none"/>` +
   `<path d="${mouth === 'flat' ? 'M-5 14 h10' : 'M-5 12 q5 5 10 0'}" stroke="${INK}" stroke-width="2.2"/></g></g>`;
+// --hs repeats the size for the stylesheet, which draws the smaller labels larger on phones (article-opener.css).
 const hand = (x, y, text, { size = 30, anchor = 'start', rotate = 0, ink = false } = {}) =>
-  `<text class="wl-hand${ink ? ' wl-ink-text' : ''}" x="${x}" y="${y}" font-size="${size}" text-anchor="${anchor}"${rotate ? ` transform="rotate(${rotate} ${x} ${y})"` : ''}>${text}</text>`;
+  `<text class="wl-hand${ink ? ' wl-ink-text' : ''}" x="${x}" y="${y}" font-size="${size}" style="--hs:${size}" text-anchor="${anchor}"${rotate ? ` transform="rotate(${rotate} ${x} ${y})"` : ''}>${text}</text>`;
 const person = (x, ground, { ghost = false } = {}) =>
   `<g stroke="${INK}" stroke-width="3.5"${ghost ? ' stroke-dasharray="5 6" opacity=".55"' : ''}>` +
   `<path d="M${x} ${ground - 60} V${ground - 28} M${x} ${ground - 28} l-10 28 M${x} ${ground - 28} l10 28 M${x} ${ground - 52} l-14 20 M${x} ${ground - 52} l14 20"/>` +
@@ -147,7 +148,7 @@ export const openers = {
       `<path d="M512 204 L518 262 H550 L556 204" fill="var(--wl-glass)" stroke="${INK}" stroke-width="3.5"/><path d="M515 232 L518 260 H550 L553 232 Z" fill="var(--wl-aquifer)" stroke="none"/>` +
       drop(400, 205) +
       `<g transform="translate(400 181)"><path d="M-20 -6 L0 -15 L20 -6 L0 3 Z" fill="${INK}" stroke="${INK}" stroke-width="2.5"/><path d="M20 -6 V8" stroke="var(--wl-gold)" stroke-width="3"/><circle cx="20" cy="10" r="3" fill="var(--wl-gold)" stroke="none"/></g>` +
-      hand(14, 196, 'the actual source', { size: 28 }) +
+      hand(8, 184, 'the actual source', { size: 28 }) +
       hand(176, 132, 'the people who treat it', { size: 28 }) + arrow('M300 142 q14 10 16 30', '316 174', 84) +
       hand(590, 96, 'your kitchen', { size: 28, anchor: 'end' }) + arrow('M546 104 q-6 12 -16 20', '528 126', 140),
   },

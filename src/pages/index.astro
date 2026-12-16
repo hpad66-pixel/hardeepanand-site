@@ -13,6 +13,8 @@ import ReadingRoom from '../components/ReadingRoom.astro';
 import { readingLibrary } from '../lib/reading-library.js';
 import { visualIndex } from '../lib/discovery.js';
 import { selectHomepageStories, visualForPost } from '../lib/homepage.js';
+import { startHere } from '../lib/discovery.js';
+import { guides } from '../lib/guides.js';
 const posts = readingLibrary(true);
 const figures = visualIndex(posts);
 const homepage = selectHomepageStories(posts);
@@ -22,6 +24,9 @@ const leadVisual = visualForPost(lead, figures);
 const leadDrawing = lead && !leadVisual.image ? openers[lead.slug] : null;
 const supportingStories = homepage.supporting.map((post) => ({ post, visual: visualForPost(post, figures) }));
 const evergreenStory = homepage.evergreen ? { post: homepage.evergreen, visual: visualForPost(homepage.evergreen, figures) } : null;
+// The three ways in, counted from what is really published.
+const numberWord = (n) => ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve'][n] ?? String(n);
+const questionCount = startHere(posts).length;
 const structuredData = [
   {
     '@context': 'https://schema.org',
@@ -51,13 +56,43 @@ const structuredData = [
         <p class="lens-eyebrow"><span></span> WATER &middot; INTELLIGENCE &middot; HUMAN POSSIBILITY</p>
         <h1>The Systems Lens</h1>
         <p class="lens-thesis">I make invisible<br/>systems <em>legible.</em></p>
-        <p class="lens-deck">A river. A utility. A life in motion.<br/>Nothing works in isolation. When we see the connections, we can find a better way forward.</p>
+        <dl class="lens-promise">
+          <div class="lens-promise-who"><dt>Who it&rsquo;s for</dt><dd>The people who run, fund and oversee water and public infrastructure. And anyone curious about what a city runs on.</dd></div>
+          <div class="lens-promise-what"><dt>What you get</dt><dd>Essays in plain language that end with something you can take with you. Plus free field guides for your team.</dd></div>
+        </dl>
         <p class="lens-handnote">No engineering degree needed. Follow the water.</p>
-        <div class="lens-opening-actions"><a class="lens-primary" href="#essays">Explore the writing <span aria-hidden="true">&#8595;</span></a><a href="/#newsletter">Join the conversation <span aria-hidden="true">&#8599;</span></a></div>
+        <div class="lens-opening-actions"><a class="lens-primary" href="/writing/#start-here">New here? Start here <span aria-hidden="true">&#8594;</span></a><a class="lens-second" href="#essays">See all the writing <span aria-hidden="true">&#8595;</span></a></div>
         <a class="lens-meet" href="/about/"><img src="/portrait.jpg" width="64" height="64" alt="Hardeep Anand"/><span><strong>Meet Hardeep</strong><small>Engineer. Operator. Lifelong learner.</small></span><span aria-hidden="true">&#8599;</span></a>
       </div>
       <WaterLens />
     </header>
+    <section class="ways-in notebook-width" aria-labelledby="ways-in-title">
+      <div class="ways-in-head">
+        <p class="hand">new here?</p>
+        <h2 id="ways-in-title">Three ways in.</h2>
+        <p>Each does a different job. If you only pick one, pick the first.</p>
+      </div>
+      <ol class="ways-in-list">
+        <li><a class="way way-first" href="/writing/#start-here">
+          <span class="way-tag">Begin here</span>
+          <strong>Start here</strong>
+          <span class="way-what">{numberWord(questionCount)} questions to choose from. Pick the one closest to yours and get one essay to begin with.</span>
+          <span class="way-go">Pick a question <span aria-hidden="true">&#8594;</span></span>
+        </a></li>
+        <li><a class="way" href="/writing/">
+          <span class="way-tag">The whole shelf</span>
+          <strong>Writing</strong>
+          <span class="way-what">Every essay, newest first. Search by a word or filter by topic.</span>
+          <span class="way-go">See all {posts.length} essays <span aria-hidden="true">&#8594;</span></span>
+        </a></li>
+        <li><a class="way" href="/guides/">
+          <span class="way-tag">To use at work</span>
+          <strong>Guides</strong>
+          <span class="way-what">Checklists and worksheets to download and bring to a meeting. Free, and no email needed.</span>
+          <span class="way-go">Get the {guides.length === 1 ? 'guide' : `${numberWord(guides.length).toLowerCase()} guides`} <span aria-hidden="true">&#8594;</span></span>
+        </a></li>
+      </ol>
+    </section>
     {lead && <section class="notebook-latest notebook-width" aria-labelledby="latest-title">
       <div class="notebook-latest-head">
         <div>
