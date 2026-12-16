@@ -15,7 +15,6 @@ const icons = {
   print: '<path d="M7 8V3h10v5M7 17H4V9h16v8h-3"/><path d="M7 14h10v7H7zM17 11h.01"/>',
   linkedin: '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7 10v7m0-10v.01M11 17v-7m0 3c0-4 6-4 6 0v4"/>',
   facebook: '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M15.5 8H14a1.5 1.5 0 0 0-1.5 1.5V21M10 13h5"/>',
-  instagram: '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.2 6.8h.01"/>',
   link: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
   google: '<path d="M18.4 6.6A8.5 8.5 0 1 0 20.5 12H12"/>',
   mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/>',
@@ -32,7 +31,6 @@ const svg = (name, size = 20) => `<svg width="${size}" height="${size}" viewBox=
     <span class="engage-label">Share</span>
     <a class="engage-btn engage-icon" href={shareLinkedIn} target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn" title="Share on LinkedIn"><Fragment set:html={svg('linkedin')} /><span>LinkedIn</span></a>
     <a class="engage-btn engage-icon" href={shareFacebook} target="_blank" rel="noopener noreferrer" aria-label="Share on Facebook" title="Share on Facebook"><Fragment set:html={svg('facebook')} /><span>Facebook</span></a>
-    <button type="button" class="engage-btn engage-icon" data-share-instagram aria-label="Share on Instagram" title="Share on Instagram"><Fragment set:html={svg('instagram')} /><span>Instagram</span></button>
     <button type="button" class="engage-btn engage-icon" data-copy-link aria-label="Copy link" title="Copy link"><Fragment set:html={svg('link')} /><span>Copy link</span></button>
     <button type="button" class="engage-btn engage-icon" data-print-article aria-label="Print this article" title="Print this article"><Fragment set:html={svg('print')} /><span>Print</span></button>
   </div>
@@ -44,7 +42,6 @@ const svg = (name, size = 20) => `<svg width="${size}" height="${size}" viewBox=
       <div class="engage-menu" data-share-menu hidden>
         <a href={shareLinkedIn} target="_blank" rel="noopener noreferrer"><Fragment set:html={svg('linkedin', 18)} />LinkedIn</a>
         <a href={shareFacebook} target="_blank" rel="noopener noreferrer"><Fragment set:html={svg('facebook', 18)} />Facebook</a>
-        <button type="button" data-share-instagram><Fragment set:html={svg('instagram', 18)} />Instagram</button>
         <button type="button" data-copy-link><Fragment set:html={svg('link', 18)} />Copy link</button>
       </div>
     </div>
@@ -61,7 +58,6 @@ const svg = (name, size = 20) => `<svg width="${size}" height="${size}" viewBox=
       <button type="button" class="engage-btn engage-clap engage-primary" data-clap aria-label="Clap for this article"><Fragment set:html={svg('clap', 22)} /><span>Clap</span><span class="engage-count" data-clap-count aria-live="polite"></span></button>
       <a class="engage-btn" href={shareLinkedIn} target="_blank" rel="noopener noreferrer"><Fragment set:html={svg('linkedin')} /><span>LinkedIn</span></a>
       <a class="engage-btn" href={shareFacebook} target="_blank" rel="noopener noreferrer"><Fragment set:html={svg('facebook')} /><span>Facebook</span></a>
-      <button type="button" class="engage-btn" data-share-instagram><Fragment set:html={svg('instagram')} /><span>Instagram</span></button>
       <button type="button" class="engage-btn" data-copy-link><Fragment set:html={svg('link')} /><span>Copy link</span></button>
       <button type="button" class="engage-btn" data-print-article><Fragment set:html={svg('print')} /><span>Print</span></button>
     </div>
@@ -285,11 +281,6 @@ const svg = (name, size = 20) => `<svg width="${size}" height="${size}" viewBox=
       catch { window.prompt('Copy this link', url); }
     };
     document.querySelectorAll<HTMLElement>('[data-copy-link]').forEach(el => el.addEventListener('click', () => copy('Link copied.')));
-    document.querySelectorAll<HTMLElement>('[data-share-instagram]').forEach(el => el.addEventListener('click', async () => {
-      // Instagram has no web share link. Phones get the system share sheet; computers get the link to paste.
-      if (navigator.share && matchMedia('(pointer:coarse)').matches) { try { await navigator.share({ title, url }); } catch { /* closed by the reader */ } }
-      else copy('Link copied. Paste it into your Instagram story or message.');
-    }));
     document.querySelectorAll<HTMLElement>('[data-print-article]').forEach(el => el.addEventListener('click', () => {
       document.body.classList.add('print-article');
       window.addEventListener('afterprint', () => document.body.classList.remove('print-article'), { once: true });
