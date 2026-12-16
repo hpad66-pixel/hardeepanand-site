@@ -22,7 +22,7 @@ for (const width of [1920,1440,1024,820,650,390,320]) {
   });
   results.push(row);
   assert.equal(row.banner,false);
-  assert.match(row.statement,/I make invisible\s*systems legible\./);
+  assert.match(row.statement,/We make invisible\s*systems legible\./);
   assert.ok(row.documentWidth<=width);
   assert.equal(row.navOverflow,false);
   assert.equal(row.background,'rgb(245, 243, 237)');
