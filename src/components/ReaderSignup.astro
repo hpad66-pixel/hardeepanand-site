@@ -7,48 +7,11 @@
   <a href="/writing/">Read past essays →</a>
  </div>
  <div class="reader-invitation-form">
-  <form action="/api/subscriptions" method="post" data-signup-form>
-   <label for="newsletter-name">Your name</label>
-   <input id="newsletter-name" name="name" type="text" autocomplete="name" maxlength="100" required/>
-   <label for="newsletter-email">Your email</label>
-   <input id="newsletter-email" name="email" type="email" autocomplete="email" maxlength="254" required/>
-   <label class="reader-trap" aria-hidden="true">Website<input name="website" type="text" tabindex="-1" autocomplete="off"/></label>
-   <label class="reader-permission"><input type="checkbox" name="consent" required/><span>I agree to receive The Systems Lens by email and to have APAS store my name and email for this newsletter.</span></label>
-   <button type="submit" disabled>Subscribe <span aria-hidden="true">→</span></button>
-   <p class="reader-form-status" role="status"></p>
-  </form>
-  <noscript>Enable JavaScript to subscribe online.</noscript>
-  <p class="reader-fine">For help or to unsubscribe, <a href="mailto:hardeep@apas.ai?subject=Newsletter%20request">email Hardeep</a>.</p>
+<div data-eden-signup="3dec1d69-bb6a-40cf-a90b-e11311908a97"></div>
+<script src="https://api.eden.so/embed/signup.js" async></script>
+<p class="reader-fine">For help or to unsubscribe, <a href="mailto:hardeep@apas.ai?subject=Newsletter%20request">email Hardeep</a>.</p>
  </div>
 </section>
-<script>
- const form = document.querySelector<HTMLFormElement>('[data-signup-form]')!;
- const button = form.querySelector('button')!;
- const status = form.querySelector<HTMLElement>('[role=status]')!;
- let id = crypto.randomUUID();
- form.addEventListener('input', () => { id = crypto.randomUUID(); });
- form.addEventListener('submit', async event => {
-   event.preventDefault();
-   if (button.disabled) return;
-   button.disabled = true;
-   const fields = new FormData(form);
-   const body = JSON.stringify({ ...Object.fromEntries(fields), consent: fields.has('consent'),
-     id, newsletter: 'systems-lens-v1', articlePath: location.pathname.replace(/\/?$/, '/') });
-   status.textContent = 'Saving your subscription…';
-   try {
-     const res = await fetch(form.action, {method:'POST',headers:{'Content-Type':'application/json'},body});
-     const data = await res.json();
-     if (!res.ok || !data.pending) throw new Error(data.error || 'Please retry.');
-     form.reset();
-     button.textContent = 'Request received';
-     status.textContent = 'If you’re new, look for a confirmation email from hardeep@apas.ai. Open the link and confirm to finish signing up.';
-   } catch {
-     status.textContent = 'We could not confirm your signup. Please try again or email Hardeep below.';
-     button.disabled = false;
-   }
- });
- button.disabled = false;
-</script>
 <style>
 .reader-invitation .reader-invitation-form label,.reader-invitation .reader-invitation-form p{font-size:14px}
 
