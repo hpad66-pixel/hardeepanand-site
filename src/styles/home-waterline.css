@@ -182,3 +182,38 @@
   .latest-drawing .wl-hand{font-size:max(calc(var(--hs,30) * 1px),34px)}
 }
 
+
+/* The opening line is sized to the room it has, so its first line always stays whole and
+   the headline stays on two lines at every width. There is room for a first line as wide
+   as "We make invisible". */
+@media(min-width:651px){
+  .notebook-home .lens-opening-copy{container-type:inline-size}
+  .notebook-home.wl-scope .lens-thesis{font-size:min(clamp(52px,5.7vw,82px),13.8cqi)}
+}
+@media(max-width:650px){
+  .notebook-home.wl-scope .lens-thesis{font-size:min(clamp(38px,12.2vw,80px),calc((100vw - 48px) / 7.25))}
+}
+
+/* Phones and narrower screens: a slimmer pipe runs down the left edge of the page, so the
+   water follows the reader there too. The numbered badges stay in the page and turn gold
+   as the water reaches them. (The script reads --wl-slim to pick this version.) */
+@media(max-width:600px){
+  /* A little more room on the left, so the words do not sit against the pipe. */
+  .notebook-home .notebook-width{width:calc(100% - 46px);margin-left:26px;margin-right:20px}
+  .notebook-home.wl-scope .reading-room{padding-left:26px}
+}
+@media(min-width:601px) and (max-width:750px){
+  /* In this range the reading room sat closer to the edge than the sections around it. */
+  .notebook-home.wl-scope .reading-room{padding-inline:40px}
+}
+@media(max-width:1279px){
+  .waterline{display:block;position:absolute;top:0;left:0;pointer-events:none;z-index:2;overflow:visible;--wl-slim:1}
+  .has-waterline .wl-stub{display:none}
+  .has-waterline .water-stop b{display:grid;transition:background-color .35s ease}
+  .has-waterline .water-stop.is-wet b{background:var(--wl-gold)}
+  .waterline .wl-case{stroke-width:calc(var(--wl-pipe,14) * 1px)}
+  .waterline .wl-empty,.waterline .wl-fill{stroke-width:calc(var(--wl-pipe,14) * .64px)}
+  .waterline .wl-flow{stroke-width:max(2.2px,calc(var(--wl-pipe,14) * .135px));stroke-dasharray:3 20}
+  .waterline .wl-tick,.waterline circle{stroke-width:3}
+  .waterline .wl-collar{stroke:var(--wl-ink);stroke-width:5;stroke-linecap:round}
+}
