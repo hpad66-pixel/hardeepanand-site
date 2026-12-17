@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
-test('390px Back restores topic results, nine diagrams, search, and scroll',{
+test('390px Back restores topic results, expanded diagrams, search, and scroll',{
  skip:!process.env.DISCOVERY_BASE_URL||!process.env.PLAYWRIGHT_MODULE,
 },async()=>{
  const {chromium}=await import(process.env.PLAYWRIGHT_MODULE);
@@ -19,20 +19,24 @@ test('390px Back restores topic results, nine diagrams, search, and scroll',{
   assert.equal(await page.locator(visible).count(),2);
   await page.locator('[data-room-reset]').click();
   await page.locator('[data-room-view="visual-index"]').click();
+  const total=await page.locator('[data-discovery-entry][data-view="visual-index"]').count();
+  assert.ok(total>=9);
+  const expanded=Math.min(total,12);
+  assert.equal(await page.locator(visible).count(),6);
   await page.locator('[data-room-more]').click();
-  assert.equal(await page.locator(visible).count(),9);
+  assert.equal(await page.locator(visible).count(),expanded);
   const ninth=page.locator(`${visible} h4 a`).nth(8);
   await ninth.scrollIntoViewIfNeeded();
   const before=await page.evaluate(()=>window.scrollY);
   await ninth.click();
   await page.goBack();
-  await page.waitForFunction(()=>[...document.querySelectorAll('[data-discovery-entry]')].filter(e=>!e.hidden&&e.offsetParent!==null).length===9);
+  await page.waitForFunction(expected=>[...document.querySelectorAll('[data-discovery-entry]')].filter(e=>!e.hidden&&e.offsetParent!==null).length===expected,expanded);
   await page.waitForFunction(y=>Math.abs(window.scrollY-y)<5,before);
   assert.equal(await page.locator('[data-room-view="visual-index"]').getAttribute('aria-selected'),'true');
-  assert.equal(await page.locator(visible).count(),9);
-  assert.equal(await page.locator('[data-room-more]').isVisible(),false);
+  assert.equal(await page.locator(visible).count(),expanded);
+  assert.equal(await page.locator('[data-room-more]').isVisible(),total>expanded);
   await page.reload();
-  await page.waitForFunction(()=>[...document.querySelectorAll('[data-discovery-entry]')].filter(e=>!e.hidden&&e.offsetParent!==null).length===9);
+  await page.waitForFunction(expected=>[...document.querySelectorAll('[data-discovery-entry]')].filter(e=>!e.hidden&&e.offsetParent!==null).length===expected,expanded);
   await page.goto(`${base}/writing/?view=all`);
   await page.locator('[data-room-search]').fill('governance');
   const matched=await page.locator(visible).count();
@@ -42,7 +46,7 @@ test('390px Back restores topic results, nine diagrams, search, and scroll',{
   assert.equal(await page.locator(visible).count(),matched);
   await page.evaluate(()=>window.dispatchEvent(new PageTransitionEvent('pageshow',{persisted:true})));
   assert.equal(await page.locator(visible).count(),matched);
-  console.log(JSON.stringify({width:390,topicBack:2,visualBack:9,scrollBefore:before,searchBack:matched}));
+  console.log(JSON.stringify({width:390,topicBack:2,visualBack:expanded,scrollBefore:before,searchBack:matched}));
   await page.evaluate(()=>localStorage.setItem('ha-theme','obsidian'));
   await page.reload();
   await page.waitForFunction(()=>document.documentElement.dataset.theme==='obsidian');
