@@ -63,7 +63,7 @@ const structuredData = articleSchema({ title: post.title, description, path: `wr
       <h1>{post.title}</h1>
       {post.subtitle && <p class="post-subtitle">{post.subtitle}</p>}
       <p class="post-byline">
-        <span class="av">HA</span>
+        <span class="av"><img src="/portrait-author.jpg" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:inherit" /></span>
         <span>{byline} · <time datetime={post.date}>{post.date}</time> · {readMin} min read</span>
         {!isProd && post.status !== 'PUBLISHED' && <span class="ribbon">{post.status}</span>}
       </p>
