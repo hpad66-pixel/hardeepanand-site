@@ -2,8 +2,9 @@
 // The pipe that leaves the home page drawing and runs down the left edge of
 // the page, past each numbered stop, to the tap above the sign-up form.
 // It is drawn by script from where things really sit, so it follows the layout.
-// On screens too narrow for a side rail it stays hidden and the stops carry
-// their own numbers.
+// Wide screens have a side rail with the stop numbers on it. Phones and narrower
+// screens get a slimmer pipe in the page's left margin, and the stops keep
+// their own numbered badges, which turn gold as the water reaches them.
 ---
 <svg class="waterline" aria-hidden="true" focusable="false" data-waterline>
   <defs>
@@ -92,15 +93,34 @@
       line.setAttribute('height', String(frame.height));
       mask.setAttribute('width', String(frame.width));
       mask.setAttribute('height', String(frame.height));
-      const bend = 22;
+      const slim = getComputedStyle(line).getPropertyValue('--wl-slim').trim() === '1';
+      const stacked = getComputedStyle(copy).display === 'contents';   // phones: the drawing sits under the headline
       const x0 = s.left + 3;                               // where the main leaves the drawing
       const y0 = s.top + s.height * 300 / 572;
-      const gap = Math.round((c.right + s.left) / 2);      // down between the words and the drawing
-      const under = Math.round(h.bottom - 24);             // across, under the opening
-      const rail = Math.round(w.left - 46);                // down the left edge of the page
+      // The slim pipe is as thick as the margin allows, and never thicker than the pipe in the drawing.
+      // Its margin is the narrowest one any part of the page leaves on the left, so it never sits on the words.
+      const edges = slim ? [...root.querySelectorAll('.notebook-width, .reading-room')].map((el) => box(el).left + (parseFloat(getComputedStyle(el).paddingLeft) || 0)) : [];
+      const margin = Math.min(w.left, s.left, ...edges);
+      const pipe = slim ? Math.round(Math.max(11, Math.min(26, margin * 0.5, 26 * s.width / 480))) : 26;
+      if (slim) line.style.setProperty('--wl-pipe', String(pipe)); else line.style.removeProperty('--wl-pipe');
+      const rail = slim
+        ? Math.round(Math.max(pipe / 2 + 2, margin * 0.38))  // in the page's left margin
+        : Math.round(w.left - 46);                         // down the left edge of the page
       const xEnd = t.left + 2;                             // into the tap
       const yEnd = t.top + t.height * 36 / 150;
-      const d = `M${x0} ${y0}H${gap + bend}Q${gap} ${y0} ${gap} ${y0 + bend}V${under - bend}Q${gap} ${under} ${gap - bend} ${under}H${rail + bend}Q${rail} ${under} ${rail} ${under + bend}V${yEnd - bend}Q${rail} ${yEnd} ${rail + bend} ${yEnd}H${xEnd}`;
+      const turn = (room) => Math.max(4, Math.min(slim ? Math.max(10, pipe) : 22, room));
+      const last = turn(xEnd - rail - 1);
+      let d;
+      if (stacked) {
+        // Straight out of the drawing's left side, then down the margin.
+        const first = turn(x0 - rail - 1);
+        d = `M${x0} ${y0}H${rail + first}Q${rail} ${y0} ${rail} ${y0 + first}V${yEnd - last}Q${rail} ${yEnd} ${rail + last} ${yEnd}H${xEnd}`;
+      } else {
+        const bend = slim ? Math.max(10, pipe) : 22;
+        const gap = Math.round((c.right + s.left) / 2);    // down between the words and the drawing
+        const under = Math.round(h.bottom - 24);           // across, under the opening
+        d = `M${x0} ${y0}H${gap + bend}Q${gap} ${y0} ${gap} ${y0 + bend}V${under - bend}Q${gap} ${under} ${gap - bend} ${under}H${rail + bend}Q${rail} ${under} ${rail} ${under + bend}V${yEnd - last}Q${rail} ${yEnd} ${rail + last} ${yEnd}H${xEnd}`;
+      }
       for (const path of paths) path.setAttribute('d', d);
       total = fill.getTotalLength();
       fill.style.strokeDasharray = `${total} ${total}`;
@@ -111,16 +131,27 @@
         const k = box(chip);
         const y = k.top + k.height / 2;
         const mark = make('g', {});
-        mark.append(
-          make('path', { class: 'wl-tick', d: `M${rail + 15} ${y}H${Math.max(rail + 24, k.left - 10)}` }),
-          make('circle', { cx: rail, cy: y, r: 16 }),
-        );
-        const number = make('text', { x: rail, y });
-        number.textContent = String(index + 1);
-        mark.append(number);
+        if (slim) {
+          // A small joint on the pipe, level with the stop's own numbered badge.
+          const joint = Math.round(pipe * 0.62 * 10) / 10;
+          mark.append(
+            make('path', { class: 'wl-tick', d: `M${rail + joint} ${y}H${Math.max(rail + joint + 2, k.left - 3)}` }),
+            make('circle', { cx: rail, cy: y, r: joint }),
+          );
+        } else {
+          mark.append(
+            make('path', { class: 'wl-tick', d: `M${rail + 15} ${y}H${Math.max(rail + 24, k.left - 10)}` }),
+            make('circle', { cx: rail, cy: y, r: 16 }),
+          );
+          const number = make('text', { x: rail, y });
+          number.textContent = String(index + 1);
+          mark.append(number);
+        }
         stopLayer.append(mark);
         return { y, mark, chip };
       });
+      // Where the slim pipe meets the tap's thicker inlet, a collar covers the step.
+      if (slim) stopLayer.append(make('path', { class: 'wl-collar', d: `M${xEnd} ${yEnd - t.height * 15 / 150}V${yEnd + t.height * 15 / 150}` }));
       update();
     };
 

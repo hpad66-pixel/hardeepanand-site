@@ -73,3 +73,29 @@ test('the carousel has large arrows that keep keyboard focus, the slide words as
   const outsideHoverBlocks = css.replace(/@media\(hover:hover\)\{(?:[^{}]*\{[^{}]*\})+\}/g, '');
   assert.doesNotMatch(outsideHoverBlocks, /:hover/);
 });
+
+test('the opening line does not say "I", and is sized to stay on two lines', () => {
+  assert.match(home, /<p class="lens-thesis">[^<]+<br\/>systems <em>legible\.<\/em><\/p>/);
+  assert.doesNotMatch(home, /I make invisible/);
+  const css = read('src/styles/home-waterline.css');
+  assert.match(css, /\.notebook-home \.lens-opening-copy\{container-type:inline-size\}/);
+  assert.match(css, /\.lens-thesis\{font-size:min\(clamp\(52px,5\.7vw,82px\),13\.8cqi\)\}/);
+  assert.match(css, /\.lens-thesis\{font-size:min\(clamp\(38px,12\.2vw,80px\),calc\(\(100vw - 48px\) \/ 7\.25\)\)\}/);
+});
+
+test('the scrolling pipe is drawn on phones and narrower screens too, in a slim version', () => {
+  const css = read('src/styles/home-waterline.css');
+  const line = read('src/components/WaterLine.astro');
+  // shown below the wide-screen cut-off, flagged as the slim version, and never in the way of a tap
+  assert.match(css, /@media\(max-width:1279px\)\{\s*\.waterline\{display:block;[^}]*pointer-events:none;[^}]*--wl-slim:1\}/);
+  assert.match(css, /@media\(min-width:1280px\)\{\.waterline\{display:block;/);
+  // the stops keep their numbered badges there, and those turn gold when the water arrives
+  assert.match(css, /\.has-waterline \.water-stop b\{display:grid/);
+  assert.match(css, /\.has-waterline \.water-stop\.is-wet b\{background:var\(--wl-gold\)\}/);
+  // phones leave a little more room on the left for it
+  assert.match(css, /@media\(max-width:600px\)\{[^@]*\.notebook-home \.notebook-width\{width:calc\(100% - 46px\);margin-left:26px;margin-right:20px\}/);
+  // the script picks the slim version from the stylesheet and keeps it clear of every section's words
+  assert.match(line, /getPropertyValue\('--wl-slim'\)/);
+  assert.match(line, /querySelectorAll\('\.notebook-width, \.reading-room'\)/);
+  assert.match(line, /display === 'contents'/);
+});
