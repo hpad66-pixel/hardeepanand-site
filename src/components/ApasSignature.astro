@@ -45,45 +45,13 @@ const inquiry = `mailto:hardeep@apas.ai?subject=${encodeURIComponent(subject)}&b
     <div class="apas-note">
       <span class="apas-note-icon" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 7h22v16H13l-6 5v-5H5z"/><path d="M10 12h12M10 17h8"/></svg></span>
       <h3>{governance ? "What can we strengthen together?" : academy ? "What would you like to learn?" : knowledgeAccess ? "Where is judgment arriving too late?" : "What’s on your mind?"}</h3><p>{governance ? "Tell us what your team wants to make possible. We can scope the practical work and learning together." : academy ? "You don’t need a finished plan. Tell us about your experience, what you want to do next, and where you need a little guidance." : knowledgeAccess ? "Bring one recurring decision, the people who carry the context, and the records that never seem to be in the same place." : "A question, a stuck decision, or an idea worth exploring. Start with a short note."}</p>
-      <p class="apas-contact-fallback">Send a note by email. Include what you’d like to explore, and we can take it from there.</p>
-      <form class="apas-contact-form" hidden data-article-path={`/${path}/`}>
-        <div class="apas-field-pair"><label>Your name<input name="name" autocomplete="name" maxlength="100" required placeholder="Full name" /></label><label>{academy ? "Your email" : "Work email"}<input name="email" type="email" autocomplete="email" maxlength="254" required placeholder={academy ? "you@example.com" : "you@organization.com"} /></label></div>
-        <label><span>Organization <span class="apas-optional">optional</span></span><input name="company" autocomplete="organization" maxlength="150" placeholder="Where you work" /></label>
-        <label>Your note<textarea name="message" rows="4" maxlength="4000" required placeholder={governance ? "Our team wants to… We need support with…" : academy ? "My background is… I’d like to learn how to…" : knowledgeAccess ? "The decision is… The knowledge is currently held by… The risk is…" : "What decision are you trying to make, and what’s getting in the way?"}></textarea></label>
-        <label class="apas-trap" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off" /></label>
-        <label class="apas-consent"><input type="checkbox" name="consent" required /><span>APAS may store this note and my contact details to respond to my inquiry.</span></label>
-        <button type="submit" disabled>Send your note <span aria-hidden="true">↗</span></button>
-        <p class="apas-form-status" role="status" aria-live="polite">Your note is private. APAS will use your details to respond.</p>
-      </form>
-      <a class="apas-email" href={inquiry}>Email your note ↗</a>
+      <p class="apas-contact-fallback">Continue to the inquiry form and mention the article or topic. Your email also joins The Systems Lens mailing list; you can unsubscribe at any time.</p>
+      <a class="apas-inquiry-link" href="https://connect.hardeepanand.com/form/form-2">Send your note ↗</a>
+<a class="apas-email" href={inquiry}>Email your note ↗</a>
     </div>
   </div>
   <div class="apas-foot"><span>{academy ? "Stay curious. Build on what you know." : knowledgeAccess ? "Useful knowledge should reach the next decision." : "One conversation. A clearer next step."}</span><a href="https://apas.ai/">Explore APAS.ai ↗</a></div>
 </aside>
-<script>
- document.querySelectorAll<HTMLFormElement>('.apas-contact-form').forEach(async form=>{
-  const button=form.querySelector<HTMLButtonElement>('button')!;
-  const status=form.querySelector<HTMLElement>('.apas-form-status')!;
-  let submissionId:string|undefined;
-  form.addEventListener('input',()=>{submissionId=undefined;});
-  const fallback=form.parentElement!.querySelector<HTMLElement>('.apas-contact-fallback')!;
-  const email=form.parentElement!.querySelector<HTMLAnchorElement>('.apas-email')!;
-  try{
-   const r=await fetch('/api/inquiries',{redirect:'error',signal:AbortSignal.timeout(8000)});
-   const data=await r.json();if(!r.ok||data.ready!==true)return;
-   button.disabled=false;form.hidden=false;fallback.hidden=true;email.textContent='Prefer email? hardeep@apas.ai ↗';
-  }catch{return;}
-  form.addEventListener('submit',async event=>{
-   event.preventDefault();if(!form.reportValidity())return;
-   button.disabled=true;status.textContent='Sending your note…';submissionId??=crypto.randomUUID();
-   const data=new FormData(form);
-   try{const response=await fetch('/api/inquiries',{method:'POST',redirect:'error',signal:AbortSignal.timeout(20000),headers:{'Content-Type':'application/json'},body:JSON.stringify({id:submissionId,name:data.get('name'),email:data.get('email'),company:data.get('company'),message:data.get('message'),website:data.get('website'),consent:data.get('consent')==='on',articlePath:form.dataset.articlePath})});
-    const result=await response.json();if(!response.ok||!result.accepted)throw new Error(result.error||'Delivery was not confirmed. Please try again.');
-    form.reset();submissionId=undefined;status.textContent='Thank you. Your note has reached APAS for review and follow-up.';
-   }catch(error){status.textContent=error instanceof Error?error.message:'Unable to confirm delivery. Please try again or use the email link.';}finally{button.disabled=false;}
-  });
- });
-</script>
 <style>
 .apas-signature{--contact-blue:#174bc5;margin:72px auto 0;padding:32px 0 0;border-top:1px solid var(--line);color:var(--text);scroll-margin-top:120px}
 [data-theme='obsidian'] .apas-signature{--contact-blue:#91b3ff}
@@ -121,4 +89,5 @@ const inquiry = `mailto:hardeep@apas.ai?subject=${encodeURIComponent(subject)}&b
 .apas-offer li>span,.apas-person span,.apas-foot{font-size:13px}
 .apas-offer strong,.apas-offer li p{font-size:15px}
 .apas-email{font-size:14px}
+.apas-inquiry-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border:1px solid var(--contact-blue);border-radius:3px;background:var(--contact-blue);color:var(--bg);font:500 14px/1.5 var(--font-body);text-decoration:none}.apas-inquiry-link:hover{opacity:.88}.apas-inquiry-link:focus-visible{outline:2px solid var(--contact-blue);outline-offset:3px}
 </style>
