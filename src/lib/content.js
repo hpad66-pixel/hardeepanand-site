@@ -143,6 +143,7 @@ export function readArticles(subdirs) {
         credit: data.credit || '',
         substackUrl: data.substack_url || data.substack || '',
         image: data.og_image || '',
+        byline: data.byline || '',
         body,
       });
     }
