@@ -15,7 +15,7 @@ const items = selected ? [selected] : guides;
    {selected ? <a href="/guides/">← All field guides</a> :
     <header><span>The Systems Lens · Field guides</span>
      <h1>For your next utility meeting</h1>
-     <p>Choose a question your team needs to answer. Each three-page guide is free to download and share. No email required.</p>
+     <p>Choose a question your team needs to answer. Each guide is free to download and share. No email required.</p>
      <p class="guide-vs">The <a href="/writing/">essays</a> explain an idea. A guide is the worksheet you take into the meeting. New to the site? <a href="/writing/#start-here">Start here</a>, with a question.</p>
     </header>}
    {items.map(g => (
@@ -26,6 +26,7 @@ const items = selected ? [selected] : guides;
        {selected ? <h1>{g.title}</h1> : <h2><a href={'/guides/'+g.slug+'/'}>{g.title}</a></h2>}
        <p>{g.intro}</p>
        <a class="download" href={'/guides/'+g.file} download>Download PDF ↓</a>
+       {g.example && <a class="example" href={'/guides/'+g.example} download>See a worked example ↓</a>}
        <aside>Related essay · <a href={'/writing/'+g.essay+'/'}>{g.reading}</a></aside>
       </div>
     </article>
@@ -46,6 +47,7 @@ img{display:block;width:100%;box-shadow:0 8px 15px #15161724}
 a{color:inherit;text-underline-offset:4px}
 h2 a{text-decoration:none}
 h2 a:hover{text-decoration:underline}
+.example{display:inline-block;margin-left:18px;font:600 15px/1.5 var(--font-body)}
 .download{display:inline-block;padding:13px 21px;background:var(--text);color:var(--bg);font:600 15px/1.5 var(--font-body);text-decoration:none}
 aside{font-size:15px;margin-top:24px}
 .guide-vs{font-size:16px;color:var(--text);margin-top:-6px}
