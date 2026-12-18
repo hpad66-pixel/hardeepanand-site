@@ -142,6 +142,8 @@ export function readArticles(subdirs) {
         coauthors: data.coauthors || '',
         credit: data.credit || '',
         substackUrl: data.substack_url || data.substack || '',
+        image: data.og_image || '',
+        byline: data.byline || '',
         body,
       });
     }

@@ -19,5 +19,13 @@ export const guides = [
     intro: 'Bring one resilience commitment to your next board meeting. Use the worksheet to connect what the utility promises, what it tracks and what evidence the board can review.',
     file: 'STOOL-resilience-execution-stool-guide.pdf',
     essay: 'vital-signs', reading: 'Your Capital Plan Needs a Glucose Monitor'
+  },
+  {
+    slug: 'shoebox', title: 'The Shoebox Test Field Guide',
+    detail: '12 statements · 90 minutes · 90-day plan',
+    intro: 'Take one question your director asked this year and score it on four tests: find it, trust it, connect it, decide with it. The first test that stalls is your work plan. Fill it in on screen or print it.',
+    file: 'SHOEBOX-shoebox-test-field-guide.pdf',
+    example: 'SHOEBOX-shoebox-test-worked-example.pdf',
+    essay: 'data-rich-information-poor', reading: 'We Have All the Data and None of the Answers'
   }
 ];

@@ -10,6 +10,7 @@ const editorial = {
  'there-is-no-away': { topic:'Water & systems', visual:'loop', takeaway:'Start with one material stream and one decision you can change.' },
  'head-in-the-clouds-is-not-an-insult': { topic:'Ideas & practice', visual:'clouds', takeaway:'Use discomfort to test whether vision is becoming useful work.', summary:'A personal Systems Lens essay on disruption, comfort, AI adaptation, and the discipline of bringing vision back to the ground.' },
  'vital-signs': { topic:'Water & systems', visual:'curve', takeaway:'Follow the operating curve before and after the investment.', summary:'A capital plan tells us what we spent. The operating curve helps us ask what changed for the system.' },
+ 'data-rich-information-poor': { topic:'AI & governance', visual:'connections', takeaway:'Run one real question through four tests: find it, trust it, connect it, decide with it.', summary:'Every piece of the answer is already in the building, in systems that have never met.' },
  'data-governance': { topic:'AI & governance', visual:'connections', takeaway:'Give each critical record an identity, an owner, and a traceable history.', summary:'From knowledge held by a few people to evidence the whole utility can find, understand, and use.' },
  'fifty-steps-back': { topic:'AI & governance', visual:'steps', takeaway:'Choose one decision. Understand its data before introducing AI.', summary:'A practical case for understanding the foundations before accelerating—and making every step forward count.' },
  'adapt-dont-pivot': { topic:'Life & learning', visual:'weave', takeaway:'Weave your experience and new tools into one useful workflow.', summary:'Our experience comes with us. Continuous learning helps us put it to work in new ways.' },
@@ -21,7 +22,7 @@ export function readingLibrary(prod = false) {
  for(const p of candidates){
   if(!isVisible(p.status,prod)||! /^(writing|climb)\//.test(p.path))continue;
   const slug=p.path.split('/').at(-1);
-  const words=p.body.replace(/<[^>]*>/g,' ').split(/\s+/).filter(Boolean).length;
+  const words=p.body.replace(/<(svg|style|script)\b[\s\S]*?<\/\1>/g,' ').replace(/<[^>]*>/g,' ').split(/\s+/).filter(Boolean).length;
   const defaults=editorial[slug]||{};
   unique.set(p.path,{...p,slug,href:`/${p.path}/`,readMin:Math.max(1,Math.round(words/220)),
    topic:p.topic||defaults.topic||'Ideas & practice',

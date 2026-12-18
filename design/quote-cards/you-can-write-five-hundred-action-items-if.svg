@@ -1,13 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" viewBox="0 0 1080 1350">
-  <rect width="1080" height="1350" fill="#092b3e"/>
-  <rect x="90" y="96" width="120" height="6" fill="#c9a55c"/>
-  <text x="990" y="108" text-anchor="end" font-family="Helvetica, Arial, sans-serif" font-size="24" letter-spacing="4" fill="#bed0dc">NO. 07</text>
-  <text x="90" y="478" font-family="Georgia, 'Times New Roman', serif" font-size="190" fill="#c9a55c">“</text>
-  <text x="90" y="567" font-family="Georgia, 'Times New Roman', serif" font-size="62" fill="#f5f3ed">You can write five hundred</text>
-  <text x="90" y="646" font-family="Georgia, 'Times New Roman', serif" font-size="62" fill="#f5f3ed">action items. If you never</text>
-  <text x="90" y="725" font-family="Georgia, 'Times New Roman', serif" font-size="62" fill="#f5f3ed">close them, you have just</text>
-  <text x="90" y="804" font-family="Georgia, 'Times New Roman', serif" font-size="62" fill="#f5f3ed">moved your head onto paper.</text>
-  <text x="90" y="1178" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="40" fill="#f5f3ed">Hardeep Anand</text>
-  <text x="90" y="1226" font-family="Helvetica, Arial, sans-serif" font-size="24" letter-spacing="4" fill="#bed0dc">THE SYSTEMS LENS</text>
-  <text x="990" y="1226" text-anchor="end" font-family="Helvetica, Arial, sans-serif" font-size="24" fill="#bed0dc">hardeepanand.com</text>
+  <rect width="1080" height="1350" fill="#f5f3ed"/>
+  <rect x="90" y="96" width="120" height="6" fill="#89631f"/>
+  <text x="990" y="108" text-anchor="end" font-family="Helvetica, Arial, sans-serif" font-size="24" letter-spacing="4" fill="#52616a">NO. 07</text>
+  <text x="90" y="478" font-family="Georgia, 'Times New Roman', serif" font-size="190" fill="#89631f">“</text>
+  <text x="90" y="567" font-family="Georgia, 'Times New Roman', serif" font-size="62" fill="#092b3e">You can write five hundred</text>
+  <text x="90" y="646" font-family="Georgia, 'Times New Roman', serif" font-size="62" fill="#092b3e">action items. If you never</text>
+  <text x="90" y="725" font-family="Georgia, 'Times New Roman', serif" font-size="62" fill="#092b3e">close them, you have just</text>
+  <text x="90" y="804" font-family="Georgia, 'Times New Roman', serif" font-size="62" fill="#092b3e">moved your head onto paper.</text>
+  <text x="90" y="1178" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="40" fill="#092b3e">Hardeep Anand, P.E.</text>
+  <text x="90" y="1226" font-family="Helvetica, Arial, sans-serif" font-size="24" letter-spacing="4" fill="#52616a">THE SYSTEMS LENS</text>
+  <text x="990" y="1226" text-anchor="end" font-family="Helvetica, Arial, sans-serif" font-size="24" fill="#52616a">hardeepanand.com</text>
 </svg>

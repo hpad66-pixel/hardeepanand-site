@@ -40,7 +40,7 @@ function card(quote, dark, number) {
   <text x="990" y="108" text-anchor="end" font-family="Helvetica, Arial, sans-serif" font-size="24" letter-spacing="4" fill="${soft}">NO. ${number}</text>
   <text x="90" y="${top - lead - 10}" font-family="Georgia, 'Times New Roman', serif" font-size="190" fill="${gold}">“</text>
   ${lines.map((row, i) => `<text x="90" y="${top + i * lead}" font-family="Georgia, 'Times New Roman', serif" font-size="${size}" fill="${ink}">${esc(row)}</text>`).join('\n  ')}
-  <text x="90" y="1178" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="40" fill="${ink}">Hardeep Anand</text>
+  <text x="90" y="1178" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="40" fill="${ink}">Hardeep Anand, P.E.</text>
   <text x="90" y="1226" font-family="Helvetica, Arial, sans-serif" font-size="24" letter-spacing="4" fill="${soft}">THE SYSTEMS LENS</text>
   <text x="990" y="1226" text-anchor="end" font-family="Helvetica, Arial, sans-serif" font-size="24" fill="${soft}">hardeepanand.com</text>
 </svg>`;
@@ -59,7 +59,7 @@ function wallpaper(quote, number) {
   <text x="105" y="${top - lead - 14}" font-family="Georgia, 'Times New Roman', serif" font-size="220" fill="#c9a55c">“</text>
   ${lines.map((row, i) => `<text x="105" y="${top + i * lead}" font-family="Georgia, 'Times New Roman', serif" font-size="${size}" fill="#f5f3ed">${esc(row)}</text>`).join('\n  ')}
   <rect x="105" y="${top + lines.length * lead + 20}" width="120" height="6" fill="#c9a55c"/>
-  <text x="105" y="${top + lines.length * lead + 96}" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="44" fill="#f5f3ed">Hardeep Anand</text>
+  <text x="105" y="${top + lines.length * lead + 96}" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="44" fill="#f5f3ed">Hardeep Anand, P.E.</text>
   <text x="105" y="${top + lines.length * lead + 146}" font-family="Helvetica, Arial, sans-serif" font-size="26" letter-spacing="5" fill="#bed0dc">THE SYSTEMS LENS · NO. ${number}</text>
 </svg>`;
 }

@@ -50,13 +50,13 @@ const voluntaryBody = post.slug === 'g20-water-reuse-voluntary-miami-dade-law' ?
 const illustratedProse = inlinePlayfulSketches(post.slug === 'vital-signs' ? inlineVitalSignsFigures(voluntaryBody) : voluntaryBody);
 const html = illustrated ? addTakeawayActions(illustratedProse, post.title, new URL(`/writing/${post.slug}/`, Astro.site).href, { published: post.status === 'PUBLISHED' }) : prose;
 const dashboardParts = isGovernance ? html.split(/(<!-- (?:resilience-dashboard|resilience-chain) -->)/) : [html];
-const words = (post.body || '').split(/\s+/).filter(Boolean).length;
+const words = (post.body || '').replace(/<(svg|style|script)\b[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]*>/g, ' ').split(/\s+/).filter(Boolean).length;
 const readMin = Math.max(1, Math.round(words / 220));
 const description = post.description || post.summary || post.subtitle || undefined;
 const byline = bylineNames(post.coauthors);
 const structuredData = articleSchema({ title: post.title, description, path: `writing/${post.slug}`, date: post.date, words, coauthors: post.coauthors, section: post.topic || 'The Systems Lens' });
 ---
-<Base title={post.title} active="/writing/" description={description} type="article" author={byline} publishedTime={post.date} structuredData={structuredData}>
+<Base title={post.title} active="/writing/" description={description} image={post.image || undefined} type="article" author={byline} publishedTime={post.date} structuredData={structuredData}>
   <article class:list={['post', { 'illustrated-essay': illustrated, 'nature-article': isNature }]}>
     <header class="post-head">
       <a class="kicker" href="/writing/">The Systems Lens</a>
@@ -64,7 +64,7 @@ const structuredData = articleSchema({ title: post.title, description, path: `wr
       {post.subtitle && <p class="post-subtitle">{post.subtitle}</p>}
       <p class="post-byline">
         <span class="av"><img src="/portrait-author.jpg" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:inherit" /></span>
-        <span>{byline} · <time datetime={post.date}>{post.date}</time> · {readMin} min read</span>
+        <span>{post.byline || byline} · <time datetime={post.date}>{post.date}</time> · {readMin} min read</span>
         {!isProd && post.status !== 'PUBLISHED' && <span class="ribbon">{post.status}</span>}
       </p>
       {post.credit && <p class="post-credit">{post.credit}</p>}
