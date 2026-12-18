@@ -11,6 +11,7 @@ export default [
   "if-data-is-fragmented-then-there-is-no",
   "learning-never-stops",
   "the-connections-are-already-there-our-education-should",
+  "the-people-were-split-first-the-data-followed",
   "the-utilities-that-will-lead-the-next-decade",
   "the-waste-tells-you-where-to-look-you",
   "vision-without-execution-is-fantasy-execution-without-vision",
