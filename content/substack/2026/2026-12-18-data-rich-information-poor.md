@@ -111,7 +111,7 @@ This happens to smart, serious organizations, and it is not because anyone was c
 
 Nature runs water as one cycle: ground, plant, pipe, home, sewer, pump station, treatment plant, reuse. We run water, wastewater and stormwater as separate kingdoms, with separate departments, separate permits and separate budgets, some of it for good reason. Each kingdom bought its own software, for its own job, on its own schedule. Nobody bought them to talk to each other, because nobody was asked to.
 
-The people were split first. The data followed the org chart. A better dashboard does not fix that; it just shows you the borders more clearly.
+The people were split first.
 
 <blockquote class="pullquote"><span class="pq-mark" aria-hidden="true">“</span><p>The people were split first. The data followed the org chart. A better dashboard does not fix that; it just shows you the borders more clearly.</p><cite class="pq-cite"><span class="pq-name">Hardeep Anand, P.E.</span><span class="pq-publication">The Systems Lens</span></cite></blockquote>
 
