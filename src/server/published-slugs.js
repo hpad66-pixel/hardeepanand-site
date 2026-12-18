@@ -3,6 +3,7 @@ export default {
   "adapt-dont-pivot": "/climb/adapt-dont-pivot/",
   "civic-curriculum": "/writing/civic-curriculum/",
   "data-governance": "/writing/data-governance/",
+  "data-rich-information-poor": "/writing/data-rich-information-poor/",
   "fifty-steps-back": "/writing/fifty-steps-back/",
   "g20-water-reuse-voluntary-miami-dade-law": "/writing/g20-water-reuse-voluntary-miami-dade-law/",
   "head-in-the-clouds-is-not-an-insult": "/writing/head-in-the-clouds-is-not-an-insult/",
